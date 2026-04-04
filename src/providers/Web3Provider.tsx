@@ -1,15 +1,17 @@
 "use client";
 
-import { RainbowKitProvider, getDefaultConfig } from "@rainbow-me/rainbowkit";
-import { WagmiProvider } from "wagmi";
+import { WagmiProvider, createConfig, http } from "wagmi";
 import { mainnet, sepolia } from "wagmi/chains";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import "@rainbow-me/rainbowkit/styles.css";
+import { injected } from "wagmi/connectors";
 
-const config = getDefaultConfig({
-  appName: "AudiThor",
-  projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "placeholder_for_build",
+const config = createConfig({
   chains: [sepolia, mainnet],
+  connectors: [injected()],
+  transports: {
+    [sepolia.id]: http(),
+    [mainnet.id]: http(),
+  },
   ssr: true,
 });
 
@@ -19,7 +21,7 @@ export function Web3Provider({ children }: { children: React.ReactNode }) {
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
-        <RainbowKitProvider>{children}</RainbowKitProvider>
+        {children}
       </QueryClientProvider>
     </WagmiProvider>
   );

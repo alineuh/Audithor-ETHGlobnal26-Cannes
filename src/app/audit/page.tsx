@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAccount } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { ConnectButton } from "@/components/ConnectButton";
 import CodeUpload from "@/components/CodeUpload";
 import TokenSelector from "@/components/TokenSelector";
 import { SupportedToken } from "@/lib/uniswap";
