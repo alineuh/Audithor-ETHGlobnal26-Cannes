@@ -1,4 +1,4 @@
-name: kronos-audit-privacy
+name: audithor-audit-privacy
 triggers:
   - type: http
     config:

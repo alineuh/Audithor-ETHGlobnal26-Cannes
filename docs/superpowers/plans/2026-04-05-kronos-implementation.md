@@ -1,4 +1,4 @@
-# Kronos Implementation Plan
+# AudiThor Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -13,7 +13,7 @@
 ## File Structure
 
 ```
-kronos/
+audithor/
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx                    # Root layout with providers
@@ -135,7 +135,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "@rainbow-me/rainbowkit/styles.css";
 
 const config = getDefaultConfig({
-  appName: "Kronos",
+  appName: "AudiThor",
   projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "",
   chains: [sepolia, mainnet],
   ssr: true,
@@ -167,7 +167,7 @@ import { Web3Provider } from "@/providers/Web3Provider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Kronos — AI Security Audit",
+  title: "AudiThor — AI Security Audit",
   description: "Pay-as-you-consume cybersecurity audits powered by AI agents",
 };
 
@@ -205,7 +205,7 @@ export default function Home() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-black text-white">
       <div className="text-center space-y-6">
-        <h1 className="text-6xl font-bold tracking-tight">Kronos</h1>
+        <h1 className="text-6xl font-bold tracking-tight">AudiThor</h1>
         <p className="text-xl text-gray-400 max-w-lg">
           AI-powered security audits. Pay only for what you consume.
           Safe code is cheap. Vulnerable code is expensive.
@@ -222,7 +222,7 @@ export default function Home() {
 - [ ] **Step 10: Verify dev server starts**
 
 Run: `npm run dev`
-Expected: App loads at localhost:3000 with Kronos title and wallet connect button.
+Expected: App loads at localhost:3000 with AudiThor title and wallet connect button.
 
 - [ ] **Step 11: Commit**
 
@@ -442,7 +442,7 @@ export async function createAuditTopic(): Promise<string> {
   const client = getHederaClient();
 
   const tx = await new TopicCreateTransaction()
-    .setTopicMemo("Kronos Audit Log")
+    .setTopicMemo("AudiThor Audit Log")
     .execute(client);
 
   const receipt = await tx.getReceipt(client);
@@ -1712,7 +1712,7 @@ git push origin main
 cd /Users/eva.mirza/Developer/eth_global
 mkdir -p chainlink
 cd chainlink
-cre init kronos-privacy
+cre init audithor-privacy
 ```
 
 If `cre` CLI is not installed, install it from https://docs.chain.link/cre/getting-started/cli-installation/macos-linux
@@ -1733,7 +1733,7 @@ import {
 import { z } from "zod";
 
 const configSchema = z.object({
-  encryptionEndpoint: z.string().default("https://api.kronos.dev/encrypt"),
+  encryptionEndpoint: z.string().default("https://api.audithor.dev/encrypt"),
 });
 
 type Config = z.infer<typeof configSchema>;
@@ -1802,14 +1802,14 @@ main();
 
 Create `chainlink/project.yaml`:
 ```yaml
-name: kronos-privacy
+name: audithor-privacy
 version: 1.0.0
 defaultTarget: simulation
 ```
 
 Create `chainlink/workflow.yaml`:
 ```yaml
-name: kronos-audit-privacy
+name: audithor-audit-privacy
 triggers:
   - type: http
     config:

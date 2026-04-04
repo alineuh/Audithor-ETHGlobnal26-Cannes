@@ -6,7 +6,7 @@ import { Web3Provider } from "@/providers/Web3Provider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Kronos — AI Security Audit",
+  title: "AudiThor — AI Security Audit",
   description: "Pay-as-you-consume cybersecurity audits powered by AI agents",
 };
 

@@ -1,8 +1,8 @@
-# Kronos — Design Spec
+# AudiThor — Design Spec
 
 ## Context
 
-ETHGlobal Cannes 2026 hackathon project. **8 hours, 3 people.** Kronos is a cybersecurity audit platform where AI agents scan code for vulnerabilities and are paid via real-time streaming micro-payments on Hedera. Safe code = less time = less cost. Vulnerable code = more time = more cost.
+ETHGlobal Cannes 2026 hackathon project. **8 hours, 3 people.** AudiThor is a cybersecurity audit platform where AI agents scan code for vulnerabilities and are paid via real-time streaming micro-payments on Hedera. Safe code = less time = less cost. Vulnerable code = more time = more cost.
 
 **Target prizes:** Uniswap ($10K) + Hedera AI & Agentic ($6K) + Hedera No Solidity ($3K) + Chainlink ($6K) = **$25K+**
 
@@ -157,8 +157,8 @@ await new TopicMessageSubmitTransaction({ topicId, message: JSON.stringify(event
 cre --version
 
 # Init project from template
-cre init kronos-privacy
-cd kronos-privacy && npm install
+cre init audithor-privacy
+cd audithor-privacy && npm install
 ```
 
 **Implementation:**
@@ -407,7 +407,7 @@ Full end-to-end flow must work before any "done" claim:
 
 ## Demo Script (4 minutes for judges)
 
-1. (30s) "Security audits cost $50K-200K. We built Kronos: pay only for what you consume."
+1. (30s) "Security audits cost $50K-200K. We built AudiThor: pay only for what you consume."
 2. (30s) Connect wallet, select DAI as payment token. Uniswap swaps to USDC.
 3. (60s) Upload a vulnerable Solidity contract. Watch the live dashboard: agents scanning, findings appearing, cost ticker climbing in real-time via Hedera x402.
 4. (30s) Upload a clean contract. Cost ticker barely moves. "Safe code is cheap."

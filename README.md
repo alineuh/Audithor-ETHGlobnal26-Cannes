@@ -1,8 +1,8 @@
-# Kronos
+# AudiThor
 
 **AI-powered security audits. Pay only for what you consume.**
 
-Kronos is a cybersecurity audit platform where AI agents scan your code for vulnerabilities and are paid via real-time streaming micro-payments on Hedera. Safe code = less time = less cost. Vulnerable code = more time = more cost.
+AudiThor is a cybersecurity audit platform where AI agents scan your code for vulnerabilities and are paid via real-time streaming micro-payments on Hedera. Safe code = less time = less cost. Vulnerable code = more time = more cost.
 
 ## How It Works
 

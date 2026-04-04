@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-black text-white">
       <div className="text-center space-y-6">
-        <h1 className="text-6xl font-bold tracking-tight">Kronos</h1>
+        <h1 className="text-6xl font-bold tracking-tight">AudiThor</h1>
         <p className="text-xl text-gray-400 max-w-lg">
           AI-powered security audits. Pay only for what you consume.
           Safe code is cheap. Vulnerable code is expensive.

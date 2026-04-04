@@ -9,7 +9,7 @@ import {
 import { z } from "zod";
 
 const configSchema = z.object({
-  encryptionEndpoint: z.string().default("https://api.kronos.dev/encrypt"),
+  encryptionEndpoint: z.string().default("https://api.audithor.dev/encrypt"),
 });
 
 type Config = z.infer<typeof configSchema>;

@@ -17,7 +17,7 @@ export interface AuditEvent {
 export async function createAuditTopic(): Promise<string> {
   const client = getHederaClient();
   const tx = await new TopicCreateTransaction()
-    .setTopicMemo("Kronos Audit Log")
+    .setTopicMemo("AudiThor Audit Log")
     .execute(client);
   const receipt = await tx.getReceipt(client);
   return receipt.topicId!.toString();
