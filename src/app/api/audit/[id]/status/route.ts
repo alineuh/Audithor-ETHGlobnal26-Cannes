@@ -104,12 +104,12 @@ export async function GET(
         // Mark audit as running
         audit.status = "running";
 
-        // 1. Log AUDIT_START to HCS
+        // 1. Log AUDIT_START to HCS (no customer address — privacy)
         await logAuditEvent(audit.topicId, {
           type: "AUDIT_START",
           auditId: id,
           timestamp: Date.now(),
-          data: { language: audit.language },
+          data: { language: audit.language, agent: "solidity-auditor" },
         });
 
         send("started", { auditId: id, topicId: audit.topicId });
@@ -154,15 +154,14 @@ export async function GET(
             recommendation: finding.recommendation,
           });
 
-          // Log finding to HCS
+          // Log finding to HCS (severity only — no vulnerability details on public ledger)
           await logAuditEvent(audit.topicId, {
             type: "FINDING",
             auditId: id,
             timestamp: Date.now(),
             data: {
               severity: finding.severity,
-              title: finding.title,
-              location: finding.location,
+              // title, description, location are PRIVATE — only sent via Chainlink CRE
             },
           });
         }
