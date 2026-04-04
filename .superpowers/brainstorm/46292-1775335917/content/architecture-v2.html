@@ -1,0 +1,92 @@
+<h2>Kronos — Final Architecture (8h / 3 people)</h2>
+<p class="subtitle">Targeting: Uniswap ($10K) + Hedera ($6K) + Chainlink ($6K) = $22K+</p>
+
+<div class="mockup">
+  <div class="mockup-header">System Architecture</div>
+  <div class="mockup-body" style="font-family: monospace; font-size: 12.5px; line-height: 1.5; padding: 20px; background: #0d1117; color: #c9d1d9;">
+<pre style="margin:0; white-space: pre; overflow-x: auto;">
+ PERSON B: FRONTEND                    PERSON A: PAYMENTS              PERSON C: AGENTS
+ ─────────────────                     ──────────────────              ────────────────
+ ┌──────────────────┐
+ │   Next.js App    │
+ │                  │
+ │ 1. Connect Wallet│─────┐
+ │    (RainbowKit)  │     │
+ │                  │     ▼
+ │ 2. Select Token  │  ┌─────────────────────┐
+ │    + Upload Code │  │  UNISWAP SWAP       │
+ │                  │  │  Any Token → USDC   │
+ │                  │  │  (Trade API)        │
+ │                  │  └──────────┬──────────┘
+ │                  │             │
+ │                  │             ▼
+ │                  │  ┌─────────────────────┐
+ │                  │  │  HEDERA ESCROW      │
+ │                  │  │  Deposit USDC       │
+ │ 3. Live Dashboard│  │  Start x402 stream  │──────┐
+ │    - Payment     │  └──────────┬──────────┘      │
+ │      streaming   │             │                  ▼
+ │    - Findings    │             │        ┌──────────────────┐
+ │      appearing   │◄────────────┼────────│  AUDIT AGENTS    │
+ │    - Cost ticker │             │        │  (AI-powered)    │
+ │                  │             │        │                  │
+ │                  │         ┌───┘        │  - Solidity scan  │
+ │                  │         │            │  - Java scan      │
+ │                  │         ▼            │  - Python scan    │
+ │                  │  ┌────────────┐      │                  │
+ │                  │  │ x402 MICRO │◄─────│  Each cycle =    │
+ │                  │  │ PAYMENTS   │      │  micro-payment   │
+ │                  │  │ per cycle  │      └────────┬─────────┘
+ │                  │  └────────────┘               │
+ │                  │                               │ audit done
+ │                  │                               ▼
+ │ 4. Results Page  │             ┌─────────────────────────────┐
+ │    - Encrypted   │◄────────────│  CHAINLINK CRE WORKFLOW     │
+ │    - Decrypt     │             │  ┌───────────────────────┐  │
+ │      with wallet │             │  │ Confidential HTTP     │  │
+ │                  │             │  │ - Encrypt results     │  │
+ │                  │             │  │ - Store hash on-chain │  │
+ │                  │             │  │ - Customer-only access│  │
+ │                  │             │  └───────────────────────┘  │
+ └──────────────────┘             └─────────────────────────────┘
+
+ ┌─────────────────────────────────────────────────────────────┐
+ │  REFUND: Escrow returns unused USDC to customer             │
+ │  Safe code = fast audit = less consumed = CHEAPER           │
+ └─────────────────────────────────────────────────────────────┘
+</pre>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 20px;">
+  <div style="background: rgba(88, 166, 255, 0.1); border: 1px solid rgba(88, 166, 255, 0.3); border-radius: 8px; padding: 16px;">
+    <h3 style="color: #58a6ff; margin-top: 0;">Person A</h3>
+    <p style="font-size: 13px; color: #8b949e;">Payment Pipeline</p>
+    <ul style="font-size: 13px; padding-left: 16px;">
+      <li>H1-3: Hedera x402 stream</li>
+      <li>H3-5: Uniswap swap API</li>
+      <li>H5-7: Escrow + refund</li>
+      <li>H7-8: Integration</li>
+    </ul>
+  </div>
+  <div style="background: rgba(63, 185, 80, 0.1); border: 1px solid rgba(63, 185, 80, 0.3); border-radius: 8px; padding: 16px;">
+    <h3 style="color: #3fb950; margin-top: 0;">Person B</h3>
+    <p style="font-size: 13px; color: #8b949e;">Frontend + Chainlink</p>
+    <ul style="font-size: 13px; padding-left: 16px;">
+      <li>H1-3: Next.js + wallet</li>
+      <li>H3-5: Dashboard + live feed</li>
+      <li>H5-7: Chainlink CRE</li>
+      <li>H7-8: Demo polish</li>
+    </ul>
+  </div>
+  <div style="background: rgba(210, 153, 34, 0.1); border: 1px solid rgba(210, 153, 34, 0.3); border-radius: 8px; padding: 16px;">
+    <h3 style="color: #d29922; margin-top: 0;">Person C</h3>
+    <p style="font-size: 13px; color: #8b949e;">AI Agents</p>
+    <ul style="font-size: 13px; padding-left: 16px;">
+      <li>H1-4: Agent audit logic</li>
+      <li>H4-6: API for orchestrator</li>
+      <li>H6-7: Integration with A</li>
+      <li>H7-8: Test full flow</li>
+    </ul>
+  </div>
+</div>

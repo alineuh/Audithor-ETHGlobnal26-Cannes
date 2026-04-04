@@ -1,0 +1,85 @@
+<h2>Kronos — Architecture Approaches</h2>
+<p class="subtitle">Choose how to structure the payment pipeline to maximize prizes</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Hedera x402 + Uniswap + Chainlink (Recommended)</h3>
+      <p><strong>Targets: $27K+ in prizes</strong></p>
+      <p>Payment chain: <strong>Hedera</strong> (x402 nano payments)</p>
+      <ul>
+        <li>User connects wallet → pays in any token</li>
+        <li>Uniswap API swaps to USDC ($10K Uniswap prize)</li>
+        <li>USDC transferred to Hedera via bridge</li>
+        <li>x402 streams micro-payments per audit second ($6K Hedera prize)</li>
+        <li>Chainlink CRE + Confidential HTTP encrypts results ($6K Chainlink)</li>
+        <li>ENS subnames for agents ($5K ENS prize)</li>
+      </ul>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>x402 is purpose-built for AI agent payments</li>
+          <li>Sub-3s finality, $0.0001 per transfer</li>
+          <li>Hits Hedera + Uniswap + Chainlink + ENS prizes</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>Cross-chain bridge adds complexity</li>
+          <li>Misses Arc prize ($6K)</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Dual-Chain: Hedera + Arc + Uniswap + Chainlink</h3>
+      <p><strong>Targets: $33K+ in prizes</strong></p>
+      <p>Payment chains: <strong>Hedera + Arc</strong> (both)</p>
+      <ul>
+        <li>User pays in any token → Uniswap swaps to USDC ($10K)</li>
+        <li>Hedera x402 handles agent payment streaming ($6K Hedera)</li>
+        <li>Arc handles USDC nanopayment settlement ($6K Arc)</li>
+        <li>Chainlink CRE orchestrates + encrypts results ($6K Chainlink)</li>
+        <li>ENS identities for agents ($5K ENS)</li>
+      </ul>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Maximum prize coverage</li>
+          <li>Shows multi-chain capability (WOW factor)</li>
+          <li>Arc's USDC-native fees are perfect for stablecoin flow</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>More integration work in 24h</li>
+          <li>Risk of spreading too thin</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Arc-First + Uniswap + Chainlink (Simplest)</h3>
+      <p><strong>Targets: $27K+ in prizes</strong></p>
+      <p>Payment chain: <strong>Arc only</strong></p>
+      <ul>
+        <li>User pays in any token → Uniswap swaps to USDC ($10K)</li>
+        <li>USDC nanopayments on Arc for agent billing ($6K Arc)</li>
+        <li>Chainlink CRE + Confidential HTTP for privacy ($6K Chainlink)</li>
+        <li>ENS identities for agents ($5K ENS)</li>
+      </ul>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Simplest architecture — single payment chain</li>
+          <li>USDC is native gas token on Arc (no bridging)</li>
+          <li>$0.003 per transaction, sub-second finality</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>Misses Hedera prize ($6K)</li>
+          <li>Arc is newer, less documentation</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div>

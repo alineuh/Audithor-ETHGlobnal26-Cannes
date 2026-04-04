@@ -1,0 +1,65 @@
+<h2>Kronos — System Architecture</h2>
+<p class="subtitle">Section 1: Overall data flow and components</p>
+
+<div class="mockup">
+  <div class="mockup-header">End-to-End Flow</div>
+  <div class="mockup-body" style="font-family: monospace; font-size: 13px; line-height: 1.6; padding: 20px; background: #0d1117; color: #c9d1d9;">
+<pre style="margin:0; white-space: pre; overflow-x: auto;">
+┌─────────────────────────────────────────────────────────────┐
+│                    FRONTEND (Next.js)                        │
+│  ┌──────────┐  ┌──────────────┐  ┌────────────────────┐    │
+│  │  Wallet   │  │  Code Upload │  │  Audit Dashboard   │    │
+│  │  Connect  │  │  + Config    │  │  (live results)    │    │
+│  └─────┬────┘  └──────┬───────┘  └────────┬───────────┘    │
+└────────┼──────────────┼────────────────────┼────────────────┘
+         │              │                    │
+         ▼              ▼                    ▲
+┌─────────────────────────────────────────────────────────────┐
+│                   BACKEND (Node.js API)                      │
+│                                                              │
+│  ① User pays in any token (ETH, DAI, MATIC...)             │
+│     └─→ Uniswap API swaps to USDC                          │
+│                                                              │
+│  ② USDC deposited into Hedera escrow                        │
+│     └─→ x402 payment stream starts                          │
+│                                                              │
+│  ③ Audit Agent Orchestrator launches agents                  │
+│     ┌──────────────┐ ┌──────────────┐ ┌──────────────┐     │
+│     │ solidity.     │ │ java.        │ │ python.      │     │
+│     │ kronos.eth    │ │ kronos.eth   │ │ kronos.eth   │     │
+│     │ (Solidity     │ │ (Java        │ │ (Python      │     │
+│     │  Auditor)     │ │  Auditor)    │ │  Auditor)    │     │
+│     └──────┬───────┘ └──────┬───────┘ └──────┬───────┘     │
+│            │                │                │               │
+│            └────────────────┴────────────────┘               │
+│                        │                                     │
+│  ④ x402: micro-payment per audit cycle (every few seconds)  │
+│     └─→ Hedera HTS transfer: escrow → agent wallet          │
+│                                                              │
+│  ⑤ Audit complete → results collected                        │
+│     └─→ Chainlink CRE workflow triggered                    │
+│         └─→ Confidential HTTP encrypts results              │
+│             └─→ Encrypted report stored on-chain            │
+│                 └─→ Only customer address can decrypt        │
+│                                                              │
+│  ⑥ Remaining USDC in escrow refunded to customer            │
+│     (safe code = less time = less cost = refund)            │
+└─────────────────────────────────────────────────────────────┘
+
+PRIZE ALIGNMENT:
+  🏆 Uniswap ($10K) ← Step ①
+  🏆 Hedera  ($6K)  ← Steps ②④⑥
+  🏆 Chainlink ($6K) ← Step ⑤
+  🏆 ENS ($5K)      ← Agent identities (Step ③)
+  ─────────────────────
+  Total potential: $27K+
+</pre>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 20px;">
+  <h3>Key Innovation: Pay-As-You-Consume</h3>
+  <p>Safe code → fewer vulnerabilities → agents finish faster → <strong>you pay less</strong>.</p>
+  <p>Vulnerable code → more findings → agents run longer → <strong>you pay more</strong>.</p>
+  <p>The x402 stream charges per audit cycle. Unused USDC is refunded from escrow.</p>
+</div>
