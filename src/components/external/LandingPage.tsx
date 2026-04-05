@@ -298,6 +298,15 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       overflowY: 'auto',
       overflowX: 'hidden',
     }}>
+      {/* Logo */}
+      <div style={{ padding: '20px 48px', display: 'flex', alignItems: 'center', gap: 12 }}>
+        <AudithorLogo size={36} />
+        <span style={{ fontSize: 20, fontWeight: 800, fontFamily: 'Sora, sans-serif' }}>
+          <span style={{ color: '#60a5fa' }}>Audit</span>
+          <span style={{ color: '#e2f0f7' }}>hor</span>
+        </span>
+      </div>
+
       {/* ── HERO ── */}
       <section style={{
         position: 'relative', minHeight: '90vh',
