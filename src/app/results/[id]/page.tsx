@@ -99,8 +99,8 @@ export default function ResultsPage({
       {/* Navbar */}
       <nav style={{
         height: 60,
-        background: '#0f172a',
-        borderBottom: '1px solid #1e293b',
+        background: '#ffffff',
+        borderBottom: '1px solid #e2e8f0',
         display: 'flex', alignItems: 'center',
         padding: '0 24px', gap: 12,
       }}>
@@ -110,8 +110,8 @@ export default function ResultsPage({
         }}>
           <AudithorLogo size={28} />
           <span style={{ fontSize: 15, fontWeight: 800 }}>
-            <span style={{ color: '#2563eb' }}>Audit</span>
-            <span style={{ color: '#f1f5f9' }}>hor</span>
+            <span style={{ color: '#2563eb' }}>Audi</span>
+            <span style={{ color: '#1e3a5f' }}>thor</span>
           </span>
         </button>
         <div style={{

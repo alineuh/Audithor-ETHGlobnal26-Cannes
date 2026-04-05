@@ -193,9 +193,7 @@ export default function AuditDashboard() {
         {/* TOP NAVBAR */}
         <nav style={{
           height: 60,
-          background: '#0f172a',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+          background: '#ffffff',
           borderBottom: '1px solid #e2e8f0',
           display: 'flex', alignItems: 'center',
           padding: '0 24px', gap: 16, flexShrink: 0, zIndex: 10,
@@ -208,8 +206,8 @@ export default function AuditDashboard() {
             <AudithorLogo size={44}/>
             <div>
               <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: '-0.03em', fontFamily: 'Manrope, sans-serif' }}>
-                <span style={{ color: '#2563eb' }}>Audit</span>
-                <span style={{ color: '#ffffff' }}>hor</span>
+                <span style={{ color: '#2563eb' }}>Audi</span>
+                <span style={{ color: '#1e3a5f' }}>thor</span>
               </div>
               <div style={{ fontSize: 10, letterSpacing: '0.18em', color: '#94a3b8', fontWeight: 600, fontFamily: 'JetBrains Mono, monospace' }}>
                 SECURITY · STREAM
@@ -222,9 +220,9 @@ export default function AuditDashboard() {
           <div style={{ display: 'flex', gap: 4 }}>
             {(['Dashboard', 'History', 'Certifications'] as const).map((item, i) => (
               <button key={item} style={{
-                background: i === 0 ? 'rgba(37,99,235,0.15)' : 'transparent',
-                border: i === 0 ? '1px solid rgba(37,99,235,0.25)' : '1px solid transparent',
-                color: i === 0 ? '#3b82f6' : '#94a3b8',
+                background: i === 0 ? '#eff6ff' : 'transparent',
+                border: i === 0 ? '1px solid #bfdbfe' : '1px solid transparent',
+                color: i === 0 ? '#2563eb' : '#64748b',
                 borderRadius: 0, padding: '6px 14px',
                 fontSize: 14, fontWeight: 600, cursor: 'pointer',
                 fontFamily: 'Manrope, sans-serif', transition: 'all 0.2s',
