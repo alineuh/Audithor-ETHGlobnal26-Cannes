@@ -21,55 +21,91 @@ interface Finding {
 function simulateAudit(code: string): Finding[] {
   const findings: Finding[] = [];
 
+  // Phase 1: Initial scan (always runs)
+  findings.push({
+    severity: "info",
+    title: "Initializing static analysis engine",
+    location: { line: 1 },
+    description: "Loading vulnerability patterns database and scanning contract structure.",
+    recommendation: "",
+    delay: 8000,
+  });
+
+  // Phase 2: Dependency analysis
+  if (code.includes("import") || code.includes("pragma")) {
+    findings.push({
+      severity: "info",
+      title: "Analyzing dependencies and compiler version",
+      location: { line: 1 },
+      description: "Checking imported libraries and Solidity compiler compatibility.",
+      recommendation: "Use the latest stable Solidity version for security patches.",
+      delay: 10000,
+    });
+  }
+
+  // Phase 3: Critical vulnerabilities
   if (code.includes("call{value") || code.includes(".call(")) {
     findings.push({
       severity: "critical",
-      title: "Reentrancy Vulnerability",
+      title: "Reentrancy Vulnerability Detected",
       location: { line: code.split("\n").findIndex((l) => l.includes("call")) + 1 },
       description:
-        "External call detected before state update. An attacker could re-enter the function and drain funds.",
+        "External call detected before state update. An attacker could re-enter the function and drain funds. This is the #1 cause of DeFi exploits.",
       recommendation:
-        "Apply the checks-effects-interactions pattern or use a reentrancy guard.",
-      delay: 5000,
+        "Apply the checks-effects-interactions pattern or use OpenZeppelin ReentrancyGuard.",
+      delay: 12000,
     });
   }
 
+  // Phase 4: Arithmetic checks
   if (code.includes("unchecked") || code.includes("overflow")) {
     findings.push({
       severity: "high",
-      title: "Integer Overflow Risk",
+      title: "Integer Overflow/Underflow Risk",
       location: { line: code.split("\n").findIndex((l) => l.includes("unchecked") || l.includes("overflow")) + 1 },
       description:
-        "Unchecked arithmetic detected which could lead to integer overflow/underflow.",
+        "Unchecked arithmetic block detected. Operations inside may silently overflow or underflow, leading to incorrect balances.",
       recommendation:
-        "Use SafeMath or Solidity >=0.8 built-in overflow checks.",
-      delay: 4000,
+        "Remove unchecked block or add explicit bounds checking. Use SafeMath for Solidity <0.8.",
+      delay: 10000,
     });
   }
 
+  // Phase 5: Access control
   if (code.includes("function") && !code.includes("onlyOwner")) {
     findings.push({
       severity: "medium",
-      title: "Missing Access Control",
+      title: "Missing Access Control on Public Functions",
       location: { line: code.split("\n").findIndex((l) => l.includes("function")) + 1 },
       description:
-        "Public/external functions lack access control modifiers, allowing anyone to call sensitive operations.",
+        "Public/external functions lack access control modifiers. Any address can call sensitive operations including fund transfers.",
       recommendation:
-        "Add onlyOwner or role-based access control modifiers to sensitive functions.",
-      delay: 3000,
+        "Add onlyOwner, role-based access control (OpenZeppelin AccessControl), or multi-sig requirements.",
+      delay: 8000,
     });
   }
 
-  if (findings.length === 0) {
+  // Phase 6: Gas optimization scan
+  if (code.includes("mapping") || code.includes("storage")) {
     findings.push({
-      severity: "info",
-      title: "No vulnerabilities detected",
+      severity: "low",
+      title: "Gas Optimization Opportunity",
       location: { line: 1 },
-      description: "Static analysis did not detect any common vulnerability patterns in this code.",
-      recommendation: "Consider a manual review for logic-specific issues.",
-      delay: 3000,
+      description: "Storage layout could be optimized to reduce gas costs. Consider packing variables.",
+      recommendation: "Group smaller variables together and use uint128/uint96 where possible.",
+      delay: 7000,
     });
   }
+
+  // Phase 7: Final report generation
+  findings.push({
+    severity: "info",
+    title: "Generating final audit report",
+    location: { line: 1 },
+    description: "Compiling findings, calculating risk score, and preparing encrypted report.",
+    recommendation: "",
+    delay: 5000,
+  });
 
   return findings;
 }
