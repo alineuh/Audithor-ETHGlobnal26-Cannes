@@ -156,7 +156,7 @@ export async function GET(
           escrowPrivateKey: audit.escrowPrivateKey,
           agentAccountId: process.env.HEDERA_ACCOUNT_ID!,
           amountPerCycle: 0.1,
-          intervalMs: 7000,
+          intervalMs: 5000,
           auditId: id,
           topicId: audit.topicId,
         });
