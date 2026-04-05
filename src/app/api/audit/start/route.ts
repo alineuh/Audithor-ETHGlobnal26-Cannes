@@ -2,10 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { createEscrowAccount } from "@/lib/hedera";
 import { createAuditTopic } from "@/lib/hcs";
-
-// ---------------------------------------------------------------------------
-// In-memory audit store (fine for hackathon)
-// ---------------------------------------------------------------------------
+import { AgentName } from "@/agents/types";
+import { VALID_AGENT_IDS } from "@/agents/agent-registry";
 
 export interface AuditRecord {
   id: string;
@@ -20,17 +18,14 @@ export interface AuditRecord {
   findings: unknown[];
   totalPaid: number;
   startedAt: number;
+  selectedAgents: AgentName[];
 }
 
 export const audits = new Map<string, AuditRecord>();
 
-// ---------------------------------------------------------------------------
-// POST /api/audit/start
-// ---------------------------------------------------------------------------
-
 export async function POST(req: NextRequest) {
   try {
-    const { code, language, token, walletAddress } = await req.json();
+    const { code, language, token, walletAddress, selectedAgents } = await req.json();
 
     if (!code || !language || !token || !walletAddress) {
       return NextResponse.json(
@@ -39,16 +34,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Create Hedera escrow account with 10 HBAR
+    if (!Array.isArray(selectedAgents) || selectedAgents.length === 0) {
+      return NextResponse.json(
+        { error: "selectedAgents must be a non-empty array" },
+        { status: 400 }
+      );
+    }
+
+    const invalidAgents = selectedAgents.filter((id: string) => !VALID_AGENT_IDS.has(id as AgentName));
+    if (invalidAgents.length > 0) {
+      return NextResponse.json(
+        { error: `Invalid agent IDs: ${invalidAgents.join(", ")}` },
+        { status: 400 }
+      );
+    }
+
     const escrow = await createEscrowAccount(10);
-
-    // Create HCS topic for audit log
     const topicId = await createAuditTopic();
-
-    // Generate short audit ID
     const auditId = randomUUID().slice(0, 8);
 
-    // Store audit state
     const audit: AuditRecord = {
       id: auditId,
       code,
@@ -62,20 +66,14 @@ export async function POST(req: NextRequest) {
       findings: [],
       totalPaid: 0,
       startedAt: Date.now(),
+      selectedAgents: selectedAgents as AgentName[],
     };
 
     audits.set(auditId, audit);
 
-    return NextResponse.json({
-      auditId,
-      escrowAccountId: escrow.accountId,
-      topicId,
-    });
+    return NextResponse.json({ auditId, escrowAccountId: escrow.accountId, topicId });
   } catch (error) {
     console.error("[audit/start] Error:", error);
-    return NextResponse.json(
-      { error: "Failed to start audit" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to start audit" }, { status: 500 });
   }
 }
