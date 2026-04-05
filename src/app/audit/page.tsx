@@ -188,7 +188,7 @@ export default function AuditDashboard() {
 
   return (
     <ClickSpark sparkColor="#2563eb" sparkCount={6} sparkRadius={20} sparkSize={8}>
-      <div style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ minHeight: '100vh', background: '#f8fafc', backgroundImage: 'linear-gradient(rgba(226,232,240,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(226,232,240,0.5) 1px, transparent 1px)', backgroundSize: '40px 40px', backgroundAttachment: 'fixed', display: 'flex', flexDirection: 'column' }}>
 
         {/* TOP NAVBAR */}
         <nav style={{
