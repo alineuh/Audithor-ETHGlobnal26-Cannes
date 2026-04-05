@@ -68,7 +68,7 @@ export async function GET(
 
         // 4. Run 3-agent audit pipeline: StaticAgent (DeepSeek) + SemanticAgent (Gemini)
         //    in parallel, then ValidatorAgent (Groq/Llama) consolidates findings via SSE
-        for await (const event of runAudit(audit.code)) {
+        for await (const event of runAudit(audit.code, audit.selectedAgents)) {
           if (event.type === "agent_start") {
             send("agent_status", { agent: event.agent, status: "running" });
           } else if (event.type === "agent_complete") {
