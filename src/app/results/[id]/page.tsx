@@ -95,7 +95,7 @@ export default function ResultsPage({
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f8fafc', backgroundImage: 'linear-gradient(rgba(226,232,240,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(226,232,240,0.5) 1px, transparent 1px)', backgroundSize: '40px 40px', backgroundAttachment: 'fixed', color: '#0f172a', fontFamily: "'Manrope', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', backgroundImage: 'linear-gradient(rgba(226,232,240,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(226,232,240,0.5) 1px, transparent 1px)', backgroundSize: '40px 40px', backgroundAttachment: 'fixed', color: '#0f172a', fontFamily: "'Times New Roman', Times, serif" }}>
       {/* Navbar */}
       <nav style={{
         height: 60,
@@ -203,7 +203,7 @@ export default function ResultsPage({
                 borderRadius: 0, padding: '16px 40px',
                 fontSize: 15, fontWeight: 800,
                 cursor: isDecrypting || !encrypted ? 'not-allowed' : 'pointer',
-                fontFamily: "'Manrope', sans-serif",
+                fontFamily: "'Times New Roman', Times, serif",
                 boxShadow: isDecrypting ? 'none' : '0 4px 24px rgba(37,99,235,0.35)',
                 opacity: !encrypted ? 0.5 : 1,
                 transition: 'all 0.2s',

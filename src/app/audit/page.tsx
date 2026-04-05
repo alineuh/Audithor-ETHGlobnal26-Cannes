@@ -204,7 +204,7 @@ export default function AuditDashboard() {
             display: 'flex', alignItems: 'center', gap: 10, padding: 0,
           }}>
             <AudithorLogo size={36}/>
-            <span style={{ fontSize: 20, fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>
+            <span style={{ fontSize: 20, fontWeight: 800, fontFamily: "'Times New Roman', Times, serif" }}>
               <span style={{ color: '#2563eb' }}>Audi</span>
               <span style={{ color: '#1e3a5f' }}>thor</span>
             </span>
@@ -220,7 +220,7 @@ export default function AuditDashboard() {
                 color: i === 0 ? '#2563eb' : '#64748b',
                 borderRadius: 0, padding: '6px 14px',
                 fontSize: 14, fontWeight: 600, cursor: 'pointer',
-                fontFamily: 'Manrope, sans-serif', transition: 'all 0.2s',
+                fontFamily: "'Times New Roman', Times, serif", transition: 'all 0.2s',
               }}>{item}</button>
             ))}
           </div>
@@ -434,7 +434,7 @@ export default function AuditDashboard() {
                       color: activeTab === i ? '#2563eb' : '#94a3b8',
                       borderBottom: activeTab === i ? '2px solid #2563eb' : '2px solid transparent',
                       background: 'transparent',
-                      transition: 'all 0.15s', fontFamily: 'Manrope, sans-serif',
+                      transition: 'all 0.15s', fontFamily: "'Times New Roman', Times, serif",
                     }}
                   >{tab}</button>
                 ))}
@@ -560,7 +560,7 @@ export default function AuditDashboard() {
                 borderRadius: 0, padding: '16px 24px',
                 fontSize: 16, fontWeight: 700,
                 cursor: status === 'ACTIVE' ? 'not-allowed' : 'pointer',
-                width: '100%', fontFamily: 'Manrope, sans-serif',
+                width: '100%', fontFamily: "'Times New Roman', Times, serif",
                 boxShadow: status === 'IDLE' ? '0 4px 12px rgba(37,99,235,0.3)' : 'none',
                 transition: 'all 0.2s',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
@@ -585,7 +585,7 @@ export default function AuditDashboard() {
                   borderRadius: 0, padding: '12px 24px',
                   fontSize: 13, fontWeight: 700,
                   cursor: 'pointer',
-                  width: '100%', fontFamily: 'Manrope, sans-serif',
+                  width: '100%', fontFamily: "'Times New Roman', Times, serif",
                   transition: 'all 0.2s',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
                   flexShrink: 0,

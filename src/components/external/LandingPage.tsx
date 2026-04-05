@@ -55,7 +55,7 @@ function KpiCard({ value, suffix, label, sub }: {
     }}>
       <div style={{
         fontSize: 48, fontWeight: 900, lineHeight: 1,
-        fontFamily: 'Manrope, sans-serif', letterSpacing: '-0.04em',
+        fontFamily: "'Times New Roman', Times, serif", letterSpacing: '-0.04em',
         background: 'linear-gradient(135deg, #60a5fa, #2563eb)',
         WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
       }}>
@@ -297,14 +297,14 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       backgroundSize: '40px 40px',
       backgroundAttachment: 'fixed',
       color: '#0f172a',
-      fontFamily: "'Manrope', sans-serif",
+      fontFamily: "'Times New Roman', Times, serif",
       overflowY: 'auto',
       overflowX: 'hidden',
     }}>
       {/* Logo */}
       <div style={{ padding: '20px 48px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <AudithorLogo size={36} />
-        <span style={{ fontSize: 20, fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>
+        <span style={{ fontSize: 20, fontWeight: 800, fontFamily: "'Times New Roman', Times, serif" }}>
           <span style={{ color: '#2563eb' }}>Audi</span>
           <span style={{ color: '#1e3a5f' }}>thor</span>
         </span>
@@ -351,7 +351,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   background: '#2563eb',
                   color: 'white', border: 'none', borderRadius: 0,
                   padding: '16px 40px', fontSize: 16, fontWeight: 800,
-                  cursor: 'pointer', fontFamily: 'Manrope, sans-serif',
+                  cursor: 'pointer', fontFamily: "'Times New Roman', Times, serif",
                   boxShadow: ctaHovered
                     ? '0 8px 24px rgba(37,99,235,0.4)'
                     : '0 4px 12px rgba(37,99,235,0.3)',
@@ -369,7 +369,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               border: '1px solid #cbd5e1',
               borderRadius: 0, padding: '16px 32px',
               fontSize: 16, fontWeight: 700,
-              cursor: 'pointer', fontFamily: 'Manrope, sans-serif',
+              cursor: 'pointer', fontFamily: "'Times New Roman', Times, serif",
               textDecoration: 'none',
               transition: 'all 0.2s',
             }}>
@@ -427,7 +427,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   letterSpacing: '-0.04em',
                   lineHeight: 1,
                   color: '#0f172a',
-                  fontFamily: "'Manrope', sans-serif",
+                  fontFamily: "'Times New Roman', Times, serif",
                   marginBottom: 16,
                 }}>{kpi.num}</div>
                 <div style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{kpi.label}</div>
@@ -471,7 +471,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   letterSpacing: '-0.04em', lineHeight: 1,
                   background: 'linear-gradient(135deg, #60a5fa, #2563eb)',
                   WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                  marginBottom: 14, fontFamily: "'Manrope', sans-serif",
+                  marginBottom: 14, fontFamily: "'Times New Roman', Times, serif",
                 }}>{stat.num}</div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{stat.label}</div>
                 <div style={{ fontSize: 11, color: '#94a3b8' }}>{stat.sub}</div>
@@ -782,7 +782,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               background: '#2563eb',
               color: 'white', border: 'none', borderRadius: 0,
               padding: '18px 56px', fontSize: 17, fontWeight: 800,
-              cursor: 'pointer', fontFamily: 'Manrope, sans-serif',
+              cursor: 'pointer', fontFamily: "'Times New Roman', Times, serif",
               boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
               position: 'relative', zIndex: 1,
               letterSpacing: '-0.01em',
