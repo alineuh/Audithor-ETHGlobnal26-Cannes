@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import CostTicker from "@/components/CostTicker";
 import AgentFeed from "@/components/AgentFeed";
 
@@ -17,6 +18,7 @@ export default function AuditDashboard({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
+  const router = useRouter();
 
   const [topicId, setTopicId] = useState<string | null>(null);
   const [totalPaid, setTotalPaid] = useState(0);
@@ -110,7 +112,10 @@ export default function AuditDashboard({
 
         {/* View Encrypted Results */}
         {!isRunning && (
-          <button className="w-full rounded-xl border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 transition-colors py-3 px-6 font-medium text-white">
+          <button
+            onClick={() => router.push(`/results/${id}`)}
+            className="w-full rounded-xl border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 transition-colors py-3 px-6 font-medium text-white"
+          >
             View Encrypted Results
           </button>
         )}
