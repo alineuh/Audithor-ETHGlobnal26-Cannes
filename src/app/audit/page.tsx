@@ -11,7 +11,6 @@ const SOLIDITY_PATTERNS = [/pragma\s+solidity/i, /\bcontract\s+\w+/i, /\bmapping
 function detectPipeline(code: string): PipelineType {
   return SOLIDITY_PATTERNS.some(p => p.test(code)) ? 'smart-contract' : 'classic'
 }
-import ClickSpark from '@/components/external/ClickSpark'
 import AudithorLogo from '@/components/external/AudithorLogo'
 import NanoCounter from '@/components/external/NanoCounter'
 import { BentoCard } from '@/components/external/MagicBento'
@@ -187,7 +186,6 @@ export default function AuditDashboard() {
   void txCounter
 
   return (
-    <ClickSpark sparkColor="#2563eb" sparkCount={6} sparkRadius={20} sparkSize={8}>
       <div style={{ minHeight: '100vh', background: '#f8fafc', backgroundImage: 'linear-gradient(rgba(226,232,240,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(226,232,240,0.5) 1px, transparent 1px)', backgroundSize: '40px 40px', backgroundAttachment: 'fixed', display: 'flex', flexDirection: 'column' }}>
 
         {/* TOP NAVBAR */}
@@ -712,6 +710,5 @@ export default function AuditDashboard() {
         {/* (bottom bar removed — progress is now at top) */}
 
       </div>
-    </ClickSpark>
   )
 }
