@@ -181,13 +181,10 @@ export async function GET(
 
           audit.findings.push(finding);
 
-          // Send finding as SSE event
+          // Send finding as SSE event (severity + phase only — details are encrypted via Chainlink CRE)
           send("finding", {
             severity: finding.severity,
             title: finding.title,
-            description: finding.description,
-            location: finding.location,
-            recommendation: finding.recommendation,
           });
 
           // Log finding to HCS (severity only — no vulnerability details on public ledger)

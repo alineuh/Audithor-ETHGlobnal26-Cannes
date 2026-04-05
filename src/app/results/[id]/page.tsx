@@ -99,7 +99,7 @@ export default function ResultsPage({
             </div>
 
             {/* Findings feed */}
-            <AgentFeed findings={Array.isArray(decrypted) ? decrypted : []} />
+            <AgentFeed findings={Array.isArray(decrypted) ? decrypted : []} showDetails={true} />
 
             {/* Hashscan link */}
             {meta?.topicId && (

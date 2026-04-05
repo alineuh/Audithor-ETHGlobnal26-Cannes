@@ -3,12 +3,14 @@
 interface Finding {
   severity: "critical" | "high" | "medium" | "low" | "info";
   title: string;
-  description: string;
-  location: { line: number };
+  description?: string;
+  location?: { line: number };
+  recommendation?: string;
 }
 
 interface AgentFeedProps {
   findings: Finding[];
+  showDetails?: boolean; // false on dashboard (encrypted), true on results page (decrypted)
 }
 
 const severityColors: Record<string, { border: string; bg: string; badge: string; text: string }> = {
@@ -44,7 +46,7 @@ const severityColors: Record<string, { border: string; bg: string; badge: string
   },
 };
 
-export default function AgentFeed({ findings }: AgentFeedProps) {
+export default function AgentFeed({ findings, showDetails = false }: AgentFeedProps) {
   if (findings.length === 0) {
     return (
       <div className="flex items-center gap-2 text-zinc-500 py-8">
@@ -63,18 +65,35 @@ export default function AgentFeed({ findings }: AgentFeedProps) {
             key={i}
             className={`rounded-lg border p-4 ${colors.border} ${colors.bg}`}
           >
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2">
               <span
                 className={`px-2 py-0.5 rounded text-xs font-semibold uppercase ${colors.badge}`}
               >
                 {finding.severity}
               </span>
               <span className="font-medium text-white">{finding.title}</span>
-              <span className="ml-auto text-xs text-zinc-500">
-                Line {finding.location.line}
-              </span>
+              {showDetails && finding.location && finding.location.line > 0 && (
+                <span className="ml-auto text-xs text-zinc-500">
+                  Line {finding.location.line}
+                </span>
+              )}
             </div>
-            <p className={`text-sm ${colors.text}`}>{finding.description}</p>
+
+            {showDetails && finding.description && (
+              <p className={`text-sm mt-2 ${colors.text}`}>{finding.description}</p>
+            )}
+
+            {showDetails && finding.recommendation && (
+              <p className="text-sm mt-1 text-zinc-500">
+                → {finding.recommendation}
+              </p>
+            )}
+
+            {!showDetails && finding.description && (
+              <p className="text-xs mt-2 text-zinc-600 italic">
+                Details encrypted — decrypt to view
+              </p>
+            )}
           </div>
         );
       })}
