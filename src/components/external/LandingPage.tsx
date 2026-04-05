@@ -293,6 +293,9 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
   return (
     <div style={{
       background: '#ffffff',
+      backgroundImage: 'linear-gradient(rgba(226,232,240,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(226,232,240,0.5) 1px, transparent 1px)',
+      backgroundSize: '40px 40px',
+      backgroundAttachment: 'fixed',
       color: '#0f172a',
       fontFamily: "'Manrope', sans-serif",
       overflowY: 'auto',
