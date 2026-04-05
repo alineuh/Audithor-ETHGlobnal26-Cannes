@@ -3,10 +3,13 @@ import { runClassicAudit } from "./classic-orchestrator";
 import { AuditEvent, PipelineType } from "./types";
 
 const SOLIDITY_PATTERNS = [
-  /pragma\s+solidity/,
-  /\bcontract\s+\w+/,
-  /\bmapping\s*\(/,
-  /\baddress\s+public\b/,
+  /pragma\s+solidity/i,
+  /\bcontract\s+\w+/i,
+  /\bmapping\s*\(/i,
+  /\baddress\s+public\b/i,
+  /\binterface\s+\w+/i,
+  /\blibrary\s+\w+/i,
+  /\bmodifier\s+\w+/i,
 ];
 
 export function detectPipeline(code: string): PipelineType {

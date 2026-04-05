@@ -42,4 +42,14 @@ describe("detectPipeline", () => {
   it("classifies empty string as classic", () => {
     expect(detectPipeline("")).toBe("classic");
   });
+
+  it("detects Solidity interface declaration", () => {
+    const code = `interface IERC20 {\n  function transfer(address to, uint256 amount) external returns (bool);\n}`;
+    expect(detectPipeline(code)).toBe("smart-contract");
+  });
+
+  it("detects Solidity library declaration", () => {
+    const code = `library SafeMath {\n  function add(uint256 a, uint256 b) internal pure returns (uint256) {}\n}`;
+    expect(detectPipeline(code)).toBe("smart-contract");
+  });
 });
