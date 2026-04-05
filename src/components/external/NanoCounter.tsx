@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function NanoCounter({ value }: { value: bigint }) {
   const [displayValue, setDisplayValue] = useState(0);
-  const animRef = useRef<number>();
-  const startRef = useRef<number>();
+  const animRef = useRef<number>(undefined);
+  const startRef = useRef<number>(undefined);
   const startValRef = useRef(0);
 
   useEffect(() => {
