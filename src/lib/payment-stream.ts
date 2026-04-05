@@ -5,11 +5,17 @@ import { logAuditEvent } from "./hcs";
 // Interfaces
 // ---------------------------------------------------------------------------
 
+export interface AgentPayment {
+  accountId: string;
+  amount: number; // HBAR per cycle
+}
+
 export interface PaymentStreamConfig {
   escrowAccountId: string;
   escrowPrivateKey: string;
-  agentAccountId: string;
-  amountPerCycle: number; // HBAR
+  agentAccountId: string; // fallback default recipient
+  agentPayments?: AgentPayment[]; // per-agent recipients
+  amountPerCycle: number; // total HBAR per cycle
   intervalMs: number;
   auditId: string;
   topicId: string;
@@ -112,13 +118,18 @@ export class PaymentStream {
       return;
     }
 
-    // 2. Transfer HBAR from escrow to agent
-    const result = await transferHbar(
-      escrowAccountId,
-      escrowPrivateKey,
-      agentAccountId,
-      amountPerCycle
-    );
+    // 2. Transfer HBAR from escrow to agent(s)
+    const payments = this.config.agentPayments;
+    let result: { transactionId: string } = { transactionId: '' };
+    if (payments && payments.length > 0) {
+      // Pay each agent their share
+      for (const p of payments) {
+        result = await transferHbar(escrowAccountId, escrowPrivateKey, p.accountId, p.amount);
+      }
+    } else {
+      // Fallback: single recipient
+      result = await transferHbar(escrowAccountId, escrowPrivateKey, agentAccountId, amountPerCycle);
+    }
 
     this.totalPaid += amountPerCycle;
     this.cycleCount += 1;

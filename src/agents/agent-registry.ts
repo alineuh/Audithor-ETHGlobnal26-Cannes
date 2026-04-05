@@ -3,11 +3,12 @@ import { AgentMeta, AgentName } from "./types";
 export const AGENT_REGISTRY: AgentMeta[] = [
   {
     id: "static",
-    label: "Static Scanner",
-    description: "Pattern-based: reentrancy, overflow, access control, timestamp dependence",
+    label: "Vulnerability Scanner",
+    description: "Reentrancy, overflow, access control, timestamp dependence, self-destruct",
     bestFor: ["Solidity", "smart contracts"],
     ratePerSecond: 0.05,
     pipeline: "smart-contract",
+    accountId: "0.0.8469235",
   },
   {
     id: "semantic",
@@ -16,6 +17,7 @@ export const AGENT_REGISTRY: AgentMeta[] = [
     bestFor: ["DeFi protocols", "complex contracts"],
     ratePerSecond: 0.08,
     pipeline: "smart-contract",
+    accountId: "0.0.8511197",
   },
   {
     id: "injection",

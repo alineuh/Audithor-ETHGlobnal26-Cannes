@@ -36,4 +36,5 @@ export interface AgentMeta {
   bestFor: string[];
   ratePerSecond: number; // HBAR
   pipeline: PipelineType;
+  accountId?: string; // Hedera account to receive payments
 }

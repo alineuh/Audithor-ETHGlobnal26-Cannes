@@ -1,6 +1,7 @@
 import { audits } from "../../start/route";
 import { logAuditEvent } from "@/lib/hcs";
 import { PaymentStream } from "@/lib/payment-stream";
+import { AGENT_REGISTRY } from "@/agents/agent-registry";
 import type { AgentName } from "@/agents/types";
 
 export const runtime = "nodejs";
@@ -46,13 +47,32 @@ export async function GET(
 
         send("started", { auditId: id, topicId: audit.topicId });
 
-        // 2. Start PaymentStream
+        // 2. Start PaymentStream — rate based on selected agents
+        const selectedAgents = (audit.selectedAgents ?? []) as AgentName[];
+        const ratePerSecond = selectedAgents.reduce((sum, id) => {
+          const agent = AGENT_REGISTRY.find(a => a.id === id);
+          return sum + (agent?.ratePerSecond ?? 0);
+        }, 0);
+        const intervalMs = 5000;
+        const amountPerCycle = Math.max(0.01, ratePerSecond * (intervalMs / 1000));
+
+        // Build per-agent payment distribution
+        const agentPayments = selectedAgents.map(agentId => {
+          const meta = AGENT_REGISTRY.find(a => a.id === agentId);
+          const perCycleAmount = (meta?.ratePerSecond ?? 0) * (intervalMs / 1000);
+          return {
+            accountId: meta?.accountId ?? process.env.HEDERA_ACCOUNT_ID!,
+            amount: perCycleAmount,
+          };
+        }).filter(p => p.amount > 0);
+
         const paymentStream = new PaymentStream({
           escrowAccountId: audit.escrowAccountId,
           escrowPrivateKey: audit.escrowPrivateKey,
           agentAccountId: process.env.HEDERA_ACCOUNT_ID!,
-          amountPerCycle: 0.1,
-          intervalMs: 5000,
+          agentPayments,
+          amountPerCycle,
+          intervalMs,
           auditId: id,
           topicId: audit.topicId,
         });
@@ -70,7 +90,6 @@ export async function GET(
 
         // 3. Run real agents via orchestrator (dynamic import to avoid API key errors at build time)
         const { runAudit } = await import("@/agents/router");
-        const selectedAgents = (audit.selectedAgents ?? []) as AgentName[];
 
         for await (const event of runAudit(audit.code, selectedAgents)) {
           switch (event.type) {
