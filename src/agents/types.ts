@@ -28,3 +28,12 @@ export type AuditEvent =
   | { type: "finding"; agent: AgentName; finding: Finding }
   | { type: "validated"; finding: AuditFinding }
   | { type: "agent_complete"; agent: AgentName; count: number };
+
+export interface AgentMeta {
+  id: AgentName;
+  label: string;
+  description: string;
+  bestFor: string[];
+  ratePerSecond: number; // HBAR
+  pipeline: PipelineType;
+}
