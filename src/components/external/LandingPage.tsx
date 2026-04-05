@@ -87,7 +87,7 @@ function FeatureCard({ icon, title, desc, tag }: {
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
         <span style={{ flexShrink: 0, display: 'flex' }}>{icon}</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: '#0f172a' }}>{title}</div>
+          <div style={{ fontSize: 17, fontWeight: 700, color: '#0f172a' }}>{title}</div>
           {tag && (
             <span style={{
               fontSize: 9, fontWeight: 700, padding: '2px 7px',
@@ -98,153 +98,7 @@ function FeatureCard({ icon, title, desc, tag }: {
           )}
         </div>
       </div>
-      <div style={{ fontSize: 14, color: '#64748b', lineHeight: 1.6 }}>{desc}</div>
-    </div>
-  );
-}
-
-/* ── Architecture Diagram ── */
-function ArchDiagram() {
-  return (
-    <div style={{
-      background: '#f8fafc',
-      border: '1px solid #e2e8f0',
-      borderRadius: 0, padding: '32px 24px',
-    }}>
-      {/* Top: Dashboard */}
-      <div style={{ textAlign: 'center', marginBottom: 24 }}>
-        <div style={{
-          display: 'inline-block',
-          background: '#eff6ff',
-          border: '1px solid #bfdbfe',
-          borderRadius: 0, padding: '10px 32px',
-          fontSize: 13, fontWeight: 700, color: '#2563eb',
-        }}>
-          Unified Dashboard — Real-time Findings & Audit Proof
-        </div>
-      </div>
-
-      {/* Vertical line */}
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 0 }}>
-        <div style={{ width: 1, height: 24, background: '#bfdbfe' }}/>
-      </div>
-
-      {/* Center: ASPM */}
-      <div style={{ textAlign: 'center', marginBottom: 0 }}>
-        <div style={{
-          display: 'inline-block',
-          background: '#eff6ff',
-          border: '2px solid #2563eb',
-          borderRadius: 0, padding: '14px 48px',
-          fontSize: 15, fontWeight: 800, color: '#0f172a',
-        }}>
-          Audithor Security Engine
-        </div>
-      </div>
-
-      {/* Connector lines */}
-      <div style={{ display: 'flex', justifyContent: 'center', gap: 120, margin: '0 0 0 0' }}>
-        {['', '', ''].map((_, i) => (
-          <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ width: 1, height: 28, background: '#bfdbfe' }}/>
-          </div>
-        ))}
-      </div>
-
-      {/* AI Powered layer */}
-      <div style={{ textAlign: 'center', marginBottom: 0 }}>
-        <div style={{
-          display: 'inline-block',
-          background: '#eff6ff',
-          border: '1px solid #bfdbfe',
-          borderRadius: 0, padding: '10px 48px',
-          fontSize: 13, fontWeight: 700, color: '#2563eb',
-        }}>
-          AI-Powered — 7 Agents across 2 Auto-Detected Pipelines
-        </div>
-      </div>
-
-      {/* Auto-detect note */}
-      <div style={{ textAlign: 'center', margin: '10px 0 0' }}>
-        <span style={{
-          fontSize: 13, color: '#64748b',
-          fontFamily: 'JetBrains Mono, monospace',
-          fontStyle: 'italic',
-        }}>
-          Pipeline auto-detected from your code — no configuration needed
-        </span>
-      </div>
-
-      {/* 3 columns lines */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, margin: '0' }}>
-        {[0,1,2].map(i => (
-          <div key={i} style={{ display: 'flex', justifyContent: 'center' }}>
-            <div style={{ width: 1, height: 28, background: '#bfdbfe' }}/>
-          </div>
-        ))}
-      </div>
-
-      {/* 3 bottom cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
-        {[
-          {
-            title: 'Smart Contract Pipeline',
-            items: ['StaticAgent — pattern & AST', 'SemanticAgent — contextual reasoning', 'Parallel execution', 'ValidatorAgent (Llama 3.3 70B)'],
-          },
-          {
-            title: 'Classic Code Pipeline',
-            items: ['InjectionAgent (DeepSeek-V3)', 'AuthAgent (Gemini 1.5 Flash)', 'CryptoAgent (DeepSeek-V3)', 'DataLeakAgent (Gemini 1.5 Flash)', 'Sequential execution'],
-          },
-          {
-            title: 'Trust & Delivery',
-            items: ['Chainlink TEE delivery', 'Hedera HCS audit proof', 'World ID verification', 'Audit certification'],
-          },
-        ].map(col => (
-          <div key={col.title} style={{
-            background: '#ffffff',
-            border: '1px solid #e2e8f0',
-            borderRadius: 0, padding: '16px 14px',
-          }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: '#2563eb', marginBottom: 12 }}>
-              {col.title}
-            </div>
-            {col.items.map(item => (
-              <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 7 }}>
-                <span style={{ color: '#2563eb', fontSize: 13, flexShrink: 0 }}>·</span>
-                <span style={{ fontSize: 13, color: '#64748b' }}>{item}</span>
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-
-      {/* Bottom stats bar */}
-      <div style={{
-        display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)',
-        gap: 0, marginTop: 24,
-        background: '#eff6ff',
-        border: '1px solid #e2e8f0',
-        borderRadius: 0, overflow: 'hidden',
-      }}>
-        {[
-          { num: '$0.01', label: 'Minimum scan cost' },
-          { num: '60s', label: 'Max scan duration' },
-          { num: '7', label: 'AI agents' },
-          { num: '∞', label: 'CI/CD scans per day' },
-        ].map((s, i) => (
-          <div key={s.label} style={{
-            padding: '16px 12px', textAlign: 'center',
-            borderRight: i < 3 ? '1px solid #e2e8f0' : 'none',
-          }}>
-            <div style={{
-              fontSize: 20, fontWeight: 900,
-              fontFamily: 'JetBrains Mono, monospace',
-              color: '#2563eb',
-            }}>{s.num}</div>
-            <div style={{ fontSize: 13, color: '#64748b', marginTop: 4 }}>{s.label}</div>
-          </div>
-        ))}
-      </div>
+      <div style={{ fontSize: 17, color: '#64748b', lineHeight: 1.6 }}>{desc}</div>
     </div>
   );
 }
@@ -327,7 +181,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 820 }}>
           <h1 style={{
-            fontSize: 'clamp(36px, 6vw, 68px)',
+            fontSize: 'clamp(42px, 6vw, 72px)',
             fontWeight: 900, letterSpacing: '-0.04em',
             lineHeight: 1.1, marginBottom: 24,
             color: '#0f172a',
@@ -340,7 +194,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           </h1>
 
           <p style={{
-            fontSize: 17, color: '#64748b', lineHeight: 1.7,
+            fontSize: 19, color: '#64748b', lineHeight: 1.7,
             maxWidth: 560, margin: '0 auto 40px',
           }}>
             AI-powered vulnerability scanning on Hedera. Confidential report delivery via Chainlink TEE.
@@ -369,7 +223,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               </button>
             </ClickSpark>
 
-            <a href="#architecture" style={{
+            <a href="#features" style={{
               background: 'transparent',
               color: '#2563eb',
               border: '1px solid #cbd5e1',
@@ -397,13 +251,13 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
 
           {/* Left: title */}
           <div>
-            <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 16 }}>
+            <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 16 }}>
               WHY IT MATTERS
             </div>
             <h2 style={{ fontSize: 36, fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.15, color: '#0f172a', marginBottom: 20 }}>
               Web3 security is broken.
             </h2>
-            <p style={{ fontSize: 14, color: '#64748b', lineHeight: 1.7 }}>
+            <p style={{ fontSize: 17, color: '#64748b', lineHeight: 1.7 }}>
               Every year, billions are lost to smart contract vulnerabilities that could have been caught.
               The tools to prevent this exist — but they're inaccessible, slow, and expensive.
               Audithor changes that.
@@ -428,7 +282,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 }}
               >
                 <div style={{
-                  fontSize: 52,
+                  fontSize: 60,
                   fontWeight: 900,
                   letterSpacing: '-0.04em',
                   lineHeight: 1,
@@ -436,8 +290,8 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   fontFamily: "'Times New Roman', Times, serif",
                   marginBottom: 16,
                 }}>{kpi.num}</div>
-                <div style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{kpi.label}</div>
-                <div style={{ fontSize: 15, color: '#94a3b8', lineHeight: 1.5 }}>{kpi.sub}</div>
+                <div style={{ fontSize: 19, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{kpi.label}</div>
+                <div style={{ fontSize: 17, color: '#94a3b8', lineHeight: 1.5 }}>{kpi.sub}</div>
               </div>
             ))}
           </div>
@@ -451,7 +305,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
-            <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 14 }}>
+            <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 14 }}>
               AUDITHOR BY THE NUMBERS
             </div>
             <h2 style={{ fontSize: 36, fontWeight: 900, letterSpacing: '-0.03em', color: '#0f172a' }}>
@@ -459,11 +313,10 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             </h2>
           </div>
 
-          {/* 4 stats in a row */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 1, background: '#e2e8f0', borderRadius: 0, overflow: 'hidden' }}>
+          {/* 3 stats in a row */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, background: '#e2e8f0', borderRadius: 0, overflow: 'hidden' }}>
             {[
               { num: '$0.01', label: 'Minimum scan cost', sub: 'vs $15,000+ traditional' },
-              { num: '60s', label: 'Max scan duration', sub: 'vs 4-8 weeks traditional' },
               { num: '7', label: 'AI Agents', sub: 'across 2 auto-detected pipelines' },
               { num: '86%', label: 'Gross margin', sub: 'on pay-per-scan revenue' },
             ].map(stat => (
@@ -479,8 +332,8 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                   marginBottom: 14, fontFamily: "'Times New Roman', Times, serif",
                 }}>{stat.num}</div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{stat.label}</div>
-                <div style={{ fontSize: 13, color: '#94a3b8' }}>{stat.sub}</div>
+                <div style={{ fontSize: 15, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{stat.label}</div>
+                <div style={{ fontSize: 15, color: '#94a3b8' }}>{stat.sub}</div>
               </div>
             ))}
           </div>
@@ -494,7 +347,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 desc: 'Immutable audit proof via HCS. Nanopayments at 10,000 TPS. Governed by IBM, Google, Deutsche Bank.',
               },
               {
-                logo: <SiChainlink size={20} color="#2563eb"/>, name: 'Chainlink CRE',
+                logo: <SiChainlink size={25} color="#2563eb"/>, name: 'Chainlink CRE',
                 track: 'Confidential HTTP',
                 desc: 'Audit report delivered encrypted inside a TEE enclave. Tamper-proof. Unreadable by anyone in transit.',
               },
@@ -510,57 +363,12 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
                   <span style={{ display: 'flex' }}>{s.logo}</span>
-                  <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>{s.name}</span>
+                  <span style={{ fontSize: 17, fontWeight: 800, color: '#0f172a' }}>{s.name}</span>
                 </div>
-                <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.08em', marginBottom: 10 }}>
+                <div style={{ fontSize: 15, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.08em', marginBottom: 10 }}>
                   {s.track}
                 </div>
-                <div style={{ fontSize: 14, color: '#64748b', lineHeight: 1.6 }}>{s.desc}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── HOW IT COMPARES ── */}
-      <section style={{ padding: '72px 48px' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
-              WHY AUDITHOR
-            </div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
-              Traditional audits vs <span style={{ color: '#2563eb' }}>Audithor</span>
-            </h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
-            {[
-              { label: 'Traditional Audit', price: '$15,000+', time: '4-8 weeks', proof: <><IoClose color="#ef4444" size={16}/> PDF email</>, continuous: <><IoClose color="#ef4444" size={16}/> One-time</>, color: '#ef4444', dim: true },
-              { label: 'Audithor Pro', price: '$0.01–$15', time: '30–120 seconds', proof: <><IoCheckmark color="#10b981" size={16}/> Chainlink TEE</>, continuous: <><IoCheckmark color="#10b981" size={16}/> Every deploy</>, color: '#2563eb', dim: false },
-              { label: 'Open Source Tools', price: 'Free', time: 'Instant', proof: <><IoClose color="#ef4444" size={16}/> Local only</>, continuous: <><IoCheckmark color="#10b981" size={16}/> CI/CD</>, color: '#f59e0b', dim: true },
-            ].map(row => (
-              <div key={row.label} style={{
-                padding: '24px 20px',
-                background: row.dim ? '#f8fafc' : '#eff6ff',
-                border: row.dim ? '1px solid #e2e8f0' : '2px solid #2563eb',
-                borderRadius: 0,
-              }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: row.color, marginBottom: 20 }}>{row.label}</div>
-                {[
-                  { k: 'Cost', v: row.price },
-                  { k: 'Speed', v: row.time },
-                  { k: 'Confidential report', v: row.proof },
-                  { k: 'Continuous scanning', v: row.continuous },
-                ].map(item => (
-                  <div key={item.k} style={{
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                    padding: '10px 0',
-                    borderBottom: '1px solid #f1f5f9',
-                  }}>
-                    <span style={{ color: '#64748b', fontSize: 13 }}>{item.k}</span>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#0f172a', fontWeight: 600, fontSize: 14 }}>{item.v}</span>
-                  </div>
-                ))}
+                <div style={{ fontSize: 17, color: '#64748b', lineHeight: 1.6 }}>{s.desc}</div>
               </div>
             ))}
           </div>
@@ -575,10 +383,10 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
+            <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
               FEATURES
             </div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
+            <h2 style={{ fontSize: 38, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
               Everything you need to secure your contracts
             </h2>
           </div>
@@ -599,24 +407,6 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
         </div>
       </section>
 
-      {/* ── ARCHITECTURE ── */}
-      <section id="architecture" style={{ padding: '72px 48px' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
-              ARCHITECTURE
-            </div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
-              How Audithor works
-            </h2>
-            <p style={{ fontSize: 14, color: '#64748b', marginTop: 12, maxWidth: 560, margin: '12px auto 0' }}>
-              Three sponsor technologies, one cohesive security product.
-            </p>
-          </div>
-          <ArchDiagram />
-        </div>
-      </section>
-
       {/* ── PRICING ── */}
       <section id="pricing" style={{
         padding: '72px 48px',
@@ -625,10 +415,10 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
+            <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
               PRICING
             </div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
+            <h2 style={{ fontSize: 38, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
               Choose your AI agent
             </h2>
             <p style={{ fontSize: 14, color: '#64748b', marginTop: 12 }}>
@@ -641,59 +431,59 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             {/* Row 1: 2 DeepSeek agents */}
             <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 0, padding: '24px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>InjectionAgent</span>
+                <span style={{ fontSize: 18, fontWeight: 800, color: '#0f172a' }}>InjectionAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#60a5fa', background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 0, padding: '2px 8px' }}>DeepSeek-V3</span>
               </div>
-              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Web APIs · Backend services · Database layers</div>
-              {['SQL Injection — string concatenation in queries', 'Command Injection — exec(), spawn(), eval()', 'XSS — unescaped output, innerHTML', 'SSRF — HTTP requests from user input', 'Template Injection — Jinja2, Handlebars', 'Path Traversal — ../ in file access'].map(f => (
-                <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 13 }}>—</span>
-                  <span style={{ fontSize: 13, color: '#64748b' }}>{f}</span>
-                </div>
-              ))}
+              <div style={{ fontSize: 15, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 12 }}>Web APIs · Backend services · Database layers</div>
+              <div style={{ fontSize: 17, color: '#64748b', lineHeight: 1.6 }}>Detects input-based attacks across web APIs and backend services.</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+                {['SQL Injection', 'XSS', 'SSRF', 'Command Injection', 'Path Traversal', 'Template Injection'].map(tag => (
+                  <span key={tag} style={{ fontSize: 11, fontWeight: 600, padding: '3px 10px', background: 'rgba(37,99,235,0.06)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 4, color: '#475569', fontFamily: 'JetBrains Mono, monospace', whiteSpace: 'nowrap' }}>{tag}</span>
+                ))}
+              </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 0, padding: '24px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>CryptoAgent</span>
+                <span style={{ fontSize: 18, fontWeight: 800, color: '#0f172a' }}>CryptoAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#60a5fa', background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 0, padding: '2px 8px' }}>DeepSeek-V3</span>
               </div>
-              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Any codebase handling secrets or encryption</div>
-              {['Hardcoded secrets — API keys, tokens in source', 'Weak hashing — MD5/SHA1, missing salt', 'Insecure PRNG — Math.random() for tokens', 'Weak encryption — ECB mode, reused IV', 'Key management — unprotected env vars', 'TLS/certificate — verify=False, rejectUnauthorized'].map(f => (
-                <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 13 }}>—</span>
-                  <span style={{ fontSize: 13, color: '#64748b' }}>{f}</span>
-                </div>
-              ))}
+              <div style={{ fontSize: 15, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 12 }}>Any codebase handling secrets or encryption</div>
+              <div style={{ fontSize: 17, color: '#64748b', lineHeight: 1.6 }}>Finds secrets, weak crypto, and key management issues.</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+                {['Hardcoded secrets', 'Weak hashing', 'Insecure PRNG', 'Weak encryption', 'TLS misconfig'].map(tag => (
+                  <span key={tag} style={{ fontSize: 11, fontWeight: 600, padding: '3px 10px', background: 'rgba(37,99,235,0.06)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 4, color: '#475569', fontFamily: 'JetBrains Mono, monospace', whiteSpace: 'nowrap' }}>{tag}</span>
+                ))}
+              </div>
             </div>
 
             {/* Row 2: 2 Gemini agents */}
             <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 0, padding: '24px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>AuthAgent</span>
+                <span style={{ fontSize: 18, fontWeight: 800, color: '#0f172a' }}>AuthAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#34d399', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: 0, padding: '2px 8px' }}>Gemini 1.5 Flash</span>
               </div>
-              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Auth systems · APIs with user roles · OAuth flows</div>
-              {['JWT misconfiguration — alg:none, weak secret', 'IDOR — resource access without ownership check', 'Broken Access Control — missing role checks', 'Session Management — tokens not invalidated', 'OAuth/OIDC flaws — missing state, redirect_uri', 'Privilege Escalation — role modification client-side'].map(f => (
-                <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 13 }}>—</span>
-                  <span style={{ fontSize: 13, color: '#64748b' }}>{f}</span>
-                </div>
-              ))}
+              <div style={{ fontSize: 15, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 12 }}>Auth systems · APIs with user roles · OAuth flows</div>
+              <div style={{ fontSize: 17, color: '#64748b', lineHeight: 1.6 }}>Analyzes authentication flows, roles, and session handling.</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+                {['JWT flaws', 'IDOR', 'Broken access control', 'OAuth/OIDC', 'Privilege escalation'].map(tag => (
+                  <span key={tag} style={{ fontSize: 11, fontWeight: 600, padding: '3px 10px', background: 'rgba(37,99,235,0.06)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 4, color: '#475569', fontFamily: 'JetBrains Mono, monospace', whiteSpace: 'nowrap' }}>{tag}</span>
+                ))}
+              </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 0, padding: '24px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>DataLeakAgent</span>
+                <span style={{ fontSize: 18, fontWeight: 800, color: '#0f172a' }}>DataLeakAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#34d399', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: 0, padding: '2px 8px' }}>Gemini 1.5 Flash</span>
               </div>
-              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>APIs · Services handling PII or financial data</div>
-              {['Sensitive data in logs — passwords, PII plaintext', 'Overpermissive CORS — Allow-Origin: * on auth routes', 'Information disclosure — stack traces in prod', 'Insecure data at rest — unencrypted in DB or files', 'HTTP vs HTTPS — hardcoded http://, missing HSTS', 'Cache-Control — missing headers on sensitive responses'].map(f => (
-                <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 13 }}>—</span>
-                  <span style={{ fontSize: 13, color: '#64748b' }}>{f}</span>
-                </div>
-              ))}
+              <div style={{ fontSize: 15, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 12 }}>APIs · Services handling PII or financial data</div>
+              <div style={{ fontSize: 17, color: '#64748b', lineHeight: 1.6 }}>Detects sensitive data exposure across APIs and storage.</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+                {['Sensitive logs', 'CORS misconfig', 'Info disclosure', 'Insecure storage', 'Missing HSTS'].map(tag => (
+                  <span key={tag} style={{ fontSize: 13, fontWeight: 600, padding: '3px 10px', background: 'rgba(37,99,235,0.06)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 4, color: '#475569', fontFamily: 'JetBrains Mono, monospace', whiteSpace: 'nowrap' }}>{tag}</span>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -707,12 +497,12 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>ValidatorAgent</span>
+                <span style={{ fontSize: 17, fontWeight: 800, color: '#0f172a' }}>ValidatorAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#a78bfa', background: 'rgba(167,139,250,0.08)', border: '1px solid rgba(167,139,250,0.2)', borderRadius: 0, padding: '2px 8px' }}>Groq / Llama 3.3 70B</span>
                 <span style={{ fontSize: 9, fontWeight: 700, background: '#2563eb', color: 'white', borderRadius: 0, padding: '2px 8px', letterSpacing: '0.06em' }}>SHARED · RUNS LAST</span>
               </div>
-              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Both pipelines · Smart contract + Classic code</div>
-              <div style={{ fontSize: 14, color: '#64748b', lineHeight: 1.7 }}>
+              <div style={{ fontSize: 15, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Both pipelines · Smart contract + Classic code</div>
+              <div style={{ fontSize: 16, color: '#64748b', lineHeight: 1.7 }}>
                 The ValidatorAgent runs after all other agents complete. It cross-references findings from all pipelines, eliminates duplicates and false positives, generates PoC sketches, and promotes severity based on combined context.
               </div>
             </div>
@@ -720,7 +510,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               {['Deduplication — cross-agent finding correlation', 'False positive filtering — domain-aware judgment', 'PoC sketch generation — per validated finding', 'Severity promotion — based on combined context', 'Pipeline-aware — adapts to smart contract vs classic', 'Final AuditFinding[] output — clean, actionable'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
                   <span style={{ color: '#a78bfa', flexShrink: 0, fontSize: 13, marginTop: 2 }}>—</span>
-                  <span style={{ fontSize: 14, color: '#64748b' }}>{f}</span>
+                  <span style={{ fontSize: 16, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
             </div>
@@ -744,10 +534,167 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 <div key={s.sev} style={{ textAlign: 'center', padding: '12px', background: '#ffffff', borderRadius: 0, border: '1px solid #e2e8f0' }}>
                   <div style={{ fontSize: 9, fontWeight: 700, color: s.color, letterSpacing: '0.08em', marginBottom: 6 }}>{s.sev}</div>
                   <div style={{ fontSize: 18, fontWeight: 900, color: s.color, fontFamily: 'JetBrains Mono, monospace' }}>{s.bonus}</div>
-                  <div style={{ fontSize: 13, color: '#94a3b8', marginTop: 4 }}>CVSS {s.cvss}</div>
+                  <div style={{ fontSize: 15, color: '#94a3b8', marginTop: 4 }}>CVSS {s.cvss}</div>
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── HOW IT COMPARES ── */}
+      <section style={{ padding: '72px 48px' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+            <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
+              WHY AUDITHOR
+            </div>
+            <h2 style={{ fontSize: 38, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
+              Traditional audits vs <span style={{ color: '#2563eb' }}>Audithor</span>
+            </h2>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
+            {[
+              { label: 'Traditional Audit', price: '$15,000+', time: '4-8 weeks', proof: <><IoClose color="#ef4444" size={18}/> PDF email</>, continuous: <><IoClose color="#ef4444" size={16}/> One-time</>, color: '#ef4444', dim: true },
+              { label: 'Audithor Pro', price: '$0.01–$15', time: '30–120 seconds', proof: <><IoCheckmark color="#10b981" size={18}/> Chainlink TEE</>, continuous: <><IoCheckmark color="#10b981" size={16}/> Every deploy</>, color: '#2563eb', dim: false },
+              { label: 'Open Source Tools', price: 'Free', time: 'Instant', proof: <><IoClose color="#ef4444" size={18}/> Local only</>, continuous: <><IoCheckmark color="#10b981" size={16}/> CI/CD</>, color: '#f59e0b', dim: true },
+            ].map(row => (
+              <div key={row.label} style={{
+                padding: '24px 20px',
+                background: row.dim ? '#f8fafc' : '#eff6ff',
+                border: row.dim ? '1px solid #e2e8f0' : '2px solid #2563eb',
+                borderRadius: 0,
+              }}>
+                <div style={{ fontSize: 20, fontWeight: 700, color: row.color, marginBottom: 20 }}>{row.label}</div>
+                {[
+                  { k: 'Cost', v: row.price },
+                  { k: 'Speed', v: row.time },
+                  { k: 'Confidential report', v: row.proof },
+                  { k: 'Continuous scanning', v: row.continuous },
+                ].map(item => (
+                  <div key={item.k} style={{
+                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                    padding: '10px 0',
+                    borderBottom: '1px solid #f1f5f9',
+                  }}>
+                    <span style={{ color: '#64748b', fontSize: 19 }}>{item.k}</span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#0f172a', fontWeight: 600, fontSize: 17 }}>{item.v}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── BUSINESS MODEL ── */}
+      <section style={{ padding: '80px 64px', background: '#f8faff', borderTop: '1px solid rgba(37,99,235,0.08)' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+            <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 14 }}>
+              BUSINESS MODEL
+            </div>
+            <h2 style={{ fontSize: 38, fontWeight: 900, letterSpacing: '-0.03em', color: '#0f172a' }}>
+              Three revenue streams
+            </h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
+            {[
+              {
+                num: '01',
+                title: 'Pay-per-scan',
+                margin: '86% gross margin',
+                desc: 'Users pay per second of AI compute. Automatic refund of unused deposit. No subscription required.',
+                tags: ['$0.01 minimum', 'Per second billing', 'Auto-refund'],
+              },
+              {
+                num: '02',
+                title: 'Enterprise Plans',
+                margin: '$99 → $1,999 / month',
+                desc: 'Unlimited scans, CI/CD integration, priority agents, and dedicated support for security teams.',
+                tags: ['Starter $99/mo', 'Growth $499/mo', 'Enterprise $1,999/mo'],
+              },
+              {
+                num: '03',
+                title: 'Onchain Certification',
+                margin: '$299 / year',
+                desc: 'Immutable audit certificate on Hedera HCS. Verifiable by investors, regulators, and users.',
+                tags: ['Hedera HCS', 'Verifiable proof', 'Annual renewal'],
+              },
+            ].map(item => (
+              <div key={item.num} style={{
+                background: 'white',
+                border: '1px solid rgba(37,99,235,0.12)',
+                borderRadius: 8, padding: '32px 28px',
+              }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.1em', marginBottom: 12 }}>
+                  {item.num}
+                </div>
+                <div style={{ fontSize: 20, fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>{item.title}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: '#2563eb', marginBottom: 16, fontFamily: 'JetBrains Mono, monospace' }}>{item.margin}</div>
+                <div style={{ fontSize: 15, color: '#475569', lineHeight: 1.6, marginBottom: 20 }}>{item.desc}</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {item.tags.map(tag => (
+                    <span key={tag} style={{ fontSize: 11, fontWeight: 600, padding: '3px 10px', background: 'rgba(37,99,235,0.06)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 4, color: '#475569', fontFamily: 'JetBrains Mono, monospace' }}>{tag}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Market opportunity */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, marginTop: 24 }}>
+            {[
+              { num: '$500M', label: 'Total addressable market', sub: '2024, growing 35%/year' },
+              { num: '15,000+', label: 'Target customers', sub: 'Active Web3 projects' },
+              { num: '$1M', label: 'ARR target', sub: 'Phase 3 — 18 months' },
+            ].map(s => (
+              <div key={s.label} style={{ background: 'white', border: '1px solid rgba(37,99,235,0.12)', borderRadius: 8, padding: '24px 28px', textAlign: 'center' }}>
+                <div style={{ fontSize: 36, fontWeight: 900, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '-0.03em' }}>{s.num}</div>
+                <div style={{ fontSize: 15, fontWeight: 700, color: '#0f172a', marginTop: 8 }}>{s.label}</div>
+                <div style={{ fontSize: 13, color: '#94a3b8', marginTop: 4 }}>{s.sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── TEAM ── */}
+      <section style={{ padding: '80px 64px', background: 'white', borderTop: '1px solid rgba(37,99,235,0.08)' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+            <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 14 }}>
+              THE TEAM
+            </div>
+            <h2 style={{ fontSize: 38, fontWeight: 900, letterSpacing: '-0.03em', color: '#0f172a' }}>
+              Built at ETHGlobal Cannes 2026
+            </h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32, maxWidth: 800, margin: '0 auto' }}>
+            {[
+              { name: 'Eva MIRZA', role: 'Smart Contract & Backend', img: '/eva.png' },
+              { name: 'Lina YAHIAOUI', role: 'AI Agents & Backend', img: '/lina.png' },
+              { name: 'Aline SPANO', role: 'Frontend & Product', img: '/aline.png' },
+            ].map(member => (
+              <div key={member.name} style={{ textAlign: 'center' }}>
+                <div style={{
+                  width: 120, height: 120, borderRadius: '50%',
+                  margin: '0 auto 16px',
+                  overflow: 'hidden',
+                  border: '3px solid rgba(37,99,235,0.15)',
+                }}>
+                  <img
+                    src={member.img}
+                    alt={member.name}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </div>
+                <div style={{ fontSize: 17, fontWeight: 800, color: '#0f172a', marginBottom: 6 }}>{member.name}</div>
+                <div style={{ fontSize: 13, color: '#64748b', fontFamily: 'JetBrains Mono, monospace' }}>{member.role}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -790,7 +737,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           <span style={{ color: '#2563eb' }}>Audi</span><span style={{ color: '#1e3a5f' }}>thor</span>
         </span>
         <div style={{ flex: 1 }}/>
-        <span style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>
+        <span style={{ fontSize: 14, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>
           Hedera · Chainlink · Uniswap
         </span>
       </footer>
