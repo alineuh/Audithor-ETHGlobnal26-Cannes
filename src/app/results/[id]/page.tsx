@@ -17,7 +17,7 @@ function FindingCard({ finding }: { finding: AuditFinding }) {
   const s = SEV[finding.severity] ?? SEV.LOW;
   return (
     <div style={{
-      borderRadius: 4,
+      borderRadius: 0,
       background: '#ffffff',
       border: '1px solid #e2e8f0',
       borderLeft: `3px solid ${s.border}`,
@@ -27,7 +27,7 @@ function FindingCard({ finding }: { finding: AuditFinding }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <span style={{
           fontSize: 9, fontWeight: 700, padding: '2px 6px',
-          borderRadius: 3, letterSpacing: '0.06em',
+          borderRadius: 0, letterSpacing: '0.06em',
           fontFamily: 'JetBrains Mono, monospace',
           background: s.badge, color: s.text, flexShrink: 0,
         }}>{finding.severity}</span>
@@ -116,7 +116,7 @@ export default function ResultsPage({
         </button>
         <div style={{
           background: '#eff6ff', border: '1px solid #bfdbfe',
-          color: '#2563eb', borderRadius: 6, padding: '3px 10px',
+          color: '#2563eb', borderRadius: 0, padding: '3px 10px',
           fontSize: 11, fontWeight: 600, letterSpacing: '0.08em',
           fontFamily: 'JetBrains Mono, monospace',
         }}>RESULTS</div>
@@ -131,7 +131,7 @@ export default function ResultsPage({
           /* Encrypted view */
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, textAlign: 'center', paddingTop: 60 }}>
             <div style={{
-              width: 80, height: 80, borderRadius: 12,
+              width: 80, height: 80, borderRadius: 0,
               background: '#eff6ff',
               border: '1px solid #bfdbfe',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -151,7 +151,7 @@ export default function ResultsPage({
               width: '100%', maxWidth: 560,
               background: '#ffffff',
               border: '1px solid #e2e8f0',
-              borderRadius: 8, padding: '16px 20px',
+              borderRadius: 0, padding: '16px 20px',
               textAlign: 'left',
             }}>
               <div style={{
@@ -200,7 +200,7 @@ export default function ResultsPage({
                   : 'linear-gradient(135deg, #1d4ed8, #2563eb)',
                 color: isDecrypting ? '#3b82f6' : 'white',
                 border: isDecrypting ? '1px solid rgba(37,99,235,0.3)' : 'none',
-                borderRadius: 6, padding: '16px 40px',
+                borderRadius: 0, padding: '16px 40px',
                 fontSize: 15, fontWeight: 800,
                 cursor: isDecrypting || !encrypted ? 'not-allowed' : 'pointer',
                 fontFamily: "'Manrope', sans-serif",
@@ -222,7 +222,7 @@ export default function ResultsPage({
               <div style={{
                 background: '#f0fdf4',
                 border: '1px solid #bbf7d0',
-                color: '#10b981', borderRadius: 6, padding: '5px 14px',
+                color: '#10b981', borderRadius: 0, padding: '5px 14px',
                 fontSize: 11, fontWeight: 700,
                 fontFamily: 'JetBrains Mono, monospace',
               }}>DECRYPTED</div>
@@ -232,7 +232,7 @@ export default function ResultsPage({
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
               <div style={{
                 background: '#ffffff', border: '1px solid #e2e8f0',
-                borderRadius: 8, padding: '16px 20px',
+                borderRadius: 0, padding: '16px 20px',
               }}>
                 <div style={{ fontSize: 9, fontWeight: 700, color: '#475569', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8 }}>HBAR PAID</div>
                 <div style={{ fontSize: 24, fontWeight: 900, color: '#10b981', fontFamily: 'JetBrains Mono, monospace' }}>
@@ -241,7 +241,7 @@ export default function ResultsPage({
               </div>
               <div style={{
                 background: '#ffffff', border: '1px solid #e2e8f0',
-                borderRadius: 8, padding: '16px 20px',
+                borderRadius: 0, padding: '16px 20px',
               }}>
                 <div style={{ fontSize: 9, fontWeight: 700, color: '#475569', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8 }}>FINDINGS</div>
                 <div style={{ fontSize: 24, fontWeight: 900, color: '#f1f5f9', fontFamily: 'JetBrains Mono, monospace' }}>
@@ -250,7 +250,7 @@ export default function ResultsPage({
               </div>
               <div style={{
                 background: '#ffffff', border: '1px solid #e2e8f0',
-                borderRadius: 8, padding: '16px 20px',
+                borderRadius: 0, padding: '16px 20px',
               }}>
                 <div style={{ fontSize: 9, fontWeight: 700, color: '#475569', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8 }}>DURATION</div>
                 <div style={{ fontSize: 24, fontWeight: 900, color: '#f1f5f9', fontFamily: 'JetBrains Mono, monospace' }}>

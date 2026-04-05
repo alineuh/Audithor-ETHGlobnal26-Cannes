@@ -10,6 +10,11 @@ html, body {
 
 body {
   background: #f8fafc;
+  background-image:
+    linear-gradient(rgba(226,232,240,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226,232,240,0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: fixed;
   color: #0f172a;
   font-family: 'Manrope', sans-serif;
 }
@@ -73,11 +78,11 @@ body {
 /* Scrollbars */
 .findings-list::-webkit-scrollbar { width: 3px; }
 .findings-list::-webkit-scrollbar-track { background: transparent; }
-.findings-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+.findings-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 0; }
 
 .code-content::-webkit-scrollbar { width: 3px; }
 .code-content::-webkit-scrollbar-track { background: transparent; }
-.code-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+.code-content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 0; }
 
 /* Textarea / inputs */
 textarea, input, select {

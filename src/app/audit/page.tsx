@@ -63,7 +63,7 @@ function FindingCard({ finding }: { finding: AuditFinding }) {
   const s = SEV[finding.severity] ?? DEFAULT_SEV
   return (
     <div className="finding-card" style={{
-      borderRadius: 6,
+      borderRadius: 0,
       background: '#ffffff',
       border: '1px solid #e2e8f0',
       borderLeft: `3px solid ${s.border}`,
@@ -73,14 +73,14 @@ function FindingCard({ finding }: { finding: AuditFinding }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span style={{
           fontSize: 11, fontWeight: 700, padding: '3px 8px',
-          borderRadius: 3, letterSpacing: '0.06em',
+          borderRadius: 0, letterSpacing: '0.06em',
           fontFamily: 'JetBrains Mono, monospace',
           background: s.badge, color: s.text, border: `1px solid ${s.badgeBorder}`, flexShrink: 0,
         }}>{finding.severity}</span>
         {finding.agent && (
           <span style={{
             fontSize: 10, fontWeight: 600, padding: '3px 8px',
-            borderRadius: 3, letterSpacing: '0.04em',
+            borderRadius: 0, letterSpacing: '0.04em',
             fontFamily: 'JetBrains Mono, monospace',
             background: '#eff6ff', color: '#2563eb',
             border: '1px solid #bfdbfe', flexShrink: 0,
@@ -225,7 +225,7 @@ export default function AuditDashboard() {
                 background: i === 0 ? 'rgba(37,99,235,0.15)' : 'transparent',
                 border: i === 0 ? '1px solid rgba(37,99,235,0.25)' : '1px solid transparent',
                 color: i === 0 ? '#3b82f6' : '#94a3b8',
-                borderRadius: 6, padding: '6px 14px',
+                borderRadius: 0, padding: '6px 14px',
                 fontSize: 14, fontWeight: 600, cursor: 'pointer',
                 fontFamily: 'Manrope, sans-serif', transition: 'all 0.2s',
               }}>{item}</button>
@@ -302,7 +302,7 @@ export default function AuditDashboard() {
                   display: 'flex', alignItems: 'center', gap: 6,
                   background: '#eff6ff',
                   border: '1px solid #bfdbfe',
-                  borderRadius: 6, padding: '6px 14px',
+                  borderRadius: 0, padding: '6px 14px',
                   fontSize: 13, fontWeight: 600, color: '#2563eb',
                   fontFamily: 'JetBrains Mono, monospace',
                   textDecoration: 'none',
@@ -317,12 +317,12 @@ export default function AuditDashboard() {
 
           {/* Progress bar — bigger */}
           <div style={{
-            height: 8, background: '#e2e8f0', borderRadius: 4,
+            height: 8, background: '#e2e8f0', borderRadius: 0,
             position: 'relative', overflow: 'visible',
           }}>
             {status !== 'IDLE' && (
               <div style={{
-                height: '100%', borderRadius: 4,
+                height: '100%', borderRadius: 0,
                 background: status === 'CLOSED'
                   ? 'linear-gradient(90deg, #059669, #10b981)'
                   : 'linear-gradient(90deg, #1d4ed8, #2563eb, #3b82f6)',
@@ -376,7 +376,7 @@ export default function AuditDashboard() {
                       style={{
                         background: isActive ? '#f0fdf4' : selected ? '#eff6ff' : '#ffffff',
                         border: isActive ? '1px solid #16a34a' : selected ? '1px solid #2563eb' : '1px solid #e2e8f0',
-                        borderRadius: 6, padding: '8px 10px',
+                        borderRadius: 0, padding: '8px 10px',
                         cursor: 'pointer',
                         opacity: relevant ? 1 : 0.5,
                         transition: 'all 0.15s',
@@ -388,7 +388,7 @@ export default function AuditDashboard() {
                           {agent.label}
                         </span>
                         <div style={{
-                          width: 14, height: 14, borderRadius: 3,
+                          width: 14, height: 14, borderRadius: 0,
                           background: selected ? '#2563eb' : '#ffffff',
                           border: selected ? 'none' : '1px solid #cbd5e1',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -423,7 +423,7 @@ export default function AuditDashboard() {
               flex: 1, minHeight: 0,
               background: '#ffffff',
               border: '1px solid #e2e8f0',
-              borderRadius: 8, overflow: 'hidden',
+              borderRadius: 0, overflow: 'hidden',
               display: 'flex', flexDirection: 'column',
             }}>
               <div style={{
@@ -488,7 +488,7 @@ export default function AuditDashboard() {
                           placeholder="7f3a4b8c9d2e1f0a..."
                           style={{
                             width: '100%', background: '#ffffff',
-                            border: '1px solid #e2e8f0', borderRadius: 4,
+                            border: '1px solid #e2e8f0', borderRadius: 0,
                             padding: '10px 12px 10px 34px',
                             fontFamily: 'JetBrains Mono, monospace',
                             fontSize: 12, color: '#0f172a', outline: 'none',
@@ -508,7 +508,7 @@ export default function AuditDashboard() {
                       </label>
                       <select style={{
                         width: '100%', background: '#ffffff',
-                        border: '1px solid #e2e8f0', borderRadius: 4,
+                        border: '1px solid #e2e8f0', borderRadius: 0,
                         padding: '10px 12px', fontSize: 12,
                         color: '#0f172a', outline: 'none',
                       }}>
@@ -520,7 +520,7 @@ export default function AuditDashboard() {
 
                     <div style={{
                       background: '#f8fafc', border: '1px solid #e2e8f0',
-                      borderRadius: 4, padding: '10px 12px',
+                      borderRadius: 0, padding: '10px 12px',
                       fontSize: 11.5, color: '#475569', lineHeight: 1.6,
                     }}>
                       The scanner will fetch the verified Solidity source from the block explorer and analyze it in real time.
@@ -534,7 +534,7 @@ export default function AuditDashboard() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
               <div style={{
                 display: 'inline-flex', alignItems: 'center', gap: 5,
-                borderRadius: 4, padding: '4px 10px', fontSize: 10,
+                borderRadius: 0, padding: '4px 10px', fontSize: 10,
                 fontWeight: 600, fontFamily: 'JetBrains Mono, monospace',
                 background: '#f8fafc', border: '1px solid #e2e8f0',
                 color: status === 'ACTIVE' ? '#16a34a' : status === 'CLOSED' ? '#2563eb' : '#94a3b8',
@@ -564,7 +564,7 @@ export default function AuditDashboard() {
                   : '#2563eb',
                 color: status === 'ACTIVE' ? '#64748b' : status === 'CLOSED' ? '#16a34a' : 'white',
                 border: status === 'ACTIVE' ? '1px solid #e2e8f0' : status === 'CLOSED' ? '1px solid #bbf7d0' : 'none',
-                borderRadius: 6, padding: '16px 24px',
+                borderRadius: 0, padding: '16px 24px',
                 fontSize: 16, fontWeight: 700,
                 cursor: status === 'ACTIVE' ? 'not-allowed' : 'pointer',
                 width: '100%', fontFamily: 'Manrope, sans-serif',
@@ -589,7 +589,7 @@ export default function AuditDashboard() {
                   background: '#eff6ff',
                   color: '#2563eb',
                   border: '1px solid #bfdbfe',
-                  borderRadius: 6, padding: '12px 24px',
+                  borderRadius: 0, padding: '12px 24px',
                   fontSize: 13, fontWeight: 700,
                   cursor: 'pointer',
                   width: '100%', fontFamily: 'Manrope, sans-serif',
@@ -613,7 +613,7 @@ export default function AuditDashboard() {
                 alignItems: 'center', justifyContent: 'center',
                 background: '#f8fafc',
                 border: '1px dashed #e2e8f0',
-                borderRadius: 6, gap: 16,
+                borderRadius: 0, gap: 16,
               }}>
                 <div style={{ width: 56, height: 56, position: 'relative', opacity: 0.25 }}>
                   <div style={{ position: 'absolute', top: 0, left: 0, width: 16, height: 16, borderTop: '2px solid #e2e8f0', borderLeft: '2px solid #e2e8f0' }}/>
@@ -647,7 +647,7 @@ export default function AuditDashboard() {
                       style={{
                         background: '#f8fafc',
                         border: '1px solid #e2e8f0',
-                        borderRadius: 4,
+                        borderRadius: 0,
                         borderTop: `2px solid ${s.color}`,
                         padding: '10px 12px',
                         cursor: 'pointer',
@@ -672,7 +672,7 @@ export default function AuditDashboard() {
                 <div style={{
                   flex: 1, background: '#ffffff',
                   border: '1px solid #e2e8f0',
-                  borderRadius: 6, overflow: 'hidden',
+                  borderRadius: 0, overflow: 'hidden',
                   display: 'flex', flexDirection: 'column', minHeight: 0,
                 }}>
                   <div style={{
@@ -693,7 +693,7 @@ export default function AuditDashboard() {
                         {findings.length > 0 && (
                           <span style={{
                             marginLeft: 8, background: '#2563eb', color: 'white',
-                            borderRadius: 4, padding: '1px 7px', fontSize: 10, fontWeight: 700,
+                            borderRadius: 0, padding: '1px 7px', fontSize: 10, fontWeight: 700,
                           }}>{findings.length}</span>
                         )}
                       </div>
@@ -706,7 +706,7 @@ export default function AuditDashboard() {
                           onClick={() => setActiveFilter(null)}
                           style={{
                             background: 'none', border: '1px solid #e2e8f0',
-                            color: '#64748b', borderRadius: 4,
+                            color: '#64748b', borderRadius: 0,
                             padding: '2px 8px', fontSize: 10,
                             cursor: 'pointer', fontFamily: 'JetBrains Mono, monospace', fontWeight: 600,
                           }}
