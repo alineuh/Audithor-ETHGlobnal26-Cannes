@@ -217,14 +217,6 @@ export default function AuditDashboard() {
             </div>
           </button>
 
-          {/* Change 1: borderRadius 20→6 */}
-          <div style={{
-            background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.25)',
-            color: '#3b82f6', borderRadius: 6, padding: '3px 10px',
-            fontSize: 12, fontWeight: 600, letterSpacing: '0.08em',
-            fontFamily: 'JetBrains Mono, monospace',
-          }}>HEDERA TESTNET</div>
-
           <div style={{ flex: 1 }}/>
 
           <div style={{ display: 'flex', gap: 4 }}>
@@ -358,33 +350,6 @@ export default function AuditDashboard() {
 
           {/* LEFT COLUMN */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: 'calc(100vh - 160px)', minHeight: 0 }}>
-
-            {/* Hero banner — compact */}
-            <div style={{
-              background: 'rgba(37,99,235,0.06)',
-              border: '1px solid rgba(37,99,235,0.15)',
-              borderRadius: 8, padding: '10px 14px',
-              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              flexShrink: 0,
-            }}>
-              <div>
-                <div style={{ fontSize: 11, color: '#475569', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.1em', fontWeight: 600, marginBottom: 3 }}>
-                  SMART CONTRACT AUDIT
-                </div>
-                <div style={{ fontSize: 17, fontWeight: 700, color: '#e2f0f7', letterSpacing: '-0.01em' }}>
-                  AI-Powered Security Scanner
-                </div>
-                <div style={{ fontSize: 13, color: '#475569', marginTop: 2 }}>
-                  Pay per second · Streaming on Hedera
-                </div>
-              </div>
-              <div style={{
-                width: 32, height: 32, borderRadius: 6,
-                background: 'rgba(37,99,235,0.12)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 14, flexShrink: 0,
-              }}>🔍</div>
-            </div>
 
             {/* Agent selector — toggleable cards */}
             <div style={{ flexShrink: 0 }}>
