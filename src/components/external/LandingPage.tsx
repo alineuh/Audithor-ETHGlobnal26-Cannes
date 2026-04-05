@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic';
 import AudithorLogo from '@/components/external/AudithorLogo';
 import ClickSpark from '@/components/external/ClickSpark';
 import PillNav from '@/components/external/PillNav';
-import BorderGlow from '@/components/external/BorderGlow';
 
 const RippleGrid = dynamic(() => import('@/components/external/RippleGrid'), { ssr: false });
 
@@ -50,20 +49,20 @@ function KpiCard({ value, suffix, label, sub }: {
   return (
     <div ref={ref} style={{
       textAlign: 'center', padding: '28px 20px',
-      background: 'rgba(255,255,255,0.03)',
-      border: '1px solid rgba(37,99,235,0.18)',
+      background: '#ffffff',
+      border: '1px solid #e2e8f0',
       borderRadius: 8,
     }}>
       <div style={{
         fontSize: 48, fontWeight: 900, lineHeight: 1,
-        fontFamily: 'Sora, sans-serif', letterSpacing: '-0.04em',
+        fontFamily: 'Manrope, sans-serif', letterSpacing: '-0.04em',
         background: 'linear-gradient(135deg, #60a5fa, #2563eb)',
         WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
       }}>
         {count}{suffix}
       </div>
-      <div style={{ fontSize: 14, fontWeight: 700, color: '#e2f0f7', marginTop: 10 }}>{label}</div>
-      <div style={{ fontSize: 11, color: '#475569', marginTop: 4 }}>{sub}</div>
+      <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a', marginTop: 10 }}>{label}</div>
+      <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>{sub}</div>
     </div>
   );
 }
@@ -73,26 +72,28 @@ function FeatureCard({ icon, title, desc, tag }: {
   icon: string; title: string; desc: string; tag?: string;
 }) {
   return (
-    <BorderGlow
-      backgroundColor="rgba(10,15,30,0.8)"
-      glowColor="220 80 60"
-      borderRadius={8}
-      style={{ padding: '24px 20px' }}
+    <div
+      style={{
+        background: '#ffffff',
+        border: '1px solid #e2e8f0',
+        borderRadius: 8,
+        padding: '24px 20px',
+      }}
     >
       <div style={{ fontSize: 28, marginBottom: 14 }}>{icon}</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: '#e2f0f7' }}>{title}</div>
+        <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>{title}</div>
         {tag && (
           <span style={{
             fontSize: 9, fontWeight: 700, padding: '2px 7px',
-            background: 'rgba(37,99,235,0.2)', color: '#60a5fa',
-            border: '1px solid rgba(37,99,235,0.3)', borderRadius: 4,
+            background: '#eff6ff', color: '#2563eb',
+            border: '1px solid #bfdbfe', borderRadius: 4,
             letterSpacing: '0.06em',
           }}>{tag}</span>
         )}
       </div>
       <div style={{ fontSize: 12, color: '#64748b', lineHeight: 1.6 }}>{desc}</div>
-    </BorderGlow>
+    </div>
   );
 }
 
@@ -100,18 +101,18 @@ function FeatureCard({ icon, title, desc, tag }: {
 function ArchDiagram() {
   return (
     <div style={{
-      background: 'rgba(255,255,255,0.02)',
-      border: '1px solid rgba(37,99,235,0.15)',
+      background: '#f8fafc',
+      border: '1px solid #e2e8f0',
       borderRadius: 8, padding: '32px 24px',
     }}>
       {/* Top: Dashboard */}
       <div style={{ textAlign: 'center', marginBottom: 24 }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(37,99,235,0.15)',
-          border: '1px solid rgba(37,99,235,0.4)',
+          background: '#eff6ff',
+          border: '1px solid #bfdbfe',
           borderRadius: 6, padding: '10px 32px',
-          fontSize: 13, fontWeight: 700, color: '#93c5fd',
+          fontSize: 13, fontWeight: 700, color: '#2563eb',
         }}>
           Unified Dashboard — Real-time Findings & Audit Proof
         </div>
@@ -119,17 +120,17 @@ function ArchDiagram() {
 
       {/* Vertical line */}
       <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 0 }}>
-        <div style={{ width: 1, height: 24, background: 'rgba(37,99,235,0.4)' }}/>
+        <div style={{ width: 1, height: 24, background: '#bfdbfe' }}/>
       </div>
 
       {/* Center: ASPM */}
       <div style={{ textAlign: 'center', marginBottom: 0 }}>
         <div style={{
           display: 'inline-block',
-          background: 'linear-gradient(135deg, rgba(37,99,235,0.25), rgba(29,78,216,0.15))',
-          border: '2px solid rgba(37,99,235,0.5)',
+          background: '#eff6ff',
+          border: '2px solid #2563eb',
           borderRadius: 6, padding: '14px 48px',
-          fontSize: 15, fontWeight: 800, color: '#e2f0f7',
+          fontSize: 15, fontWeight: 800, color: '#0f172a',
         }}>
           Audithor Security Engine
         </div>
@@ -139,7 +140,7 @@ function ArchDiagram() {
       <div style={{ display: 'flex', justifyContent: 'center', gap: 120, margin: '0 0 0 0' }}>
         {['', '', ''].map((_, i) => (
           <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ width: 1, height: 28, background: 'rgba(37,99,235,0.3)' }}/>
+            <div style={{ width: 1, height: 28, background: '#bfdbfe' }}/>
           </div>
         ))}
       </div>
@@ -148,10 +149,10 @@ function ArchDiagram() {
       <div style={{ textAlign: 'center', marginBottom: 0 }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(96,165,250,0.08)',
-          border: '1px solid rgba(96,165,250,0.25)',
+          background: '#eff6ff',
+          border: '1px solid #bfdbfe',
           borderRadius: 6, padding: '10px 48px',
-          fontSize: 13, fontWeight: 700, color: '#93c5fd',
+          fontSize: 13, fontWeight: 700, color: '#2563eb',
         }}>
           ⚡ AI-Powered — 7 Agents across 2 Auto-Detected Pipelines
         </div>
@@ -160,7 +161,7 @@ function ArchDiagram() {
       {/* Auto-detect note */}
       <div style={{ textAlign: 'center', margin: '10px 0 0' }}>
         <span style={{
-          fontSize: 11, color: '#475569',
+          fontSize: 11, color: '#64748b',
           fontFamily: 'JetBrains Mono, monospace',
           fontStyle: 'italic',
         }}>
@@ -172,7 +173,7 @@ function ArchDiagram() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, margin: '0' }}>
         {[0,1,2].map(i => (
           <div key={i} style={{ display: 'flex', justifyContent: 'center' }}>
-            <div style={{ width: 1, height: 28, background: 'rgba(37,99,235,0.25)' }}/>
+            <div style={{ width: 1, height: 28, background: '#bfdbfe' }}/>
           </div>
         ))}
       </div>
@@ -194,17 +195,17 @@ function ArchDiagram() {
           },
         ].map(col => (
           <div key={col.title} style={{
-            background: 'rgba(37,99,235,0.06)',
-            border: '1px solid rgba(37,99,235,0.2)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: 6, padding: '16px 14px',
           }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: '#93c5fd', marginBottom: 12 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: '#2563eb', marginBottom: 12 }}>
               {col.title}
             </div>
             {col.items.map(item => (
               <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 7 }}>
                 <span style={{ color: '#2563eb', fontSize: 10, flexShrink: 0 }}>↘</span>
-                <span style={{ fontSize: 11, color: '#94a3b8' }}>{item}</span>
+                <span style={{ fontSize: 11, color: '#64748b' }}>{item}</span>
               </div>
             ))}
           </div>
@@ -215,8 +216,8 @@ function ArchDiagram() {
       <div style={{
         display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)',
         gap: 0, marginTop: 24,
-        background: 'rgba(37,99,235,0.06)',
-        border: '1px solid rgba(37,99,235,0.15)',
+        background: '#eff6ff',
+        border: '1px solid #e2e8f0',
         borderRadius: 6, overflow: 'hidden',
       }}>
         {[
@@ -227,14 +228,14 @@ function ArchDiagram() {
         ].map((s, i) => (
           <div key={s.label} style={{
             padding: '16px 12px', textAlign: 'center',
-            borderRight: i < 3 ? '1px solid rgba(37,99,235,0.12)' : 'none',
+            borderRight: i < 3 ? '1px solid #e2e8f0' : 'none',
           }}>
             <div style={{
               fontSize: 20, fontWeight: 900,
               fontFamily: 'JetBrains Mono, monospace',
-              color: '#60a5fa',
+              color: '#2563eb',
             }}>{s.num}</div>
-            <div style={{ fontSize: 10, color: '#475569', marginTop: 4 }}>{s.label}</div>
+            <div style={{ fontSize: 10, color: '#64748b', marginTop: 4 }}>{s.label}</div>
           </div>
         ))}
       </div>
@@ -248,14 +249,13 @@ function PricingCard({ name, model, price, features, recommended, color }: {
   features: string[]; recommended?: boolean; color: string;
 }) {
   return (
-    <BorderGlow
-      backgroundColor={recommended ? 'rgba(37,99,235,0.08)' : '#0a0f1e'}
-      glowColor="220 80 60"
-      borderRadius={8}
+    <div
       style={{
+        background: recommended ? '#eff6ff' : '#ffffff',
+        border: recommended ? '2px solid #2563eb' : '1px solid #e2e8f0',
+        borderRadius: 8,
         padding: '24px 20px',
         position: 'relative',
-        border: recommended ? '2px solid rgba(37,99,235,0.5)' : '1px solid rgba(37,99,235,0.15)',
       }}
     >
       {recommended && (
@@ -268,21 +268,21 @@ function PricingCard({ name, model, price, features, recommended, color }: {
           letterSpacing: '0.08em', whiteSpace: 'nowrap',
         }}>RECOMMENDED</div>
       )}
-      <div style={{ fontSize: 16, fontWeight: 800, color: '#e2f0f7', marginBottom: 4 }}>{name}</div>
-      <div style={{ fontSize: 11, color: '#475569', fontFamily: 'JetBrains Mono, monospace', marginBottom: 16 }}>{model}</div>
+      <div style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', marginBottom: 4 }}>{name}</div>
+      <div style={{ fontSize: 11, color: '#64748b', fontFamily: 'JetBrains Mono, monospace', marginBottom: 16 }}>{model}</div>
       <div style={{
         fontSize: 28, fontWeight: 900,
         fontFamily: 'JetBrains Mono, monospace',
         color, lineHeight: 1, marginBottom: 4,
       }}>{price}</div>
-      <div style={{ fontSize: 10, color: '#475569', marginBottom: 20 }}>per second of compute</div>
+      <div style={{ fontSize: 10, color: '#64748b', marginBottom: 20 }}>per second of compute</div>
       {features.map(f => (
         <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 8, alignItems: 'flex-start' }}>
           <span style={{ color: '#2563eb', flexShrink: 0, marginTop: 1 }}>✓</span>
-          <span style={{ fontSize: 12, color: '#94a3b8' }}>{f}</span>
+          <span style={{ fontSize: 12, color: '#64748b' }}>{f}</span>
         </div>
       ))}
-    </BorderGlow>
+    </div>
   );
 }
 
@@ -292,18 +292,18 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
 
   return (
     <div style={{
-      background: '#060b18',
-      color: '#e2f0f7',
-      fontFamily: "'Sora', sans-serif",
+      background: '#ffffff',
+      color: '#0f172a',
+      fontFamily: "'Manrope', sans-serif",
       overflowY: 'auto',
       overflowX: 'hidden',
     }}>
       {/* Logo */}
       <div style={{ padding: '20px 48px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <AudithorLogo size={36} />
-        <span style={{ fontSize: 20, fontWeight: 800, fontFamily: 'Sora, sans-serif' }}>
+        <span style={{ fontSize: 20, fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>
           <span style={{ color: '#60a5fa' }}>Audit</span>
-          <span style={{ color: '#e2f0f7' }}>hor</span>
+          <span style={{ color: '#0f172a' }}>hor</span>
         </span>
       </div>
 
@@ -316,22 +316,16 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
         overflow: 'hidden',
       }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-          <RippleGrid gridColor="#2563eb" rippleIntensity={0.035}
-            gridSize={9} gridThickness={20} opacity={0.5} mouseInteraction={true}/>
+          <RippleGrid gridColor="#93c5fd" rippleIntensity={0.035}
+            gridSize={9} gridThickness={20} opacity={0.3} mouseInteraction={true}/>
         </div>
-        <div style={{
-          position: 'absolute', top: '20%', left: '50%',
-          transform: 'translateX(-50%)',
-          width: 600, height: 600, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }}/>
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 820 }}>
           <h1 style={{
             fontSize: 'clamp(36px, 6vw, 68px)',
             fontWeight: 900, letterSpacing: '-0.04em',
             lineHeight: 1.1, marginBottom: 24,
+            color: '#0f172a',
           }}>
             Smart contract security,<br/>
             <span style={{
@@ -345,7 +339,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             maxWidth: 560, margin: '0 auto 40px',
           }}>
             AI-powered vulnerability scanning on Hedera. Confidential report delivery via Chainlink TEE.
-            Pay exactly for what you use — from <strong style={{ color: '#93c5fd' }}>$0.01 per scan</strong>.
+            Pay exactly for what you use — from <strong style={{ color: '#2563eb' }}>$0.01 per scan</strong>.
           </p>
 
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -355,13 +349,13 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 onMouseEnter={() => setCtaHovered(true)}
                 onMouseLeave={() => setCtaHovered(false)}
                 style={{
-                  background: 'linear-gradient(135deg, #1d4ed8, #2563eb)',
+                  background: '#2563eb',
                   color: 'white', border: 'none', borderRadius: 6,
                   padding: '16px 40px', fontSize: 16, fontWeight: 800,
-                  cursor: 'pointer', fontFamily: 'Sora, sans-serif',
+                  cursor: 'pointer', fontFamily: 'Manrope, sans-serif',
                   boxShadow: ctaHovered
-                    ? '0 8px 40px rgba(37,99,235,0.55)'
-                    : '0 4px 24px rgba(37,99,235,0.35)',
+                    ? '0 8px 24px rgba(37,99,235,0.4)'
+                    : '0 4px 12px rgba(37,99,235,0.3)',
                   transform: ctaHovered ? 'translateY(-2px)' : 'none',
                   transition: 'all 0.2s',
                   position: 'relative', zIndex: 1,
@@ -372,11 +366,11 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
 
             <a href="#architecture" style={{
               background: 'transparent',
-              color: '#60a5fa',
-              border: '1px solid rgba(37,99,235,0.3)',
+              color: '#2563eb',
+              border: '1px solid #cbd5e1',
               borderRadius: 6, padding: '16px 32px',
               fontSize: 16, fontWeight: 700,
-              cursor: 'pointer', fontFamily: 'Sora, sans-serif',
+              cursor: 'pointer', fontFamily: 'Manrope, sans-serif',
               textDecoration: 'none',
               transition: 'all 0.2s',
             }}>
@@ -390,9 +384,9 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       {/* ── KPI MARKET ── */}
       <section style={{
         padding: '80px 64px',
-        background: '#0a0f1e',
-        borderTop: '1px solid rgba(37,99,235,0.1)',
-        borderBottom: '1px solid rgba(37,99,235,0.1)',
+        background: '#f8fafc',
+        borderTop: '1px solid #e2e8f0',
+        borderBottom: '1px solid #e2e8f0',
       }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 64, alignItems: 'start' }}>
 
@@ -401,10 +395,10 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 16 }}>
               WHY IT MATTERS
             </div>
-            <h2 style={{ fontSize: 36, fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.15, color: '#e2f0f7', marginBottom: 20 }}>
+            <h2 style={{ fontSize: 36, fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.15, color: '#0f172a', marginBottom: 20 }}>
               Web3 security is broken.
             </h2>
-            <p style={{ fontSize: 14, color: '#475569', lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: '#64748b', lineHeight: 1.7 }}>
               Every year, billions are lost to smart contract vulnerabilities that could have been caught.
               The tools to prevent this exist — but they're inaccessible, slow, and expensive.
               Audithor changes that.
@@ -418,26 +412,28 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               { num: '85%', label: 'Were preventable', sub: 'exploited known vulnerability patterns' },
               { num: '$500M', label: 'Audit market 2024', sub: 'growing 35% year over year' },
               { num: '15,000+', label: 'Active Web3 projects', sub: 'deploying smart contracts today' },
-            ].map((kpi, i) => (
-              <BorderGlow
+            ].map((kpi) => (
+              <div
                 key={kpi.label}
-                backgroundColor={i === 1 || i === 2 ? '#0f172a' : '#0d1422'}
-                glowColor="220 80 60"
-                borderRadius={8}
-                style={{ padding: '32px 28px' }}
+                style={{
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: 8,
+                  padding: '32px 28px',
+                }}
               >
                 <div style={{
                   fontSize: 52,
                   fontWeight: 900,
                   letterSpacing: '-0.04em',
                   lineHeight: 1,
-                  color: '#e2f0f7',
-                  fontFamily: "'Sora', sans-serif",
+                  color: '#0f172a',
+                  fontFamily: "'Manrope', sans-serif",
                   marginBottom: 16,
                 }}>{kpi.num}</div>
-                <div style={{ fontSize: 16, fontWeight: 700, color: '#e2f0f7', marginBottom: 6 }}>{kpi.label}</div>
-                <div style={{ fontSize: 13, color: '#475569', lineHeight: 1.5 }}>{kpi.sub}</div>
-              </BorderGlow>
+                <div style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{kpi.label}</div>
+                <div style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.5 }}>{kpi.sub}</div>
+              </div>
             ))}
           </div>
         </div>
@@ -446,20 +442,20 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       {/* ── AUDITHOR NUMBERS ── */}
       <section style={{
         padding: '80px 64px',
-        background: '#060b18',
+        background: '#ffffff',
       }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
             <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 14 }}>
               AUDITHOR BY THE NUMBERS
             </div>
-            <h2 style={{ fontSize: 36, fontWeight: 900, letterSpacing: '-0.03em', color: '#e2f0f7' }}>
+            <h2 style={{ fontSize: 36, fontWeight: 900, letterSpacing: '-0.03em', color: '#0f172a' }}>
               Fast, cheap, and <span style={{ background: 'linear-gradient(135deg, #60a5fa, #2563eb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>verifiable.</span>
             </h2>
           </div>
 
           {/* 4 stats in a row */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 1, background: 'rgba(37,99,235,0.1)', borderRadius: 8, overflow: 'hidden' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 1, background: '#e2e8f0', borderRadius: 8, overflow: 'hidden' }}>
             {[
               { num: '$0.01', label: 'Minimum scan cost', sub: 'vs $15,000+ traditional' },
               { num: '60s', label: 'Max scan duration', sub: 'vs 4-8 weeks traditional' },
@@ -468,7 +464,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             ].map(stat => (
               <div key={stat.label} style={{
                 padding: '40px 28px',
-                background: '#060b18',
+                background: '#ffffff',
                 textAlign: 'center',
               }}>
                 <div style={{
@@ -476,10 +472,10 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   letterSpacing: '-0.04em', lineHeight: 1,
                   background: 'linear-gradient(135deg, #60a5fa, #2563eb)',
                   WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                  marginBottom: 14, fontFamily: "'Sora', sans-serif",
+                  marginBottom: 14, fontFamily: "'Manrope', sans-serif",
                 }}>{stat.num}</div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#e2f0f7', marginBottom: 6 }}>{stat.label}</div>
-                <div style={{ fontSize: 11, color: '#334155' }}>{stat.sub}</div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{stat.label}</div>
+                <div style={{ fontSize: 11, color: '#94a3b8' }}>{stat.sub}</div>
               </div>
             ))}
           </div>
@@ -506,31 +502,33 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 color: '#9333ea',
               },
             ].map(s => (
-              <BorderGlow
+              <div
                 key={s.name}
-                backgroundColor="#0a0f1e"
-                glowColor="220 80 60"
-                borderRadius={8}
-                style={{ padding: '24px 20px' }}
+                style={{
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: 8,
+                  padding: '24px 20px',
+                }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span style={{ fontSize: 20 }}>{s.logo}</span>
-                    <span style={{ fontSize: 15, fontWeight: 800, color: '#e2f0f7' }}>{s.name}</span>
+                    <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>{s.name}</span>
                   </div>
                   <div style={{
-                    background: 'rgba(37,99,235,0.1)',
-                    border: '1px solid rgba(37,99,235,0.25)',
+                    background: '#eff6ff',
+                    border: '1px solid #bfdbfe',
                     borderRadius: 4, padding: '3px 8px',
-                    fontSize: 11, fontWeight: 700, color: '#60a5fa',
+                    fontSize: 11, fontWeight: 700, color: '#2563eb',
                     fontFamily: 'JetBrains Mono, monospace',
                   }}>{s.prize}</div>
                 </div>
                 <div style={{ fontSize: 10, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.08em', marginBottom: 10 }}>
                   {s.track}
                 </div>
-                <div style={{ fontSize: 12, color: '#475569', lineHeight: 1.6 }}>{s.desc}</div>
-              </BorderGlow>
+                <div style={{ fontSize: 12, color: '#64748b', lineHeight: 1.6 }}>{s.desc}</div>
+              </div>
             ))}
           </div>
         </div>
@@ -543,8 +541,8 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
               WHY AUDITHOR
             </div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em' }}>
-              Traditional audits vs <span style={{ color: '#60a5fa' }}>Audithor</span>
+            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
+              Traditional audits vs <span style={{ color: '#2563eb' }}>Audithor</span>
             </h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
@@ -555,8 +553,8 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             ].map(row => (
               <div key={row.label} style={{
                 padding: '24px 20px',
-                background: row.dim ? 'rgba(255,255,255,0.01)' : 'rgba(37,99,235,0.08)',
-                border: `2px solid ${row.dim ? 'rgba(255,255,255,0.06)' : 'rgba(37,99,235,0.4)'}`,
+                background: row.dim ? '#f8fafc' : '#eff6ff',
+                border: row.dim ? '1px solid #e2e8f0' : '2px solid #2563eb',
                 borderRadius: 8,
               }}>
                 <div style={{ fontSize: 13, fontWeight: 700, color: row.color, marginBottom: 20 }}>{row.label}</div>
@@ -569,11 +567,11 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   <div key={item.k} style={{
                     display: 'flex', justifyContent: 'space-between',
                     padding: '8px 0',
-                    borderBottom: '1px solid rgba(255,255,255,0.04)',
+                    borderBottom: '1px solid #f1f5f9',
                     fontSize: 12,
                   }}>
-                    <span style={{ color: '#475569' }}>{item.k}</span>
-                    <span style={{ color: '#e2f0f7', fontWeight: 600 }}>{item.v}</span>
+                    <span style={{ color: '#64748b' }}>{item.k}</span>
+                    <span style={{ color: '#0f172a', fontWeight: 600 }}>{item.v}</span>
                   </div>
                 ))}
               </div>
@@ -585,15 +583,15 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       {/* ── FEATURES ── */}
       <section id="features" style={{
         padding: '72px 48px',
-        background: 'rgba(37,99,235,0.03)',
-        borderTop: '1px solid rgba(37,99,235,0.1)',
+        background: '#f8fafc',
+        borderTop: '1px solid #e2e8f0',
       }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
               FEATURES
             </div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em' }}>
+            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
               Everything you need to secure your contracts
             </h2>
           </div>
@@ -621,10 +619,10 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
               ARCHITECTURE
             </div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em' }}>
+            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
               How Audithor works
             </h2>
-            <p style={{ fontSize: 14, color: '#475569', marginTop: 12, maxWidth: 560, margin: '12px auto 0' }}>
+            <p style={{ fontSize: 14, color: '#64748b', marginTop: 12, maxWidth: 560, margin: '12px auto 0' }}>
               Three sponsor technologies, one cohesive security product.
             </p>
           </div>
@@ -635,18 +633,18 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       {/* ── PRICING ── */}
       <section id="pricing" style={{
         padding: '72px 48px',
-        background: 'rgba(37,99,235,0.03)',
-        borderTop: '1px solid rgba(37,99,235,0.1)',
+        background: '#f8fafc',
+        borderTop: '1px solid #e2e8f0',
       }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <div style={{ fontSize: 11, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.12em', marginBottom: 12 }}>
               PRICING
             </div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em' }}>
+            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.03em', color: '#0f172a' }}>
               Choose your AI agent
             </h2>
-            <p style={{ fontSize: 14, color: '#475569', marginTop: 12 }}>
+            <p style={{ fontSize: 14, color: '#64748b', marginTop: 12 }}>
               5 specialized agents across 2 auto-detected pipelines. The nanopayment stream pays each LLM directly.
             </p>
           </div>
@@ -654,12 +652,12 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
 
             {/* Row 1: 2 DeepSeek agents */}
-            <div style={{ background: '#0a0f1e', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 8, padding: '24px 20px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 8, padding: '24px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#e2f0f7' }}>InjectionAgent</span>
+                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>InjectionAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#60a5fa', background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 4, padding: '2px 8px' }}>DeepSeek-V3</span>
               </div>
-              <div style={{ fontSize: 10, color: '#334155', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Web APIs · Backend services · Database layers</div>
+              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Web APIs · Backend services · Database layers</div>
               {['SQL Injection — string concatenation in queries', 'Command Injection — exec(), spawn(), eval()', 'XSS — unescaped output, innerHTML', 'SSRF — HTTP requests from user input', 'Template Injection — Jinja2, Handlebars', 'Path Traversal — ../ in file access'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
                   <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 11 }}>✓</span>
@@ -668,12 +666,12 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               ))}
             </div>
 
-            <div style={{ background: '#0a0f1e', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 8, padding: '24px 20px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 8, padding: '24px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#e2f0f7' }}>CryptoAgent</span>
+                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>CryptoAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#60a5fa', background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 4, padding: '2px 8px' }}>DeepSeek-V3</span>
               </div>
-              <div style={{ fontSize: 10, color: '#334155', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Any codebase handling secrets or encryption</div>
+              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Any codebase handling secrets or encryption</div>
               {['Hardcoded secrets — API keys, tokens in source', 'Weak hashing — MD5/SHA1, missing salt', 'Insecure PRNG — Math.random() for tokens', 'Weak encryption — ECB mode, reused IV', 'Key management — unprotected env vars', 'TLS/certificate — verify=False, rejectUnauthorized'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
                   <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 11 }}>✓</span>
@@ -683,12 +681,12 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             </div>
 
             {/* Row 2: 2 Gemini agents */}
-            <div style={{ background: '#0a0f1e', border: '1px solid rgba(96,165,250,0.2)', borderRadius: 8, padding: '24px 20px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 8, padding: '24px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#e2f0f7' }}>AuthAgent</span>
+                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>AuthAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#34d399', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: 4, padding: '2px 8px' }}>Gemini 1.5 Flash</span>
               </div>
-              <div style={{ fontSize: 10, color: '#334155', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Auth systems · APIs with user roles · OAuth flows</div>
+              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Auth systems · APIs with user roles · OAuth flows</div>
               {['JWT misconfiguration — alg:none, weak secret', 'IDOR — resource access without ownership check', 'Broken Access Control — missing role checks', 'Session Management — tokens not invalidated', 'OAuth/OIDC flaws — missing state, redirect_uri', 'Privilege Escalation — role modification client-side'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
                   <span style={{ color: '#10b981', flexShrink: 0, fontSize: 11 }}>✓</span>
@@ -697,12 +695,12 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               ))}
             </div>
 
-            <div style={{ background: '#0a0f1e', border: '1px solid rgba(96,165,250,0.2)', borderRadius: 8, padding: '24px 20px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 8, padding: '24px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#e2f0f7' }}>DataLeakAgent</span>
+                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>DataLeakAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#34d399', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: 4, padding: '2px 8px' }}>Gemini 1.5 Flash</span>
               </div>
-              <div style={{ fontSize: 10, color: '#334155', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>APIs · Services handling PII or financial data</div>
+              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>APIs · Services handling PII or financial data</div>
               {['Sensitive data in logs — passwords, PII plaintext', 'Overpermissive CORS — Allow-Origin: * on auth routes', 'Information disclosure — stack traces in prod', 'Insecure data at rest — unencrypted in DB or files', 'HTTP vs HTTPS — hardcoded http://, missing HSTS', 'Cache-Control — missing headers on sensitive responses'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
                   <span style={{ color: '#10b981', flexShrink: 0, fontSize: 11 }}>✓</span>
@@ -714,20 +712,20 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
 
           {/* Row 3: ValidatorAgent — full width */}
           <div style={{
-            background: 'linear-gradient(135deg, rgba(37,99,235,0.08), rgba(29,78,216,0.05))',
-            border: '2px solid rgba(37,99,235,0.35)',
+            background: '#eff6ff',
+            border: '2px solid #2563eb',
             borderRadius: 8, padding: '24px 28px',
             display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start',
             marginBottom: 40,
           }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 800, color: '#e2f0f7' }}>ValidatorAgent</span>
+                <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>ValidatorAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#a78bfa', background: 'rgba(167,139,250,0.08)', border: '1px solid rgba(167,139,250,0.2)', borderRadius: 4, padding: '2px 8px' }}>Groq / Llama 3.3 70B</span>
                 <span style={{ fontSize: 9, fontWeight: 700, background: '#2563eb', color: 'white', borderRadius: 4, padding: '2px 8px', letterSpacing: '0.06em' }}>SHARED · RUNS LAST</span>
               </div>
-              <div style={{ fontSize: 10, color: '#334155', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Both pipelines · Smart contract + Classic code</div>
-              <div style={{ fontSize: 12, color: '#475569', lineHeight: 1.7 }}>
+              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Both pipelines · Smart contract + Classic code</div>
+              <div style={{ fontSize: 12, color: '#64748b', lineHeight: 1.7 }}>
                 The ValidatorAgent runs after all other agents complete. It cross-references findings from all pipelines, eliminates duplicates and false positives, generates PoC sketches, and promotes severity based on combined context.
               </div>
             </div>
@@ -742,11 +740,11 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           </div>
           {/* Criticality bonuses */}
           <div style={{
-            background: 'rgba(255,255,255,0.02)',
-            border: '1px solid rgba(37,99,235,0.15)',
+            background: '#f8fafc',
+            border: '1px solid #e2e8f0',
             borderRadius: 8, padding: '20px 24px',
           }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: '#475569', letterSpacing: '0.1em', marginBottom: 14 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', letterSpacing: '0.1em', marginBottom: 14 }}>
               CRITICALITY BONUSES — ALL TIERS
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
@@ -756,10 +754,10 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 { sev: 'MEDIUM', bonus: '+$0.005', color: '#f59e0b', cvss: '4.0–6.9' },
                 { sev: 'LOW', bonus: '+$0.001', color: '#3b82f6', cvss: '0.1–3.9' },
               ].map(s => (
-                <div key={s.sev} style={{ textAlign: 'center', padding: '12px', background: 'rgba(255,255,255,0.02)', borderRadius: 6 }}>
+                <div key={s.sev} style={{ textAlign: 'center', padding: '12px', background: '#ffffff', borderRadius: 6, border: '1px solid #e2e8f0' }}>
                   <div style={{ fontSize: 9, fontWeight: 700, color: s.color, letterSpacing: '0.08em', marginBottom: 6 }}>{s.sev}</div>
                   <div style={{ fontSize: 18, fontWeight: 900, color: s.color, fontFamily: 'JetBrains Mono, monospace' }}>{s.bonus}</div>
-                  <div style={{ fontSize: 10, color: '#334155', marginTop: 4 }}>CVSS {s.cvss}</div>
+                  <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 4 }}>CVSS {s.cvss}</div>
                 </div>
               ))}
             </div>
@@ -771,22 +769,22 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       <section style={{
         padding: '80px 48px',
         textAlign: 'center',
-        borderTop: '1px solid rgba(37,99,235,0.1)',
+        borderTop: '1px solid #e2e8f0',
       }}>
         <div style={{ maxWidth: 600, margin: '0 auto' }}>
-          <h2 style={{ fontSize: 36, fontWeight: 900, letterSpacing: '-0.03em', marginBottom: 16 }}>
+          <h2 style={{ fontSize: 36, fontWeight: 900, letterSpacing: '-0.03em', marginBottom: 16, color: '#0f172a' }}>
             Ready to secure your contracts?
           </h2>
-          <p style={{ fontSize: 15, color: '#475569', marginBottom: 40 }}>
+          <p style={{ fontSize: 15, color: '#64748b', marginBottom: 40 }}>
             From $0.01 per scan. No subscription required. Pay only for what you use.
           </p>
           <ClickSpark sparkColor="#3b82f6" sparkCount={12} sparkRadius={32} sparkSize={8}>
             <button onClick={onLaunch} style={{
-              background: 'linear-gradient(135deg, #1d4ed8, #2563eb)',
+              background: '#2563eb',
               color: 'white', border: 'none', borderRadius: 6,
               padding: '18px 56px', fontSize: 17, fontWeight: 800,
-              cursor: 'pointer', fontFamily: 'Sora, sans-serif',
-              boxShadow: '0 4px 32px rgba(37,99,235,0.4)',
+              cursor: 'pointer', fontFamily: 'Manrope, sans-serif',
+              boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
               position: 'relative', zIndex: 1,
               letterSpacing: '-0.01em',
             }}>⚡ Launch an Analysis</button>
@@ -799,7 +797,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             ].map(s => (
               <div key={s.label} style={{ textAlign: 'center' }}>
                 <div style={{ fontSize: 20, fontWeight: 900, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace' }}>{s.num}</div>
-                <div style={{ fontSize: 11, color: '#334155', marginTop: 4 }}>{s.label}</div>
+                <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -809,15 +807,15 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       {/* ── FOOTER ── */}
       <footer style={{
         padding: '24px 48px',
-        borderTop: '1px solid rgba(37,99,235,0.1)',
+        borderTop: '1px solid #e2e8f0',
         display: 'flex', alignItems: 'center', gap: 16,
       }}>
         <AudithorLogo size={22}/>
         <span style={{ fontSize: 13, fontWeight: 700 }}>
-          <span style={{ color: '#2563eb' }}>Audit</span>hor
+          <span style={{ color: '#2563eb' }}>Audit</span><span style={{ color: '#0f172a' }}>hor</span>
         </span>
         <div style={{ flex: 1 }}/>
-        <span style={{ fontSize: 11, color: '#1e293b', fontFamily: 'JetBrains Mono, monospace' }}>
+        <span style={{ fontSize: 11, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>
           Hedera · Chainlink · Uniswap
         </span>
       </footer>

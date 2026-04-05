@@ -6,20 +6,20 @@ import type { AuditFinding } from "@/types/audit";
 import AudithorLogo from "@/components/external/AudithorLogo";
 
 const SEV: Record<string, { border: string; badge: string; text: string }> = {
-  CRITICAL: { border: '#ef4444', badge: 'rgba(239,68,68,0.1)', text: '#ef4444' },
-  HIGH: { border: '#f97316', badge: 'rgba(249,115,22,0.1)', text: '#f97316' },
-  MEDIUM: { border: '#f59e0b', badge: 'rgba(245,158,11,0.1)', text: '#f59e0b' },
-  LOW: { border: '#3b82f6', badge: 'rgba(59,130,246,0.1)', text: '#3b82f6' },
-  INFO: { border: '#475569', badge: 'rgba(71,85,105,0.1)', text: '#475569' },
+  CRITICAL: { border: '#dc2626', badge: '#fef2f2', text: '#dc2626' },
+  HIGH: { border: '#ea580c', badge: '#fff7ed', text: '#ea580c' },
+  MEDIUM: { border: '#d97706', badge: '#fffbeb', text: '#d97706' },
+  LOW: { border: '#2563eb', badge: '#eff6ff', text: '#2563eb' },
+  INFO: { border: '#64748b', badge: '#f8fafc', text: '#64748b' },
 };
 
 function FindingCard({ finding }: { finding: AuditFinding }) {
   const s = SEV[finding.severity] ?? SEV.LOW;
   return (
     <div style={{
-      borderRadius: 6,
-      background: 'rgba(6,11,24,0.75)',
-      border: '1px solid rgba(37,99,235,0.1)',
+      borderRadius: 4,
+      background: '#ffffff',
+      border: '1px solid #e2e8f0',
       borderLeft: `3px solid ${s.border}`,
       padding: '12px 14px',
       display: 'flex', flexDirection: 'column', gap: 6,
@@ -31,12 +31,12 @@ function FindingCard({ finding }: { finding: AuditFinding }) {
           fontFamily: 'JetBrains Mono, monospace',
           background: s.badge, color: s.text, flexShrink: 0,
         }}>{finding.severity}</span>
-        <span style={{ fontSize: 13, fontWeight: 600, color: '#e2f0f7' }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: '#f1f5f9' }}>
           {finding.title}
         </span>
       </div>
       {finding.line > 0 && (
-        <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#334155' }}>
+        <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#94a3b8' }}>
           line {finding.line}
         </div>
       )}
@@ -95,13 +95,12 @@ export default function ResultsPage({
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#060b18', color: '#e2f0f7', fontFamily: "'Sora', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', color: '#0f172a', fontFamily: "'Manrope', sans-serif" }}>
       {/* Navbar */}
       <nav style={{
         height: 60,
-        background: 'rgba(6,11,24,0.95)',
-        backdropFilter: 'blur(12px)',
-        borderBottom: '1px solid rgba(37,99,235,0.12)',
+        background: '#0f172a',
+        borderBottom: '1px solid #1e293b',
         display: 'flex', alignItems: 'center',
         padding: '0 24px', gap: 12,
       }}>
@@ -112,17 +111,17 @@ export default function ResultsPage({
           <AudithorLogo size={28} />
           <span style={{ fontSize: 15, fontWeight: 800 }}>
             <span style={{ color: '#2563eb' }}>Audit</span>
-            <span style={{ color: '#e2f0f7' }}>hor</span>
+            <span style={{ color: '#f1f5f9' }}>hor</span>
           </span>
         </button>
         <div style={{
-          background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.25)',
-          color: '#3b82f6', borderRadius: 6, padding: '3px 10px',
-          fontSize: 10, fontWeight: 600, letterSpacing: '0.08em',
+          background: '#eff6ff', border: '1px solid #bfdbfe',
+          color: '#2563eb', borderRadius: 6, padding: '3px 10px',
+          fontSize: 11, fontWeight: 600, letterSpacing: '0.08em',
           fontFamily: 'JetBrains Mono, monospace',
         }}>RESULTS</div>
         <div style={{ flex: 1 }} />
-        <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: '#334155' }}>
+        <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: '#94a3b8' }}>
           audit/{id}
         </span>
       </nav>
@@ -133,8 +132,8 @@ export default function ResultsPage({
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, textAlign: 'center', paddingTop: 60 }}>
             <div style={{
               width: 80, height: 80, borderRadius: 12,
-              background: 'rgba(37,99,235,0.08)',
-              border: '1px solid rgba(37,99,235,0.25)',
+              background: '#eff6ff',
+              border: '1px solid #bfdbfe',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 36,
             }}>&#x1F512;</div>
@@ -150,8 +149,8 @@ export default function ResultsPage({
 
             <div style={{
               width: '100%', maxWidth: 560,
-              background: '#0a0f1e',
-              border: '1px solid rgba(37,99,235,0.15)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: 8, padding: '16px 20px',
               textAlign: 'left',
             }}>
@@ -175,19 +174,19 @@ export default function ResultsPage({
                   <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 18, fontWeight: 800, color: '#2563eb' }}>
                     {meta.findingsCount ?? 0}
                   </div>
-                  <div style={{ fontSize: 10, color: '#334155', marginTop: 4 }}>Findings</div>
+                  <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 4 }}>Findings</div>
                 </div>
                 <div style={{ textAlign: 'center' }}>
                   <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 18, fontWeight: 800, color: '#10b981' }}>
                     {typeof meta.totalPaid === 'number' ? meta.totalPaid.toFixed(2) : '0'}
                   </div>
-                  <div style={{ fontSize: 10, color: '#334155', marginTop: 4 }}>HBAR Paid</div>
+                  <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 4 }}>HBAR Paid</div>
                 </div>
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 18, fontWeight: 800, color: '#e2f0f7' }}>
+                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 18, fontWeight: 800, color: '#f1f5f9' }}>
                     {typeof meta.duration === 'number' ? `${meta.duration}s` : '—'}
                   </div>
-                  <div style={{ fontSize: 10, color: '#334155', marginTop: 4 }}>Duration</div>
+                  <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 4 }}>Duration</div>
                 </div>
               </div>
             )}
@@ -204,7 +203,7 @@ export default function ResultsPage({
                 borderRadius: 6, padding: '16px 40px',
                 fontSize: 15, fontWeight: 800,
                 cursor: isDecrypting || !encrypted ? 'not-allowed' : 'pointer',
-                fontFamily: "'Sora', sans-serif",
+                fontFamily: "'Manrope', sans-serif",
                 boxShadow: isDecrypting ? 'none' : '0 4px 24px rgba(37,99,235,0.35)',
                 opacity: !encrypted ? 0.5 : 1,
                 transition: 'all 0.2s',
@@ -221,8 +220,8 @@ export default function ResultsPage({
                 Audit Results
               </h1>
               <div style={{
-                background: 'rgba(16,185,129,0.1)',
-                border: '1px solid rgba(16,185,129,0.25)',
+                background: '#f0fdf4',
+                border: '1px solid #bbf7d0',
                 color: '#10b981', borderRadius: 6, padding: '5px 14px',
                 fontSize: 11, fontWeight: 700,
                 fontFamily: 'JetBrains Mono, monospace',
@@ -232,7 +231,7 @@ export default function ResultsPage({
             {/* Stats */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
               <div style={{
-                background: '#0a0f1e', border: '1px solid rgba(37,99,235,0.15)',
+                background: '#ffffff', border: '1px solid #e2e8f0',
                 borderRadius: 8, padding: '16px 20px',
               }}>
                 <div style={{ fontSize: 9, fontWeight: 700, color: '#475569', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8 }}>HBAR PAID</div>
@@ -241,20 +240,20 @@ export default function ResultsPage({
                 </div>
               </div>
               <div style={{
-                background: '#0a0f1e', border: '1px solid rgba(37,99,235,0.15)',
+                background: '#ffffff', border: '1px solid #e2e8f0',
                 borderRadius: 8, padding: '16px 20px',
               }}>
                 <div style={{ fontSize: 9, fontWeight: 700, color: '#475569', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8 }}>FINDINGS</div>
-                <div style={{ fontSize: 24, fontWeight: 900, color: '#e2f0f7', fontFamily: 'JetBrains Mono, monospace' }}>
+                <div style={{ fontSize: 24, fontWeight: 900, color: '#f1f5f9', fontFamily: 'JetBrains Mono, monospace' }}>
                   {decrypted.length}
                 </div>
               </div>
               <div style={{
-                background: '#0a0f1e', border: '1px solid rgba(37,99,235,0.15)',
+                background: '#ffffff', border: '1px solid #e2e8f0',
                 borderRadius: 8, padding: '16px 20px',
               }}>
                 <div style={{ fontSize: 9, fontWeight: 700, color: '#475569', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8 }}>DURATION</div>
-                <div style={{ fontSize: 24, fontWeight: 900, color: '#e2f0f7', fontFamily: 'JetBrains Mono, monospace' }}>
+                <div style={{ fontSize: 24, fontWeight: 900, color: '#f1f5f9', fontFamily: 'JetBrains Mono, monospace' }}>
                   {typeof meta?.duration === "number" ? `${meta.duration}s` : "—"}
                 </div>
               </div>

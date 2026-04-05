@@ -47,15 +47,15 @@ contract VulnerableVault {
 }`
 
 // --- SEVERITY CONFIG ---
-const SEV: Record<string, { border: string; badge: string; text: string }> = {
-  CRITICAL: { border: '#ef4444', badge: 'rgba(239,68,68,0.1)',  text: '#ef4444' },
-  HIGH:     { border: '#f97316', badge: 'rgba(249,115,22,0.1)', text: '#f97316' },
-  MEDIUM:   { border: '#f59e0b', badge: 'rgba(245,158,11,0.1)', text: '#f59e0b' },
-  LOW:      { border: '#3b82f6', badge: 'rgba(59,130,246,0.1)', text: '#3b82f6' },
-  INFO:     { border: '#475569', badge: 'rgba(71,85,105,0.1)',  text: '#475569' },
+const SEV: Record<string, { border: string; badge: string; text: string; badgeBorder: string }> = {
+  CRITICAL: { border: '#ef4444', badge: '#fef2f2',  text: '#dc2626', badgeBorder: '#fecaca' },
+  HIGH:     { border: '#f97316', badge: '#fff7ed', text: '#ea580c', badgeBorder: '#fed7aa' },
+  MEDIUM:   { border: '#f59e0b', badge: '#fffbeb', text: '#d97706', badgeBorder: '#fde68a' },
+  LOW:      { border: '#3b82f6', badge: '#eff6ff', text: '#2563eb', badgeBorder: '#bfdbfe' },
+  INFO:     { border: '#475569', badge: '#f8fafc',  text: '#64748b', badgeBorder: '#e2e8f0' },
 }
 
-const DEFAULT_SEV = { border: '#475569', badge: 'rgba(71,85,105,0.1)', text: '#475569' }
+const DEFAULT_SEV = { border: '#475569', badge: '#f8fafc', text: '#64748b', badgeBorder: '#e2e8f0' }
 
 
 // --- FINDING CARD ---
@@ -64,8 +64,8 @@ function FindingCard({ finding }: { finding: AuditFinding }) {
   return (
     <div className="finding-card" style={{
       borderRadius: 6,
-      background: 'rgba(6,11,24,0.75)',
-      border: '1px solid rgba(37,99,235,0.1)',
+      background: '#ffffff',
+      border: '1px solid #e2e8f0',
       borderLeft: `3px solid ${s.border}`,
       padding: '12px 16px',
       display: 'flex', flexDirection: 'column', gap: 6,
@@ -75,25 +75,25 @@ function FindingCard({ finding }: { finding: AuditFinding }) {
           fontSize: 11, fontWeight: 700, padding: '3px 8px',
           borderRadius: 3, letterSpacing: '0.06em',
           fontFamily: 'JetBrains Mono, monospace',
-          background: s.badge, color: s.text, flexShrink: 0,
+          background: s.badge, color: s.text, border: `1px solid ${s.badgeBorder}`, flexShrink: 0,
         }}>{finding.severity}</span>
         {finding.agent && (
           <span style={{
             fontSize: 10, fontWeight: 600, padding: '3px 8px',
             borderRadius: 3, letterSpacing: '0.04em',
             fontFamily: 'JetBrains Mono, monospace',
-            background: 'rgba(37,99,235,0.1)', color: '#60a5fa',
-            border: '1px solid rgba(37,99,235,0.2)', flexShrink: 0,
+            background: '#eff6ff', color: '#2563eb',
+            border: '1px solid #bfdbfe', flexShrink: 0,
           }}>{finding.agent}</span>
         )}
-        <span style={{ fontSize: 15, fontWeight: 600, color: '#e2f0f7', letterSpacing: '-0.01em' }}>
+        <span style={{ fontSize: 15, fontWeight: 600, color: '#0f172a', letterSpacing: '-0.01em' }}>
           {finding.title}
         </span>
       </div>
-      <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, color: '#334155' }}>
+      <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, color: '#94a3b8' }}>
         line {finding.line}
       </div>
-      <div style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
+      <div style={{ fontSize: 14, color: '#64748b', lineHeight: 1.6 }}>
         {finding.description}
       </div>
     </div>
@@ -188,15 +188,15 @@ export default function AuditDashboard() {
 
   return (
     <ClickSpark sparkColor="#2563eb" sparkCount={6} sparkRadius={20} sparkSize={8}>
-      <div style={{ minHeight: '100vh', background: '#060b18', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', flexDirection: 'column' }}>
 
         {/* TOP NAVBAR */}
         <nav style={{
           height: 60,
-          background: 'rgba(6,11,24,0.95)',
+          background: '#0f172a',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
-          borderBottom: '1px solid rgba(37,99,235,0.12)',
+          borderBottom: '1px solid #e2e8f0',
           display: 'flex', alignItems: 'center',
           padding: '0 24px', gap: 16, flexShrink: 0, zIndex: 10,
           position: 'sticky', top: 0,
@@ -207,11 +207,11 @@ export default function AuditDashboard() {
           }}>
             <AudithorLogo size={44}/>
             <div>
-              <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: '-0.03em', fontFamily: 'Sora, sans-serif' }}>
+              <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: '-0.03em', fontFamily: 'Manrope, sans-serif' }}>
                 <span style={{ color: '#2563eb' }}>Audit</span>
-                <span style={{ color: '#e2f0f7' }}>hor</span>
+                <span style={{ color: '#ffffff' }}>hor</span>
               </div>
-              <div style={{ fontSize: 10, letterSpacing: '0.18em', color: '#475569', fontWeight: 600, fontFamily: 'JetBrains Mono, monospace' }}>
+              <div style={{ fontSize: 10, letterSpacing: '0.18em', color: '#94a3b8', fontWeight: 600, fontFamily: 'JetBrains Mono, monospace' }}>
                 SECURITY · STREAM
               </div>
             </div>
@@ -222,19 +222,19 @@ export default function AuditDashboard() {
           <div style={{ display: 'flex', gap: 4 }}>
             {(['Dashboard', 'History', 'Certifications'] as const).map((item, i) => (
               <button key={item} style={{
-                background: i === 0 ? 'rgba(37,99,235,0.12)' : 'transparent',
+                background: i === 0 ? 'rgba(37,99,235,0.15)' : 'transparent',
                 border: i === 0 ? '1px solid rgba(37,99,235,0.25)' : '1px solid transparent',
-                color: i === 0 ? '#3b82f6' : '#475569',
+                color: i === 0 ? '#3b82f6' : '#94a3b8',
                 borderRadius: 6, padding: '6px 14px',
                 fontSize: 14, fontWeight: 600, cursor: 'pointer',
-                fontFamily: 'Sora, sans-serif', transition: 'all 0.2s',
+                fontFamily: 'Manrope, sans-serif', transition: 'all 0.2s',
               }}>{item}</button>
             ))}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
             <div style={{ width: 6, height: 6, borderRadius: '50%', background: isLive ? '#10b981' : '#2563eb' }}/>
-            <span style={{ fontSize: 13, color: isLive ? '#10b981' : '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
+            <span style={{ fontSize: 13, color: isLive ? '#10b981' : '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>
               {isLive ? 'Live' : 'Demo'}
             </span>
           </div>
@@ -242,8 +242,8 @@ export default function AuditDashboard() {
 
         {/* TOP PROGRESS BAR */}
         <div style={{
-          background: 'rgba(6,11,24,0.95)',
-          borderBottom: '1px solid rgba(37,99,235,0.1)',
+          background: '#ffffff',
+          borderBottom: '1px solid #e2e8f0',
           padding: '12px 24px',
           flexShrink: 0,
         }}>
@@ -252,7 +252,7 @@ export default function AuditDashboard() {
               <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1, color: '#2563eb' }}>
                 <NanoCounter value={totalConsumed} />
               </div>
-              <div style={{ fontSize: 10, color: '#334155', marginTop: 4, fontFamily: 'JetBrains Mono, monospace' }}>
+              <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 4, fontFamily: 'JetBrains Mono, monospace' }}>
                 {status === 'ACTIVE'
                   ? `streaming · ${selectedAgents.length} agents`
                   : status === 'CLOSED'
@@ -268,23 +268,23 @@ export default function AuditDashboard() {
             }}>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 15, fontWeight: 700, color: '#2563eb' }}>{authCount}</div>
-                <div style={{ fontSize: 9, color: '#334155', letterSpacing: '0.06em' }}>SIGS</div>
+                <div style={{ fontSize: 9, color: '#94a3b8', letterSpacing: '0.06em' }}>SIGS</div>
               </div>
-              <div style={{ width: 1, height: 24, background: 'rgba(37,99,235,0.15)' }}/>
+              <div style={{ width: 1, height: 24, background: '#e2e8f0' }}/>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 15, fontWeight: 700, color: timeColor }}>
                   {status === 'IDLE' ? '--' : `${timeRemaining}s`}
                 </div>
-                <div style={{ fontSize: 9, color: '#334155', letterSpacing: '0.06em' }}>LEFT</div>
+                <div style={{ fontSize: 9, color: '#94a3b8', letterSpacing: '0.06em' }}>LEFT</div>
               </div>
               {status === 'CLOSED' && (
                 <>
-                  <div style={{ width: 1, height: 24, background: 'rgba(37,99,235,0.15)' }}/>
+                  <div style={{ width: 1, height: 24, background: '#e2e8f0' }}/>
                   <div style={{ textAlign: 'center' }}>
                     <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 13, fontWeight: 700, color: '#10b981' }}>
                       {formatUSDC(BigInt(1000000) - totalConsumed)}
                     </div>
-                    <div style={{ fontSize: 9, color: '#334155', letterSpacing: '0.06em' }}>REFUND</div>
+                    <div style={{ fontSize: 9, color: '#94a3b8', letterSpacing: '0.06em' }}>REFUND</div>
                   </div>
                 </>
               )}
@@ -300,10 +300,10 @@ export default function AuditDashboard() {
                 rel="noopener noreferrer"
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
-                  background: 'rgba(37,99,235,0.08)',
-                  border: '1px solid rgba(37,99,235,0.2)',
+                  background: '#eff6ff',
+                  border: '1px solid #bfdbfe',
                   borderRadius: 6, padding: '6px 14px',
-                  fontSize: 13, fontWeight: 600, color: '#60a5fa',
+                  fontSize: 13, fontWeight: 600, color: '#2563eb',
                   fontFamily: 'JetBrains Mono, monospace',
                   textDecoration: 'none',
                   transition: 'all 0.2s',
@@ -317,7 +317,7 @@ export default function AuditDashboard() {
 
           {/* Progress bar — bigger */}
           <div style={{
-            height: 8, background: 'rgba(37,99,235,0.08)', borderRadius: 4,
+            height: 8, background: '#e2e8f0', borderRadius: 4,
             position: 'relative', overflow: 'visible',
           }}>
             {status !== 'IDLE' && (
@@ -374,8 +374,8 @@ export default function AuditDashboard() {
                       key={agent.id}
                       onClick={() => toggleAgent(agent.id)}
                       style={{
-                        background: isActive ? 'rgba(16,185,129,0.12)' : selected ? 'rgba(37,99,235,0.12)' : '#0a0f1e',
-                        border: isActive ? '1px solid rgba(16,185,129,0.5)' : selected ? '1px solid rgba(37,99,235,0.5)' : '1px solid rgba(37,99,235,0.12)',
+                        background: isActive ? '#f0fdf4' : selected ? '#eff6ff' : '#ffffff',
+                        border: isActive ? '1px solid #16a34a' : selected ? '1px solid #2563eb' : '1px solid #e2e8f0',
                         borderRadius: 6, padding: '8px 10px',
                         cursor: 'pointer',
                         opacity: relevant ? 1 : 0.5,
@@ -383,14 +383,14 @@ export default function AuditDashboard() {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <span style={{ fontSize: 14, fontWeight: 700, color: isActive ? '#10b981' : selected ? '#e2f0f7' : '#64748b' }}>
+                        <span style={{ fontSize: 14, fontWeight: 700, color: isActive ? '#16a34a' : selected ? '#0f172a' : '#94a3b8' }}>
                           {isActive && <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite', marginRight: 4 }}>◌</span>}
                           {agent.label}
                         </span>
                         <div style={{
                           width: 14, height: 14, borderRadius: 3,
-                          background: selected ? '#2563eb' : 'rgba(37,99,235,0.1)',
-                          border: selected ? 'none' : '1px solid rgba(37,99,235,0.3)',
+                          background: selected ? '#2563eb' : '#ffffff',
+                          border: selected ? 'none' : '1px solid #cbd5e1',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           fontSize: 9, color: 'white', fontWeight: 700,
                         }}>
@@ -398,7 +398,7 @@ export default function AuditDashboard() {
                         </div>
                       </div>
                       <div style={{
-                        fontSize: 11, color: '#334155', marginTop: 3,
+                        fontSize: 11, color: '#94a3b8', marginTop: 3,
                         fontFamily: 'JetBrains Mono, monospace',
                       }}>
                         {agent.ratePerSecond} HBAR/s · {agent.pipeline === 'smart-contract' ? 'Solidity' : 'Classic'}
@@ -411,7 +411,7 @@ export default function AuditDashboard() {
                 })}
               </div>
               <div style={{
-                marginTop: 6, fontSize: 11, color: '#334155',
+                marginTop: 6, fontSize: 11, color: '#94a3b8',
                 fontFamily: 'JetBrains Mono, monospace', textAlign: 'center',
               }}>
                 + ValidatorAgent (Llama 3.3 70B) always runs · free
@@ -421,14 +421,14 @@ export default function AuditDashboard() {
             {/* Code card */}
             <div style={{
               flex: 1, minHeight: 0,
-              background: '#0a0f1e',
-              border: '1px solid rgba(37,99,235,0.15)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: 8, overflow: 'hidden',
               display: 'flex', flexDirection: 'column',
             }}>
               <div style={{
                 display: 'flex',
-                borderBottom: '1px solid rgba(37,99,235,0.1)',
+                borderBottom: '1px solid #e2e8f0',
                 flexShrink: 0, padding: '0 4px',
               }}>
                 {['Paste Source', 'On-Chain Address'].map((tab, i) => (
@@ -438,10 +438,10 @@ export default function AuditDashboard() {
                     style={{
                       padding: '10px 14px', fontSize: 14, fontWeight: 500,
                       cursor: 'pointer', border: 'none', outline: 'none',
-                      color: activeTab === i ? '#3b82f6' : '#334155',
+                      color: activeTab === i ? '#2563eb' : '#94a3b8',
                       borderBottom: activeTab === i ? '2px solid #2563eb' : '2px solid transparent',
                       background: 'transparent',
-                      transition: 'all 0.15s', fontFamily: 'Inter, sans-serif',
+                      transition: 'all 0.15s', fontFamily: 'Manrope, sans-serif',
                     }}
                   >{tab}</button>
                 ))}
@@ -455,7 +455,7 @@ export default function AuditDashboard() {
                       onChange={e => { setSource(e.target.value); updatePipeline(e.target.value); }}
                       style={{
                         flex: 1, width: '100%',
-                        background: '#060b18', color: '#8ab4c8',
+                        background: '#fafbfc', color: '#334155',
                         fontFamily: 'JetBrains Mono, monospace',
                         fontSize: 12.5, lineHeight: 1.7,
                         padding: '16px 16px 16px 14px',
@@ -472,7 +472,7 @@ export default function AuditDashboard() {
                 ) : (
                   <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 14, overflowY: 'auto', height: '100%' }}>
                     <div>
-                      <label style={{ fontSize: 12, fontWeight: 600, color: '#334155', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
+                      <label style={{ fontSize: 12, fontWeight: 600, color: '#64748b', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
                         CONTRACT ADDRESS
                       </label>
                       <div style={{ position: 'relative' }}>
@@ -480,18 +480,18 @@ export default function AuditDashboard() {
                           position: 'absolute', left: 11, top: '50%',
                           transform: 'translateY(-50%)',
                           fontFamily: 'JetBrains Mono, monospace',
-                          fontSize: 13, color: '#334155', pointerEvents: 'none',
+                          fontSize: 13, color: '#94a3b8', pointerEvents: 'none',
                         }}>0x</span>
                         <input
                           value={contractAddress}
                           onChange={e => setContractAddress(e.target.value)}
                           placeholder="7f3a4b8c9d2e1f0a..."
                           style={{
-                            width: '100%', background: 'rgba(37,99,235,0.05)',
-                            border: '1px solid rgba(37,99,235,0.15)', borderRadius: 4,
+                            width: '100%', background: '#ffffff',
+                            border: '1px solid #e2e8f0', borderRadius: 4,
                             padding: '10px 12px 10px 34px',
                             fontFamily: 'JetBrains Mono, monospace',
-                            fontSize: 12, color: '#e2f0f7', outline: 'none',
+                            fontSize: 12, color: '#0f172a', outline: 'none',
                           }}
                         />
                       </div>
@@ -503,23 +503,23 @@ export default function AuditDashboard() {
                     </div>
 
                     <div>
-                      <label style={{ fontSize: 12, fontWeight: 600, color: '#334155', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
+                      <label style={{ fontSize: 12, fontWeight: 600, color: '#64748b', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
                         NETWORK
                       </label>
                       <select style={{
-                        width: '100%', background: 'rgba(37,99,235,0.05)',
-                        border: '1px solid rgba(37,99,235,0.15)', borderRadius: 4,
+                        width: '100%', background: '#ffffff',
+                        border: '1px solid #e2e8f0', borderRadius: 4,
                         padding: '10px 12px', fontSize: 12,
-                        color: '#e2f0f7', outline: 'none',
+                        color: '#0f172a', outline: 'none',
                       }}>
-                        <option style={{ background: '#060b18' }}>Hedera Testnet</option>
-                        <option style={{ background: '#060b18' }}>Ethereum Mainnet</option>
-                        <option style={{ background: '#060b18' }}>Base</option>
+                        <option style={{ background: '#ffffff' }}>Hedera Testnet</option>
+                        <option style={{ background: '#ffffff' }}>Ethereum Mainnet</option>
+                        <option style={{ background: '#ffffff' }}>Base</option>
                       </select>
                     </div>
 
                     <div style={{
-                      background: 'rgba(37,99,235,0.05)', border: '1px solid rgba(37,99,235,0.12)',
+                      background: '#f8fafc', border: '1px solid #e2e8f0',
                       borderRadius: 4, padding: '10px 12px',
                       fontSize: 11.5, color: '#475569', lineHeight: 1.6,
                     }}>
@@ -536,13 +536,13 @@ export default function AuditDashboard() {
                 display: 'inline-flex', alignItems: 'center', gap: 5,
                 borderRadius: 4, padding: '4px 10px', fontSize: 10,
                 fontWeight: 600, fontFamily: 'JetBrains Mono, monospace',
-                background: 'rgba(6,11,24,0.85)', border: '1px solid rgba(37,99,235,0.12)',
-                color: status === 'ACTIVE' ? '#10b981' : status === 'CLOSED' ? '#3b82f6' : '#334155',
+                background: '#f8fafc', border: '1px solid #e2e8f0',
+                color: status === 'ACTIVE' ? '#16a34a' : status === 'CLOSED' ? '#2563eb' : '#94a3b8',
               }}>
                 {status === 'ACTIVE' && <div className="pulse-dot" style={{ width: 5, height: 5, borderRadius: '50%', background: '#10b981' }}/>}
                 {status}
               </div>
-              <span style={{ fontSize: 11, color: '#1e293b', fontFamily: 'JetBrains Mono, monospace' }}>
+              <span style={{ fontSize: 11, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>
                 audit.audithor.eth
               </span>
             </div>
@@ -558,17 +558,17 @@ export default function AuditDashboard() {
               }}
               style={{
                 background: status === 'ACTIVE'
-                  ? 'rgba(37,99,235,0.1)'
+                  ? '#f1f5f9'
                   : status === 'CLOSED'
-                  ? 'rgba(16,185,129,0.1)'
-                  : 'linear-gradient(135deg, #1d4ed8, #2563eb)',
-                color: status === 'ACTIVE' ? '#3b82f6' : status === 'CLOSED' ? '#10b981' : 'white',
-                border: status === 'ACTIVE' ? '1px solid rgba(37,99,235,0.3)' : 'none',
+                  ? '#f0fdf4'
+                  : '#2563eb',
+                color: status === 'ACTIVE' ? '#64748b' : status === 'CLOSED' ? '#16a34a' : 'white',
+                border: status === 'ACTIVE' ? '1px solid #e2e8f0' : status === 'CLOSED' ? '1px solid #bbf7d0' : 'none',
                 borderRadius: 6, padding: '16px 24px',
                 fontSize: 16, fontWeight: 700,
                 cursor: status === 'ACTIVE' ? 'not-allowed' : 'pointer',
-                width: '100%', fontFamily: 'Inter, sans-serif',
-                boxShadow: status === 'IDLE' ? '0 4px 20px rgba(37,99,235,0.3)' : 'none',
+                width: '100%', fontFamily: 'Manrope, sans-serif',
+                boxShadow: status === 'IDLE' ? '0 4px 12px rgba(37,99,235,0.3)' : 'none',
                 transition: 'all 0.2s',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
                 flexShrink: 0,
@@ -586,13 +586,13 @@ export default function AuditDashboard() {
               <button
                 onClick={() => router.push(`/results/${coordinator.streamId}`)}
                 style={{
-                  background: 'rgba(37,99,235,0.1)',
-                  color: '#3b82f6',
-                  border: '1px solid rgba(37,99,235,0.3)',
+                  background: '#eff6ff',
+                  color: '#2563eb',
+                  border: '1px solid #bfdbfe',
                   borderRadius: 6, padding: '12px 24px',
                   fontSize: 13, fontWeight: 700,
                   cursor: 'pointer',
-                  width: '100%', fontFamily: 'Inter, sans-serif',
+                  width: '100%', fontFamily: 'Manrope, sans-serif',
                   transition: 'all 0.2s',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
                   flexShrink: 0,
@@ -611,21 +611,21 @@ export default function AuditDashboard() {
               <div style={{
                 flex: 1, display: 'flex', flexDirection: 'column',
                 alignItems: 'center', justifyContent: 'center',
-                background: 'rgba(37,99,235,0.03)',
-                border: '1px dashed rgba(37,99,235,0.12)',
+                background: '#f8fafc',
+                border: '1px dashed #e2e8f0',
                 borderRadius: 6, gap: 16,
               }}>
                 <div style={{ width: 56, height: 56, position: 'relative', opacity: 0.25 }}>
-                  <div style={{ position: 'absolute', top: 0, left: 0, width: 16, height: 16, borderTop: '2px solid #2563eb', borderLeft: '2px solid #2563eb' }}/>
-                  <div style={{ position: 'absolute', top: 0, right: 0, width: 16, height: 16, borderTop: '2px solid #2563eb', borderRight: '2px solid #2563eb' }}/>
-                  <div style={{ position: 'absolute', bottom: 0, left: 0, width: 16, height: 16, borderBottom: '2px solid #2563eb', borderLeft: '2px solid #2563eb' }}/>
-                  <div style={{ position: 'absolute', bottom: 0, right: 0, width: 16, height: 16, borderBottom: '2px solid #2563eb', borderRight: '2px solid #2563eb' }}/>
-                  <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: 8, height: 8, borderRadius: '50%', background: '#3b82f6' }}/>
+                  <div style={{ position: 'absolute', top: 0, left: 0, width: 16, height: 16, borderTop: '2px solid #e2e8f0', borderLeft: '2px solid #e2e8f0' }}/>
+                  <div style={{ position: 'absolute', top: 0, right: 0, width: 16, height: 16, borderTop: '2px solid #e2e8f0', borderRight: '2px solid #e2e8f0' }}/>
+                  <div style={{ position: 'absolute', bottom: 0, left: 0, width: 16, height: 16, borderBottom: '2px solid #e2e8f0', borderLeft: '2px solid #e2e8f0' }}/>
+                  <div style={{ position: 'absolute', bottom: 0, right: 0, width: 16, height: 16, borderBottom: '2px solid #e2e8f0', borderRight: '2px solid #e2e8f0' }}/>
+                  <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: 8, height: 8, borderRadius: '50%', background: '#cbd5e1' }}/>
                 </div>
-                <div style={{ textAlign: 'center', fontSize: 13, color: '#475569', lineHeight: 1.6 }}>
+                <div style={{ textAlign: 'center', fontSize: 13, color: '#94a3b8', lineHeight: 1.6 }}>
                   Launch an audit to see<br/>vulnerability findings
                 </div>
-                <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#1e293b' }}>
+                <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#94a3b8' }}>
                   audit.audithor.eth
                 </div>
               </div>
@@ -641,11 +641,13 @@ export default function AuditDashboard() {
                     { key: 'MEDIUM',   label: 'Medium',   color: '#f59e0b', glow: '245,158,11' },
                     { key: 'LOW',      label: 'Low',      color: '#3b82f6', glow: '59,130,246' },
                   ] as const).map(s => (
-                    <BentoCard
+                    <div
                       key={s.key}
-                      glowColor={s.glow}
                       onClick={() => setActiveFilter(activeFilter === s.key ? null : s.key)}
                       style={{
+                        background: '#f8fafc',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: 4,
                         borderTop: `2px solid ${s.color}`,
                         padding: '10px 12px',
                         cursor: 'pointer',
@@ -658,35 +660,35 @@ export default function AuditDashboard() {
                       <div style={{ fontSize: 26, fontWeight: 900, color: s.color, fontFamily: 'JetBrains Mono, monospace', lineHeight: 1 }}>
                         {sevCounts[s.key]}
                       </div>
-                      <div style={{ fontSize: 13, color: '#475569', fontWeight: 600, marginTop: 5, letterSpacing: '0.05em' }}>
+                      <div style={{ fontSize: 13, color: '#64748b', fontWeight: 600, marginTop: 5, letterSpacing: '0.05em' }}>
                         {s.label}
                         {activeFilter === s.key && <span style={{ marginLeft: 5, color: s.color }}>▼</span>}
                       </div>
-                    </BentoCard>
+                    </div>
                   ))}
                 </div>
 
                 {/* Findings list — Change 1: borderRadius 12→6 */}
                 <div style={{
-                  flex: 1, background: 'rgba(6,11,24,0.85)',
-                  border: '1px solid rgba(37,99,235,0.12)',
+                  flex: 1, background: '#ffffff',
+                  border: '1px solid #e2e8f0',
                   borderRadius: 6, overflow: 'hidden',
                   display: 'flex', flexDirection: 'column', minHeight: 0,
                 }}>
                   <div style={{
                     padding: '10px 14px',
-                    borderBottom: '1px solid rgba(37,99,235,0.1)',
+                    borderBottom: '1px solid #e2e8f0',
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                     flexShrink: 0,
                   }}>
                     {/* Change 5: filtered header */}
                     {activeFilter ? (
-                      <div style={{ fontSize: 15, fontWeight: 600, color: '#94a3b8' }}>
+                      <div style={{ fontSize: 15, fontWeight: 600, color: '#64748b' }}>
                         Showing: <span style={{ color: SEV[activeFilter]?.text }}>{activeFilter}</span>
                         <span style={{ color: '#475569', fontWeight: 400 }}> ({displayedFindings.length})</span>
                       </div>
                     ) : (
-                      <div style={{ fontSize: 15, fontWeight: 600, color: '#e2f0f7' }}>
+                      <div style={{ fontSize: 15, fontWeight: 600, color: '#0f172a' }}>
                         Security Findings
                         {findings.length > 0 && (
                           <span style={{
@@ -703,15 +705,15 @@ export default function AuditDashboard() {
                         <button
                           onClick={() => setActiveFilter(null)}
                           style={{
-                            background: 'none', border: '1px solid rgba(37,99,235,0.3)',
-                            color: '#3b82f6', borderRadius: 4,
+                            background: 'none', border: '1px solid #e2e8f0',
+                            color: '#64748b', borderRadius: 4,
                             padding: '2px 8px', fontSize: 10,
                             cursor: 'pointer', fontFamily: 'JetBrains Mono, monospace', fontWeight: 600,
                           }}
                         >✕ clear</button>
                       )}
                       {status === 'ACTIVE' && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: '#10b981', fontFamily: 'JetBrains Mono, monospace' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: '#16a34a', fontFamily: 'JetBrains Mono, monospace' }}>
                           <div className="pulse-dot" style={{ width: 5, height: 5, borderRadius: '50%', background: '#10b981' }}/>
                           scanning
                         </div>
