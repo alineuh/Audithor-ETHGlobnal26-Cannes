@@ -485,26 +485,18 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             ))}
           </div>
 
-          {/* 3 sponsor blocks */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginTop: 16 }}>
+          {/* 2 sponsor blocks */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginTop: 16 }}>
             {[
               {
                 logo: <TbHexagonLetterH size={20} color="#2563eb"/>, name: 'Hedera',
-                prize: '$2,500', track: 'Tokenization + No Solidity',
+                track: 'Tokenization + No Solidity',
                 desc: 'Immutable audit proof via HCS. Nanopayments at 10,000 TPS. Governed by IBM, Google, Deutsche Bank.',
-                color: '#2563eb',
               },
               {
                 logo: <SiChainlink size={20} color="#2563eb"/>, name: 'Chainlink CRE',
-                prize: '$2,000', track: 'Confidential HTTP',
+                track: 'Confidential HTTP',
                 desc: 'Audit report delivered encrypted inside a TEE enclave. Tamper-proof. Unreadable by anyone in transit.',
-                color: '#60a5fa',
-              },
-              {
-                logo: <BsCurrencyExchange size={20} color="#2563eb"/>, name: 'Uniswap',
-                prize: '$5,000', track: 'Best API Integration',
-                desc: 'Pay in any ERC-20 token. Uniswap routes automatically. No pre-buying required. Zero friction.',
-                color: '#9333ea',
               },
             ].map(s => (
               <div
@@ -516,18 +508,9 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   padding: '24px 20px',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ display: 'flex' }}>{s.logo}</span>
-                    <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>{s.name}</span>
-                  </div>
-                  <div style={{
-                    background: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    borderRadius: 0, padding: '3px 8px',
-                    fontSize: 11, fontWeight: 700, color: '#2563eb',
-                    fontFamily: 'JetBrains Mono, monospace',
-                  }}>{s.prize}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
+                  <span style={{ display: 'flex' }}>{s.logo}</span>
+                  <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>{s.name}</span>
                 </div>
                 <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.08em', marginBottom: 10 }}>
                   {s.track}
@@ -793,18 +776,6 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               letterSpacing: '-0.01em',
             }}>Launch an Analysis</button>
           </ClickSpark>
-          <div style={{ display: 'flex', gap: 32, justifyContent: 'center', marginTop: 40 }}>
-            {[
-              { num: '$9,500', label: 'Prize pool targeted' },
-              { num: '3', label: 'Sponsor integrations' },
-              { num: '100%', label: 'On testnet' },
-            ].map(s => (
-              <div key={s.label} style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: 20, fontWeight: 900, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace' }}>{s.num}</div>
-                <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
