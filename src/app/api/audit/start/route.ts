@@ -20,6 +20,7 @@ export interface AuditRecord {
   findings: unknown[];
   totalPaid: number;
   startedAt: number;
+  selectedAgents: string[];
 }
 
 export const audits = new Map<string, AuditRecord>();
@@ -30,7 +31,7 @@ export const audits = new Map<string, AuditRecord>();
 
 export async function POST(req: NextRequest) {
   try {
-    const { code, language, token, walletAddress } = await req.json();
+    const { code, language, token, walletAddress, selectedAgents = [] } = await req.json();
 
     if (!code || !language || !token || !walletAddress) {
       return NextResponse.json(
@@ -62,6 +63,7 @@ export async function POST(req: NextRequest) {
       findings: [],
       totalPaid: 0,
       startedAt: Date.now(),
+      selectedAgents,
     };
 
     audits.set(auditId, audit);

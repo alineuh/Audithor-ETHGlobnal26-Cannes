@@ -517,9 +517,9 @@ export default function AuditDashboard() {
             <button
               onClick={() => {
                 if (status === 'IDLE') {
-                  coordinator.runAudit({ mode: 'source', source, address: contractAddress, chain: 'Hedera Testnet' } as ContractInput, true)
+                  coordinator.runAudit({ mode: 'source', source, address: contractAddress, chain: 'Hedera Testnet' } as ContractInput, true, selectedAgents)
                 } else if (status === 'CLOSED') {
-                  coordinator.runAudit({ mode: 'source', source, address: contractAddress, chain: 'Hedera Testnet' } as ContractInput, true)
+                  coordinator.runAudit({ mode: 'source', source, address: contractAddress, chain: 'Hedera Testnet' } as ContractInput, true, selectedAgents)
                 }
               }}
               style={{

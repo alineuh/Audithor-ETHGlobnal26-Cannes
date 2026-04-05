@@ -22,10 +22,11 @@ interface AuditSSEState {
   findings: AuditFinding[]
   closedData: ClosedData | null
   connected: boolean
+  activeAgent: string | null
 }
 
 interface AuditSSEHook extends AuditSSEState {
-  runAudit: (input: ContractInput, verified: boolean) => void
+  runAudit: (input: ContractInput, verified: boolean, selectedAgents?: string[]) => void
 }
 
 const DEMO_FINDINGS: AuditFinding[] = [
@@ -49,6 +50,7 @@ export function useCoordinator(): AuditSSEHook {
     findings: [],
     closedData: null,
     connected: true,
+    activeAgent: null,
   })
 
   const eventSourceRef = useRef<EventSource | null>(null)
@@ -88,7 +90,7 @@ export function useCoordinator(): AuditSSEHook {
     }
   }, [])
 
-  const runAudit = useCallback((input: ContractInput, verified: boolean) => {
+  const runAudit = useCallback((input: ContractInput, verified: boolean, selectedAgents?: string[]) => {
     // Close any existing connection
     if (eventSourceRef.current) eventSourceRef.current.close()
     stopTimer()
@@ -116,6 +118,7 @@ export function useCoordinator(): AuditSSEHook {
         language: 'solidity',
         token: 'HBAR',
         walletAddress: 'demo',
+        selectedAgents: selectedAgents ?? [],
       }),
     })
       .then(res => res.json())
@@ -142,6 +145,21 @@ export function useCoordinator(): AuditSSEHook {
           startTimer()
         })
 
+        es.addEventListener('agent_start', (e: MessageEvent) => {
+          if (!mountedRef.current) return
+          try {
+            const d = JSON.parse(e.data)
+            setState(prev => ({ ...prev, activeAgent: d.agent ?? null }))
+          } catch {}
+        })
+
+        es.addEventListener('agent_complete', (e: MessageEvent) => {
+          if (!mountedRef.current) return
+          try {
+            setState(prev => ({ ...prev, activeAgent: null }))
+          } catch {}
+        })
+
         es.addEventListener('payment', (e: MessageEvent) => {
           if (!mountedRef.current) return
           try {
@@ -160,7 +178,8 @@ export function useCoordinator(): AuditSSEHook {
               severity: (d.severity ?? 'LOW').toUpperCase() as AuditFinding['severity'],
               title: d.title ?? 'Unknown finding',
               line: d.line ?? 0,
-              description: '', // Details encrypted via CRE
+              description: d.description ?? '',
+              agent: d.agent ?? undefined,
             }
             setState(prev => ({
               ...prev,

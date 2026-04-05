@@ -5,6 +5,7 @@ export interface AuditFinding {
   title: string
   line: number
   description: string
+  agent?: string
 }
 
 export type StreamStatus = 'IDLE' | 'OPENING' | 'ACTIVE' | 'CLOSING' | 'CLOSED' | 'TERMINATED'
