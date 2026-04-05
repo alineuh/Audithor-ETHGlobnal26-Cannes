@@ -305,8 +305,8 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       <div style={{ padding: '20px 48px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <AudithorLogo size={36} />
         <span style={{ fontSize: 20, fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>
-          <span style={{ color: '#60a5fa' }}>Audit</span>
-          <span style={{ color: '#0f172a' }}>hor</span>
+          <span style={{ color: '#2563eb' }}>Audi</span>
+          <span style={{ color: '#1e3a5f' }}>thor</span>
         </span>
       </div>
 
@@ -811,7 +811,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       }}>
         <AudithorLogo size={22}/>
         <span style={{ fontSize: 13, fontWeight: 700 }}>
-          <span style={{ color: '#2563eb' }}>Audit</span><span style={{ color: '#0f172a' }}>hor</span>
+          <span style={{ color: '#2563eb' }}>Audi</span><span style={{ color: '#1e3a5f' }}>thor</span>
         </span>
         <div style={{ flex: 1 }}/>
         <span style={{ fontSize: 11, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>

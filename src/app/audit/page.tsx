@@ -203,16 +203,11 @@ export default function AuditDashboard() {
             background: 'none', border: 'none', cursor: 'pointer',
             display: 'flex', alignItems: 'center', gap: 10, padding: 0,
           }}>
-            <AudithorLogo size={44}/>
-            <div>
-              <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: '-0.03em', fontFamily: 'Manrope, sans-serif' }}>
-                <span style={{ color: '#2563eb' }}>Audi</span>
-                <span style={{ color: '#1e3a5f' }}>thor</span>
-              </div>
-              <div style={{ fontSize: 10, letterSpacing: '0.18em', color: '#94a3b8', fontWeight: 600, fontFamily: 'JetBrains Mono, monospace' }}>
-                SECURITY · STREAM
-              </div>
-            </div>
+            <AudithorLogo size={36}/>
+            <span style={{ fontSize: 20, fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>
+              <span style={{ color: '#2563eb' }}>Audi</span>
+              <span style={{ color: '#1e3a5f' }}>thor</span>
+            </span>
           </button>
 
           <div style={{ flex: 1 }}/>
