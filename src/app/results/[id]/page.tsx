@@ -59,6 +59,8 @@ export default function ResultsPage({
 
   const [encrypted, setEncrypted] = useState<string>("");
   const [hash, setHash] = useState<string>("");
+  const [auditId, setAuditId] = useState<string>("");
+  const [customerAddress, setCustomerAddress] = useState<string>("");
   const [meta, setMeta] = useState<any>(null);
   const [decrypted, setDecrypted] = useState<AuditFinding[] | null>(null);
   const [isDecrypting, setIsDecrypting] = useState(false);
@@ -69,6 +71,8 @@ export default function ResultsPage({
       .then((data) => {
         setEncrypted(data.encrypted);
         setHash(data.hash);
+        setAuditId(data.auditId ?? id);
+        setCustomerAddress(data.customerAddress ?? 'demo');
         setMeta(data.meta);
       })
       .catch(console.error);
@@ -77,10 +81,14 @@ export default function ResultsPage({
   async function handleDecrypt() {
     try {
       setIsDecrypting(true);
-      await new Promise((r) => setTimeout(r, 2000));
-      const json = Buffer.from(encrypted, "base64").toString();
-      const parsed = JSON.parse(json);
-      const findings: AuditFinding[] = (Array.isArray(parsed) ? parsed : []).map((f: any) => ({
+      // Call server-side decryption API (uses CRE AES-256-GCM)
+      const res = await fetch(`/api/audit/${id}/decrypt`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ encrypted, auditId, customerAddress }),
+      });
+      const data = await res.json();
+      const findings: AuditFinding[] = (Array.isArray(data.findings) ? data.findings : []).map((f: any) => ({
         severity: (f.severity ?? 'LOW').toUpperCase(),
         title: f.title ?? 'Unknown',
         line: f.location?.line ?? f.line ?? 0,

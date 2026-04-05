@@ -34,6 +34,8 @@ export async function GET(
     encrypted,
     hash,
     isEncrypted: true,
+    auditId: audit.id,
+    customerAddress: audit.walletAddress,
     meta: {
       totalPaid: report.totalPaid,
       duration: report.duration,

@@ -204,7 +204,7 @@ export default function AuditDashboard() {
             display: 'flex', alignItems: 'center', gap: 10, padding: 0,
           }}>
             <AudithorLogo size={36}/>
-            <span style={{ fontSize: 20, fontWeight: 800, fontFamily: "'Times New Roman', Times, serif" }}>
+            <span style={{ fontSize: 28, fontWeight: 800, fontFamily: "'Times New Roman', Times, serif" }}>
               <span style={{ color: '#2563eb' }}>Audi</span>
               <span style={{ color: '#1e3a5f' }}>thor</span>
             </span>
@@ -335,17 +335,16 @@ export default function AuditDashboard() {
 
         {/* MAIN CONTENT */}
         <main style={{
-          flex: 1, display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 20, padding: '20px 24px 24px',
+          flex: 1, display: 'flex', flexDirection: 'column',
+          gap: 20, padding: '24px',
           minHeight: 0,
         }}>
 
-          {/* LEFT COLUMN */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: 'calc(100vh - 160px)', minHeight: 0 }}>
+          {/* TOP SECTION: Agents LEFT + Code RIGHT */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
 
-            {/* Agent selector — toggleable cards */}
-            <div style={{ flexShrink: 0 }}>
+            {/* LEFT: Agent selector */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
                 <div style={{
                   fontSize: 12, fontWeight: 700, color: '#475569',
@@ -411,323 +410,303 @@ export default function AuditDashboard() {
               </div>
             </div>
 
-            {/* Code card */}
-            <div style={{
-              flex: 1, minHeight: 0,
-              background: '#ffffff',
-              border: '1px solid #e2e8f0',
-              borderRadius: 0, overflow: 'hidden',
-              display: 'flex', flexDirection: 'column',
-            }}>
-              <div style={{
-                display: 'flex',
-                borderBottom: '1px solid #e2e8f0',
-                flexShrink: 0, padding: '0 4px',
-              }}>
-                {['Paste Source', 'On-Chain Address'].map((tab, i) => (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveTab(i)}
-                    style={{
-                      padding: '10px 14px', fontSize: 14, fontWeight: 500,
-                      cursor: 'pointer', border: 'none', outline: 'none',
-                      color: activeTab === i ? '#2563eb' : '#94a3b8',
-                      borderBottom: activeTab === i ? '2px solid #2563eb' : '2px solid transparent',
-                      background: 'transparent',
-                      transition: 'all 0.15s', fontFamily: "'Times New Roman', Times, serif",
-                    }}
-                  >{tab}</button>
-                ))}
-              </div>
+            {/* RIGHT: Code card + status + launch */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
 
-              <div style={{ flex: 1, position: 'relative', minHeight: 0, overflow: 'hidden' }}>
-                {activeTab === 0 ? (
-                  <>
-                    <textarea
-                      value={source}
-                      onChange={e => { setSource(e.target.value); updatePipeline(e.target.value); }}
+              {/* Code card */}
+              <div style={{
+                flex: 1, minHeight: 0,
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: 0, overflow: 'hidden',
+                display: 'flex', flexDirection: 'column',
+              }}>
+                <div style={{
+                  display: 'flex',
+                  borderBottom: '1px solid #e2e8f0',
+                  flexShrink: 0, padding: '0 4px',
+                }}>
+                  {['Paste Source', 'On-Chain Address'].map((tab, i) => (
+                    <button
+                      key={tab}
+                      onClick={() => setActiveTab(i)}
                       style={{
-                        flex: 1, width: '100%',
-                        background: '#fafbfc', color: '#334155',
-                        fontFamily: 'JetBrains Mono, monospace',
-                        fontSize: 12.5, lineHeight: 1.7,
-                        padding: '16px 16px 16px 14px',
-                        borderLeft: '3px solid #2563eb',
-                        border: 'none', outline: 'none',
-                        resize: 'none', display: 'block',
-                        minHeight: 280,
+                        padding: '10px 14px', fontSize: 14, fontWeight: 500,
+                        cursor: 'pointer', border: 'none', outline: 'none',
+                        color: activeTab === i ? '#2563eb' : '#94a3b8',
+                        borderBottom: activeTab === i ? '2px solid #2563eb' : '2px solid transparent',
+                        background: 'transparent',
+                        transition: 'all 0.15s', fontFamily: "'Times New Roman', Times, serif",
                       }}
-                      className="code-content"
-                      spellCheck={false}
-                    />
-                    <div className={`scan-line ${status === 'ACTIVE' ? 'active' : ''}`}/>
-                  </>
-                ) : (
-                  <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 14, overflowY: 'auto', height: '100%' }}>
-                    <div>
-                      <label style={{ fontSize: 12, fontWeight: 600, color: '#64748b', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
-                        CONTRACT ADDRESS
-                      </label>
-                      <div style={{ position: 'relative' }}>
-                        <span style={{
-                          position: 'absolute', left: 11, top: '50%',
-                          transform: 'translateY(-50%)',
+                    >{tab}</button>
+                  ))}
+                </div>
+
+                <div style={{ flex: 1, position: 'relative', minHeight: 0, overflow: 'hidden' }}>
+                  {activeTab === 0 ? (
+                    <>
+                      <textarea
+                        value={source}
+                        onChange={e => { setSource(e.target.value); updatePipeline(e.target.value); }}
+                        style={{
+                          flex: 1, width: '100%',
+                          background: '#fafbfc', color: '#334155',
                           fontFamily: 'JetBrains Mono, monospace',
-                          fontSize: 13, color: '#94a3b8', pointerEvents: 'none',
-                        }}>0x</span>
-                        <input
-                          value={contractAddress}
-                          onChange={e => setContractAddress(e.target.value)}
-                          placeholder="7f3a4b8c9d2e1f0a..."
-                          style={{
-                            width: '100%', background: '#ffffff',
-                            border: '1px solid #e2e8f0', borderRadius: 0,
-                            padding: '10px 12px 10px 34px',
+                          fontSize: 12.5, lineHeight: 1.7,
+                          padding: '16px 16px 16px 14px',
+                          borderLeft: '3px solid #2563eb',
+                          border: 'none', outline: 'none',
+                          resize: 'none', display: 'block',
+                          minHeight: 280,
+                        }}
+                        className="code-content"
+                        spellCheck={false}
+                      />
+                      <div className={`scan-line ${status === 'ACTIVE' ? 'active' : ''}`}/>
+                    </>
+                  ) : (
+                    <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 14, overflowY: 'auto', height: '100%' }}>
+                      <div>
+                        <label style={{ fontSize: 12, fontWeight: 600, color: '#64748b', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
+                          CONTRACT ADDRESS
+                        </label>
+                        <div style={{ position: 'relative' }}>
+                          <span style={{
+                            position: 'absolute', left: 11, top: '50%',
+                            transform: 'translateY(-50%)',
                             fontFamily: 'JetBrains Mono, monospace',
-                            fontSize: 12, color: '#0f172a', outline: 'none',
-                          }}
-                        />
-                      </div>
-                      {contractAddress.length > 0 && (
-                        <div style={{ marginTop: 5, fontSize: 11, color: contractAddress.length === 40 ? '#10b981' : '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
-                          {contractAddress.length === 40 ? '— valid address' : `${40 - contractAddress.length} more chars`}
+                            fontSize: 13, color: '#94a3b8', pointerEvents: 'none',
+                          }}>0x</span>
+                          <input
+                            value={contractAddress}
+                            onChange={e => setContractAddress(e.target.value)}
+                            placeholder="7f3a4b8c9d2e1f0a..."
+                            style={{
+                              width: '100%', background: '#ffffff',
+                              border: '1px solid #e2e8f0', borderRadius: 0,
+                              padding: '10px 12px 10px 34px',
+                              fontFamily: 'JetBrains Mono, monospace',
+                              fontSize: 12, color: '#0f172a', outline: 'none',
+                            }}
+                          />
                         </div>
-                      )}
-                    </div>
+                        {contractAddress.length > 0 && (
+                          <div style={{ marginTop: 5, fontSize: 11, color: contractAddress.length === 40 ? '#10b981' : '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
+                            {contractAddress.length === 40 ? '— valid address' : `${40 - contractAddress.length} more chars`}
+                          </div>
+                        )}
+                      </div>
 
-                    <div>
-                      <label style={{ fontSize: 12, fontWeight: 600, color: '#64748b', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
-                        NETWORK
-                      </label>
-                      <select style={{
-                        width: '100%', background: '#ffffff',
-                        border: '1px solid #e2e8f0', borderRadius: 0,
-                        padding: '10px 12px', fontSize: 12,
-                        color: '#0f172a', outline: 'none',
+                      <div>
+                        <label style={{ fontSize: 12, fontWeight: 600, color: '#64748b', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
+                          NETWORK
+                        </label>
+                        <select style={{
+                          width: '100%', background: '#ffffff',
+                          border: '1px solid #e2e8f0', borderRadius: 0,
+                          padding: '10px 12px', fontSize: 12,
+                          color: '#0f172a', outline: 'none',
+                        }}>
+                          <option style={{ background: '#ffffff' }}>Hedera Testnet</option>
+                          <option style={{ background: '#ffffff' }}>Ethereum Mainnet</option>
+                          <option style={{ background: '#ffffff' }}>Base</option>
+                        </select>
+                      </div>
+
+                      <div style={{
+                        background: '#f8fafc', border: '1px solid #e2e8f0',
+                        borderRadius: 0, padding: '10px 12px',
+                        fontSize: 11.5, color: '#475569', lineHeight: 1.6,
                       }}>
-                        <option style={{ background: '#ffffff' }}>Hedera Testnet</option>
-                        <option style={{ background: '#ffffff' }}>Ethereum Mainnet</option>
-                        <option style={{ background: '#ffffff' }}>Base</option>
-                      </select>
+                        The scanner will fetch the verified Solidity source from the block explorer and analyze it in real time.
+                      </div>
                     </div>
-
-                    <div style={{
-                      background: '#f8fafc', border: '1px solid #e2e8f0',
-                      borderRadius: 0, padding: '10px 12px',
-                      fontSize: 11.5, color: '#475569', lineHeight: 1.6,
-                    }}>
-                      The scanner will fetch the verified Solidity source from the block explorer and analyze it in real time.
-                    </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
-            </div>
 
-            {/* Status pill */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-              <div style={{
-                display: 'inline-flex', alignItems: 'center', gap: 5,
-                borderRadius: 0, padding: '4px 10px', fontSize: 10,
-                fontWeight: 600, fontFamily: 'JetBrains Mono, monospace',
-                background: '#f8fafc', border: '1px solid #e2e8f0',
-                color: status === 'ACTIVE' ? '#16a34a' : status === 'CLOSED' ? '#2563eb' : '#94a3b8',
-              }}>
-                {status === 'ACTIVE' && <div className="pulse-dot" style={{ width: 5, height: 5, borderRadius: '50%', background: '#10b981' }}/>}
-                {status}
+              {/* Status pill */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+                <div style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 5,
+                  borderRadius: 0, padding: '4px 10px', fontSize: 10,
+                  fontWeight: 600, fontFamily: 'JetBrains Mono, monospace',
+                  background: '#f8fafc', border: '1px solid #e2e8f0',
+                  color: status === 'ACTIVE' ? '#16a34a' : status === 'CLOSED' ? '#2563eb' : '#94a3b8',
+                }}>
+                  {status === 'ACTIVE' && <div className="pulse-dot" style={{ width: 5, height: 5, borderRadius: '50%', background: '#10b981' }}/>}
+                  {status}
+                </div>
+                <span style={{ fontSize: 11, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>
+                  audit.audithor.eth
+                </span>
               </div>
-              <span style={{ fontSize: 11, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>
-                audit.audithor.eth
-              </span>
-            </div>
 
-            {/* Single launch button */}
-            <button
-              onClick={() => {
-                if (status === 'IDLE') {
-                  coordinator.runAudit({ mode: 'source', source, address: contractAddress, chain: 'Hedera Testnet' } as ContractInput, true, selectedAgents)
-                } else if (status === 'CLOSED') {
-                  coordinator.runAudit({ mode: 'source', source, address: contractAddress, chain: 'Hedera Testnet' } as ContractInput, true, selectedAgents)
-                }
-              }}
-              style={{
-                background: status === 'ACTIVE'
-                  ? '#f1f5f9'
-                  : status === 'CLOSED'
-                  ? '#f0fdf4'
-                  : '#2563eb',
-                color: status === 'ACTIVE' ? '#64748b' : status === 'CLOSED' ? '#16a34a' : 'white',
-                border: status === 'ACTIVE' ? '1px solid #e2e8f0' : status === 'CLOSED' ? '1px solid #bbf7d0' : 'none',
-                borderRadius: 0, padding: '16px 24px',
-                fontSize: 16, fontWeight: 700,
-                cursor: status === 'ACTIVE' ? 'not-allowed' : 'pointer',
-                width: '100%', fontFamily: "'Times New Roman', Times, serif",
-                boxShadow: status === 'IDLE' ? '0 4px 12px rgba(37,99,235,0.3)' : 'none',
-                transition: 'all 0.2s',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-                flexShrink: 0,
-              }}
-            >
-              {status === 'IDLE' && 'Launch Analysis'}
-              {status === 'ACTIVE' && <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>•</span> Scanning...</>}
-              {status === 'CLOSED' && <><span>←</span> New Scan</>}
-              {(status === 'OPENING' || status === 'CLOSING') && 'Processing...'}
-              {status === 'TERMINATED' && 'Terminated'}
-            </button>
-
-            {/* View Encrypted Results button */}
-            {status === 'CLOSED' && coordinator.streamId && (
+              {/* Single launch button */}
               <button
-                onClick={() => router.push(`/results/${coordinator.streamId}`)}
+                onClick={() => {
+                  if (status === 'IDLE') {
+                    coordinator.runAudit({ mode: 'source', source, address: contractAddress, chain: 'Hedera Testnet' } as ContractInput, true, selectedAgents)
+                  } else if (status === 'CLOSED') {
+                    coordinator.runAudit({ mode: 'source', source, address: contractAddress, chain: 'Hedera Testnet' } as ContractInput, true, selectedAgents)
+                  }
+                }}
                 style={{
-                  background: '#eff6ff',
-                  color: '#2563eb',
-                  border: '1px solid #bfdbfe',
-                  borderRadius: 0, padding: '12px 24px',
-                  fontSize: 13, fontWeight: 700,
-                  cursor: 'pointer',
+                  background: status === 'ACTIVE'
+                    ? '#f1f5f9'
+                    : status === 'CLOSED'
+                    ? '#f0fdf4'
+                    : '#2563eb',
+                  color: status === 'ACTIVE' ? '#64748b' : status === 'CLOSED' ? '#16a34a' : 'white',
+                  border: status === 'ACTIVE' ? '1px solid #e2e8f0' : status === 'CLOSED' ? '1px solid #bbf7d0' : 'none',
+                  borderRadius: 0, padding: '16px 24px',
+                  fontSize: 16, fontWeight: 700,
+                  cursor: status === 'ACTIVE' ? 'not-allowed' : 'pointer',
                   width: '100%', fontFamily: "'Times New Roman', Times, serif",
+                  boxShadow: status === 'IDLE' ? '0 4px 12px rgba(37,99,235,0.3)' : 'none',
                   transition: 'all 0.2s',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
                   flexShrink: 0,
                 }}
               >
-                <span></span> View Encrypted Results
+                {status === 'IDLE' && 'Launch Analysis'}
+                {status === 'ACTIVE' && <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>•</span> Scanning...</>}
+                {status === 'CLOSED' && <><span>←</span> New Scan</>}
+                {(status === 'OPENING' || status === 'CLOSING') && 'Processing...'}
+                {status === 'TERMINATED' && 'Terminated'}
               </button>
-            )}
+            </div>
           </div>
 
-          {/* RIGHT: Findings panel */}
-          <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+          {/* FULL-WIDTH FINDINGS SECTION */}
+          {status !== 'IDLE' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
 
-            {status === 'IDLE' ? (
-              /* Idle placeholder — Change 1: borderRadius 12→6 */
-              <div style={{
-                flex: 1, display: 'flex', flexDirection: 'column',
-                alignItems: 'center', justifyContent: 'center',
-                background: '#f8fafc',
-                border: '1px dashed #e2e8f0',
-                borderRadius: 0, gap: 16,
-              }}>
-                <div style={{ width: 56, height: 56, position: 'relative', opacity: 0.25 }}>
-                  <div style={{ position: 'absolute', top: 0, left: 0, width: 16, height: 16, borderTop: '2px solid #e2e8f0', borderLeft: '2px solid #e2e8f0' }}/>
-                  <div style={{ position: 'absolute', top: 0, right: 0, width: 16, height: 16, borderTop: '2px solid #e2e8f0', borderRight: '2px solid #e2e8f0' }}/>
-                  <div style={{ position: 'absolute', bottom: 0, left: 0, width: 16, height: 16, borderBottom: '2px solid #e2e8f0', borderLeft: '2px solid #e2e8f0' }}/>
-                  <div style={{ position: 'absolute', bottom: 0, right: 0, width: 16, height: 16, borderBottom: '2px solid #e2e8f0', borderRight: '2px solid #e2e8f0' }}/>
-                  <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: 8, height: 8, borderRadius: '50%', background: '#cbd5e1' }}/>
-                </div>
-                <div style={{ textAlign: 'center', fontSize: 13, color: '#94a3b8', lineHeight: 1.6 }}>
-                  Launch an audit to see<br/>vulnerability findings
-                </div>
-                <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#94a3b8' }}>
-                  audit.audithor.eth
-                </div>
-              </div>
-            ) : (
-              /* Findings panel */
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12, minHeight: 0, height: '100%' }}>
-
-                {/* Change 5: MagicBento clickable filter cards */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 8, flexShrink: 0 }}>
-                  {([
-                    { key: 'CRITICAL', label: 'Critical', color: '#ef4444', glow: '239,68,68' },
-                    { key: 'HIGH',     label: 'High',     color: '#f97316', glow: '249,115,22' },
-                    { key: 'MEDIUM',   label: 'Medium',   color: '#f59e0b', glow: '245,158,11' },
-                    { key: 'LOW',      label: 'Low',      color: '#3b82f6', glow: '59,130,246' },
-                  ] as const).map(s => (
-                    <div
-                      key={s.key}
-                      onClick={() => setActiveFilter(activeFilter === s.key ? null : s.key)}
-                      style={{
-                        background: '#f8fafc',
-                        border: '1px solid #e2e8f0',
-                        borderRadius: 0,
-                        borderTop: `2px solid ${s.color}`,
-                        padding: '10px 12px',
-                        cursor: 'pointer',
-                        outline: activeFilter === s.key ? `2px solid ${s.color}` : '2px solid transparent',
-                        outlineOffset: '-2px',
-                        opacity: activeFilter && activeFilter !== s.key ? 0.45 : 1,
-                        transition: 'outline 0.15s, opacity 0.15s, transform 0.2s',
-                      }}
-                    >
-                      <div style={{ fontSize: 26, fontWeight: 900, color: s.color, fontFamily: 'JetBrains Mono, monospace', lineHeight: 1 }}>
-                        {sevCounts[s.key]}
-                      </div>
-                      <div style={{ fontSize: 13, color: '#64748b', fontWeight: 600, marginTop: 5, letterSpacing: '0.05em' }}>
-                        {s.label}
-                        {activeFilter === s.key && <span style={{ marginLeft: 5, color: s.color }}></span>}
-                      </div>
+              {/* Severity filter cards */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 8 }}>
+                {([
+                  { key: 'CRITICAL', label: 'Critical', color: '#ef4444', glow: '239,68,68' },
+                  { key: 'HIGH',     label: 'High',     color: '#f97316', glow: '249,115,22' },
+                  { key: 'MEDIUM',   label: 'Medium',   color: '#f59e0b', glow: '245,158,11' },
+                  { key: 'LOW',      label: 'Low',      color: '#3b82f6', glow: '59,130,246' },
+                ] as const).map(s => (
+                  <div
+                    key={s.key}
+                    onClick={() => setActiveFilter(activeFilter === s.key ? null : s.key)}
+                    style={{
+                      background: '#f8fafc',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: 0,
+                      borderTop: `2px solid ${s.color}`,
+                      padding: '10px 12px',
+                      cursor: 'pointer',
+                      outline: activeFilter === s.key ? `2px solid ${s.color}` : '2px solid transparent',
+                      outlineOffset: '-2px',
+                      opacity: activeFilter && activeFilter !== s.key ? 0.45 : 1,
+                      transition: 'outline 0.15s, opacity 0.15s, transform 0.2s',
+                    }}
+                  >
+                    <div style={{ fontSize: 26, fontWeight: 900, color: s.color, fontFamily: 'JetBrains Mono, monospace', lineHeight: 1 }}>
+                      {sevCounts[s.key]}
                     </div>
-                  ))}
-                </div>
+                    <div style={{ fontSize: 13, color: '#64748b', fontWeight: 600, marginTop: 5, letterSpacing: '0.05em' }}>
+                      {s.label}
+                      {activeFilter === s.key && <span style={{ marginLeft: 5, color: s.color }}>✕</span>}
+                    </div>
+                  </div>
+                ))}
+              </div>
 
-                {/* Findings list — Change 1: borderRadius 12→6 */}
+              {/* Findings list */}
+              <div style={{
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: 0, overflow: 'hidden',
+                display: 'flex', flexDirection: 'column',
+              }}>
                 <div style={{
-                  flex: 1, background: '#ffffff',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: 0, overflow: 'hidden',
-                  display: 'flex', flexDirection: 'column', minHeight: 0,
+                  padding: '10px 14px',
+                  borderBottom: '1px solid #e2e8f0',
+                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                  flexShrink: 0,
                 }}>
-                  <div style={{
-                    padding: '10px 14px',
-                    borderBottom: '1px solid #e2e8f0',
-                    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                    flexShrink: 0,
-                  }}>
-                    {/* Change 5: filtered header */}
-                    {activeFilter ? (
-                      <div style={{ fontSize: 15, fontWeight: 600, color: '#64748b' }}>
-                        Showing: <span style={{ color: SEV[activeFilter]?.text }}>{activeFilter}</span>
-                        <span style={{ color: '#475569', fontWeight: 400 }}> ({displayedFindings.length})</span>
-                      </div>
-                    ) : (
-                      <div style={{ fontSize: 15, fontWeight: 600, color: '#0f172a' }}>
-                        Security Findings
-                        {findings.length > 0 && (
-                          <span style={{
-                            marginLeft: 8, background: '#2563eb', color: 'white',
-                            borderRadius: 0, padding: '1px 7px', fontSize: 10, fontWeight: 700,
-                          }}>{findings.length}</span>
-                        )}
+                  {/* Filtered header */}
+                  {activeFilter ? (
+                    <div style={{ fontSize: 15, fontWeight: 600, color: '#64748b' }}>
+                      Showing: <span style={{ color: SEV[activeFilter]?.text }}>{activeFilter}</span>
+                      <span style={{ color: '#475569', fontWeight: 400 }}> ({displayedFindings.length})</span>
+                    </div>
+                  ) : (
+                    <div style={{ fontSize: 15, fontWeight: 600, color: '#0f172a' }}>
+                      Security Findings
+                      {findings.length > 0 && (
+                        <span style={{
+                          marginLeft: 8, background: '#2563eb', color: 'white',
+                          borderRadius: 0, padding: '1px 7px', fontSize: 10, fontWeight: 700,
+                        }}>{findings.length}</span>
+                      )}
+                    </div>
+                  )}
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {/* Clear filter button */}
+                    {activeFilter && (
+                      <button
+                        onClick={() => setActiveFilter(null)}
+                        style={{
+                          background: 'none', border: '1px solid #e2e8f0',
+                          color: '#64748b', borderRadius: 0,
+                          padding: '2px 8px', fontSize: 10,
+                          cursor: 'pointer', fontFamily: 'JetBrains Mono, monospace', fontWeight: 600,
+                        }}
+                      >x clear</button>
+                    )}
+                    {status === 'ACTIVE' && (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: '#16a34a', fontFamily: 'JetBrains Mono, monospace' }}>
+                        <div className="pulse-dot" style={{ width: 5, height: 5, borderRadius: '50%', background: '#10b981' }}/>
+                        scanning
                       </div>
                     )}
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      {/* Change 5: clear filter button */}
-                      {activeFilter && (
-                        <button
-                          onClick={() => setActiveFilter(null)}
-                          style={{
-                            background: 'none', border: '1px solid #e2e8f0',
-                            color: '#64748b', borderRadius: 0,
-                            padding: '2px 8px', fontSize: 10,
-                            cursor: 'pointer', fontFamily: 'JetBrains Mono, monospace', fontWeight: 600,
-                          }}
-                        >x clear</button>
-                      )}
-                      {status === 'ACTIVE' && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: '#16a34a', fontFamily: 'JetBrains Mono, monospace' }}>
-                          <div className="pulse-dot" style={{ width: 5, height: 5, borderRadius: '50%', background: '#10b981' }}/>
-                          scanning
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="findings-list" style={{
-                    flex: 1, overflowY: 'auto',
-                    padding: 10, display: 'flex',
-                    flexDirection: 'column', gap: 7,
-                  }}>
-                    {displayedFindings.length === 0
-                      ? <EmptyState scanning={status === 'ACTIVE'}/>
-                      : displayedFindings.map((f, i) => <FindingCard key={`${f.title}-${i}`} finding={f}/>)
-                    }
                   </div>
                 </div>
+
+                <div className="findings-list" style={{
+                  overflowY: 'auto',
+                  padding: 10, display: 'flex',
+                  flexDirection: 'column', gap: 7,
+                  maxHeight: 500,
+                }}>
+                  {displayedFindings.length === 0
+                    ? <EmptyState scanning={status === 'ACTIVE'}/>
+                    : displayedFindings.map((f, i) => <FindingCard key={`${f.title}-${i}`} finding={f}/>)
+                  }
+                </div>
               </div>
-            )}
-          </div>
+
+              {/* View Secure Report via Chainlink CRE */}
+              {status === 'CLOSED' && coordinator.streamId && (
+                <button
+                  onClick={() => router.push('/results/' + coordinator.streamId)}
+                  style={{
+                    background: '#0f172a',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: 0,
+                    padding: '18px',
+                    fontSize: 16,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    width: '100%',
+                    fontFamily: "'Times New Roman', Times, serif",
+                    transition: 'all 0.2s',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+                  }}
+                >
+                  View Secure Report via Chainlink CRE
+                </button>
+              )}
+            </div>
+          )}
         </main>
 
         {/* (bottom bar removed — progress is now at top) */}

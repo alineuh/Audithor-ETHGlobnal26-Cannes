@@ -304,7 +304,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       {/* Logo */}
       <div style={{ padding: '20px 48px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <AudithorLogo size={36} />
-        <span style={{ fontSize: 20, fontWeight: 800, fontFamily: "'Times New Roman', Times, serif" }}>
+        <span style={{ fontSize: 28, fontWeight: 800, fontFamily: "'Times New Roman', Times, serif" }}>
           <span style={{ color: '#2563eb' }}>Audi</span>
           <span style={{ color: '#1e3a5f' }}>thor</span>
         </span>

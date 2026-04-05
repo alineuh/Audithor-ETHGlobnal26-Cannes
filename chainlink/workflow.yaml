@@ -1,0 +1,7 @@
+name: audithor-audit-privacy
+triggers:
+  - type: http
+    config:
+      authorizedKeys:
+        - type: KEY_TYPE_ECDSA_EVM
+          publicKey: "0x0000000000000000000000000000000000000000"
