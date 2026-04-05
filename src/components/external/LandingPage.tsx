@@ -298,16 +298,6 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
       overflowY: 'auto',
       overflowX: 'hidden',
     }}>
-      <PillNav
-        items={[
-          { label: 'Features', href: '#features' },
-          { label: 'Architecture', href: '#architecture' },
-          { label: 'Pricing', href: '#pricing' },
-          { label: 'Docs', href: '#docs' },
-        ]}
-        onLaunch={onLaunch}
-      />
-
       {/* ── HERO ── */}
       <section style={{
         position: 'relative', minHeight: '90vh',
