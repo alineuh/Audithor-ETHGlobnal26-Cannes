@@ -68,7 +68,11 @@ export async function* runAudit(code: string): AsyncGenerator<AuditEvent> {
   yield { type: "agent_start", agent: "validator", pipeline: "smart-contract" };
 
   let validatedCount = 0;
-  for await (const finding of runValidatorAgent(staticFindings, semanticFindings)) {
+  const taggedFindings = [
+    ...staticFindings.map((f) => ({ ...f, source: "static" as const })),
+    ...semanticFindings.map((f) => ({ ...f, source: "semantic" as const })),
+  ];
+  for await (const finding of runValidatorAgent(taggedFindings)) {
     yield { type: "validated", finding };
     validatedCount++;
   }
