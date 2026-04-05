@@ -1,8 +1,16 @@
 "use client";
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useCoordinator } from '@/hooks/useAuditSSE'
-import type { ContractInput, AuditFinding } from '@/types/audit'
+import type { AuditFinding, ContractInput } from '@/types/audit'
+import { AGENT_REGISTRY } from '@/agents/agent-registry'
+import type { AgentName, PipelineType } from '@/agents/types'
+
+// Inline pipeline detection to avoid importing orchestrator (needs API keys at module load)
+const SOLIDITY_PATTERNS = [/pragma\s+solidity/i, /\bcontract\s+\w+/i, /\bmapping\s*\(/i, /\baddress\s+public\b/i]
+function detectPipeline(code: string): PipelineType {
+  return SOLIDITY_PATTERNS.some(p => p.test(code)) ? 'smart-contract' : 'classic'
+}
 import ClickSpark from '@/components/external/ClickSpark'
 import AudithorLogo from '@/components/external/AudithorLogo'
 import NanoCounter from '@/components/external/NanoCounter'
@@ -111,10 +119,33 @@ export default function AuditDashboard() {
   const [activeTab, setActiveTab] = useState(0)
   const [contractAddress, setContractAddress] = useState('')
 
-  // Change 4: agent selector
-  const [selectedAgent, setSelectedAgent] = useState('pro')
+  // Agent selection
+  const [selectedAgents, setSelectedAgents] = useState<AgentName[]>([])
+  const [detectedPipeline, setDetectedPipeline] = useState<PipelineType>('classic')
   // Change 5: findings filter
   const [activeFilter, setActiveFilter] = useState<string | null>(null)
+
+  // Auto-detect pipeline from code and pre-select relevant agents
+  const updatePipeline = (code: string) => {
+    const pipeline = detectPipeline(code)
+    setDetectedPipeline(pipeline)
+    const relevant = AGENT_REGISTRY.filter(a => a.pipeline === pipeline).map(a => a.id)
+    setSelectedAgents(relevant)
+  }
+
+  const toggleAgent = (id: AgentName) => {
+    setSelectedAgents(prev =>
+      prev.includes(id) ? prev.filter(a => a !== id) : [...prev, id]
+    )
+  }
+
+  const totalRate = selectedAgents.reduce((sum, id) => {
+    const agent = AGENT_REGISTRY.find(a => a.id === id)
+    return sum + (agent?.ratePerSecond ?? 0)
+  }, 0)
+
+  // Auto-detect pipeline on mount with sample contract
+  useEffect(() => { updatePipeline(source) }, [])
 
   const [scanning, setScanning] = useState(false)
 
@@ -288,30 +319,68 @@ export default function AuditDashboard() {
               }}>🔍</div>
             </div>
 
-            {/* Change 4: Agent selector */}
-            {/* Agent dropdown */}
+            {/* Agent selector — toggleable cards */}
             <div style={{ flexShrink: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+                <div style={{
+                  fontSize: 9, fontWeight: 700, color: '#475569',
+                  letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace',
+                }}>SELECT AGENTS</div>
+                <div style={{
+                  fontSize: 9, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700,
+                }}>
+                  {selectedAgents.length} selected · {totalRate.toFixed(2)} HBAR/s
+                </div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                {AGENT_REGISTRY.map(agent => {
+                  const selected = selectedAgents.includes(agent.id)
+                  const relevant = agent.pipeline === detectedPipeline
+                  return (
+                    <div
+                      key={agent.id}
+                      onClick={() => toggleAgent(agent.id)}
+                      style={{
+                        background: selected ? 'rgba(37,99,235,0.12)' : '#0a0f1e',
+                        border: selected ? '1px solid rgba(37,99,235,0.5)' : '1px solid rgba(37,99,235,0.12)',
+                        borderRadius: 6, padding: '8px 10px',
+                        cursor: 'pointer',
+                        opacity: relevant ? 1 : 0.5,
+                        transition: 'all 0.15s',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: selected ? '#e2f0f7' : '#64748b' }}>
+                          {agent.label}
+                        </span>
+                        <div style={{
+                          width: 14, height: 14, borderRadius: 3,
+                          background: selected ? '#2563eb' : 'rgba(37,99,235,0.1)',
+                          border: selected ? 'none' : '1px solid rgba(37,99,235,0.3)',
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          fontSize: 9, color: 'white', fontWeight: 700,
+                        }}>
+                          {selected && '✓'}
+                        </div>
+                      </div>
+                      <div style={{
+                        fontSize: 9, color: '#334155', marginTop: 3,
+                        fontFamily: 'JetBrains Mono, monospace',
+                      }}>
+                        {agent.ratePerSecond} HBAR/s · {agent.pipeline === 'smart-contract' ? 'Solidity' : 'Classic'}
+                      </div>
+                      <div style={{ fontSize: 9, color: '#475569', marginTop: 2, lineHeight: 1.4 }}>
+                        {agent.description.slice(0, 60)}{agent.description.length > 60 ? '…' : ''}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
               <div style={{
-                fontSize: 9, fontWeight: 700, color: '#475569',
-                letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace',
-                marginBottom: 6,
-              }}>SELECT AI AGENT</div>
-              <select
-                className="agent-select"
-                value={selectedAgent}
-                onChange={e => setSelectedAgent(e.target.value)}
-              >
-                <option value="basic">Basic Agent — GPT-4o mini · $0.00005/s</option>
-                <option value="pro">Pro Agent — Claude Sonnet · $0.00015/s (Recommended)</option>
-                <option value="enterprise">Enterprise Agent — Claude Opus · $0.00040/s</option>
-              </select>
-              <div style={{
-                marginTop: 6, fontSize: 10, color: '#475569',
-                fontFamily: 'JetBrains Mono, monospace',
+                marginTop: 6, fontSize: 9, color: '#334155',
+                fontFamily: 'JetBrains Mono, monospace', textAlign: 'center',
               }}>
-                {selectedAgent === 'basic' && 'Reentrancy · Overflow · Access Control'}
-                {selectedAgent === 'pro' && 'All Basic + Flash loans · Oracle manipulation · Logic flaws'}
-                {selectedAgent === 'enterprise' && 'All Pro + MEV · Cross-contract · Economic attacks'}
+                + ValidatorAgent (Llama 3.3 70B) always runs · free
               </div>
             </div>
 
@@ -349,7 +418,7 @@ export default function AuditDashboard() {
                   <>
                     <textarea
                       value={source}
-                      onChange={e => setSource(e.target.value)}
+                      onChange={e => { setSource(e.target.value); updatePipeline(e.target.value); }}
                       style={{
                         flex: 1, width: '100%',
                         background: '#060b18', color: '#8ab4c8',
