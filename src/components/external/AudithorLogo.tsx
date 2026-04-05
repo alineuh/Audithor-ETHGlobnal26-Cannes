@@ -1,7 +1,9 @@
 "use client";
 
+import { useId } from 'react';
+
 export default function AudithorLogo({ size = 40 }: { size?: number }) {
-  const id = Math.random().toString(36).slice(2, 7);
+  const id = useId();
   return (
     <svg width={size} height={size * 1.2} viewBox="0 0 96 116" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
