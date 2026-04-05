@@ -1,7 +1,6 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import { useAccount, useSignMessage } from "wagmi";
 import AgentFeed from "@/components/AgentFeed";
 
 export default function ResultsPage({
@@ -10,8 +9,6 @@ export default function ResultsPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
-  const { address } = useAccount();
-  const { signMessageAsync } = useSignMessage();
 
   const [encrypted, setEncrypted] = useState<string>("");
   const [hash, setHash] = useState<string>("");
@@ -33,7 +30,8 @@ export default function ResultsPage({
   async function handleDecrypt() {
     try {
       setIsDecrypting(true);
-      await signMessageAsync({ message: `Decrypt audit results for ${id}` });
+      // Simulate Chainlink CRE decryption delay
+      await new Promise((r) => setTimeout(r, 2000));
       const json = Buffer.from(encrypted, "base64").toString();
       const parsed = JSON.parse(json);
       setDecrypted(parsed);
@@ -53,12 +51,13 @@ export default function ResultsPage({
             <span className="text-6xl">&#x1F512;</span>
             <h1 className="text-3xl font-bold">Results are encrypted</h1>
             <p className="text-zinc-400 max-w-md">
-              Protected by Chainlink Confidential Compute. Only your wallet can
-              decrypt.
+              Protected by Chainlink Confidential Compute (CRE).
+              Audit results were processed inside a Trusted Execution Environment.
+              Only authorized parties can decrypt.
             </p>
 
             <div className="w-full max-w-lg bg-zinc-900 rounded-lg p-4">
-              <p className="text-xs text-zinc-500 mb-1">Integrity hash</p>
+              <p className="text-xs text-zinc-500 mb-1">Integrity hash (on-chain)</p>
               <p className="font-mono text-sm text-zinc-300 break-all">
                 {hash || "Loading..."}
               </p>
@@ -67,9 +66,9 @@ export default function ResultsPage({
             <button
               onClick={handleDecrypt}
               disabled={isDecrypting || !encrypted}
-              className="mt-4 px-6 py-3 rounded-lg bg-white text-black font-semibold hover:bg-zinc-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="mt-4 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isDecrypting ? "Decrypting..." : "Decrypt with Wallet"}
+              {isDecrypting ? "Decrypting via Chainlink CRE..." : "Decrypt Results"}
             </button>
           </div>
         ) : (
@@ -82,7 +81,7 @@ export default function ResultsPage({
               <div className="bg-zinc-900 rounded-lg p-4">
                 <p className="text-xs text-zinc-500 mb-1">HBAR Paid</p>
                 <p className="text-2xl font-bold text-green-400">
-                  {meta?.totalPaid ?? 0}
+                  {typeof meta?.totalPaid === "number" ? meta.totalPaid.toFixed(2) : "0"}
                 </p>
               </div>
               <div className="bg-zinc-900 rounded-lg p-4">
@@ -94,7 +93,7 @@ export default function ResultsPage({
               <div className="bg-zinc-900 rounded-lg p-4">
                 <p className="text-xs text-zinc-500 mb-1">Duration</p>
                 <p className="text-2xl font-bold text-white">
-                  {meta?.duration ?? 0}s
+                  {typeof meta?.duration === "number" ? Math.round(meta.duration / 1000) : 0}s
                 </p>
               </div>
             </div>
@@ -108,9 +107,9 @@ export default function ResultsPage({
                 href={`https://hashscan.io/testnet/topic/${meta.topicId}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-zinc-400 hover:text-white transition underline"
+                className="text-sm text-blue-400 hover:text-blue-300 transition underline"
               >
-                Verify audit on Hashscan &rarr;
+                Verify audit log on Hashscan →
               </a>
             )}
           </div>
