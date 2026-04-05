@@ -114,16 +114,9 @@ function EmptyState({ scanning }: { scanning: boolean }) {
 }
 
 // --- MAIN APP ---
-declare global {
-  interface Window {
-    ethereum?: { request: (args: { method: string }) => Promise<string[]> }
-  }
-}
-
 export default function AuditDashboard() {
   const coordinator = useCoordinator()
   const router = useRouter()
-  const [walletAddress, setWalletAddress] = useState<string | null>(null)
   const [source, setSource] = useState(SAMPLE_CONTRACT)
   const [activeTab, setActiveTab] = useState(0)
   const [contractAddress, setContractAddress] = useState('')
@@ -179,14 +172,6 @@ export default function AuditDashboard() {
   function formatUSDC(amount: bigint): string {
     const n = Number(amount) / 1e6
     return '$' + n.toFixed(6)
-  }
-
-  async function connectWallet() {
-    if (!window.ethereum) { alert('Please install MetaMask'); return }
-    try {
-      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' })
-      setWalletAddress(accounts[0])
-    } catch (e) { console.error(e) }
   }
 
   const sevCounts: Record<string, number> = { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 }
@@ -255,38 +240,11 @@ export default function AuditDashboard() {
             ))}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{
-              background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)',
-              color: '#10b981', borderRadius: 6, padding: '5px 12px',
-              fontSize: 13, fontWeight: 600,
-            }}>World ID ✓</div>
-
-            {walletAddress ? (
-              <div style={{
-                fontFamily: 'JetBrains Mono, monospace', fontSize: 11,
-                color: '#3b82f6', background: 'rgba(37,99,235,0.08)',
-                border: '1px solid rgba(37,99,235,0.2)',
-                borderRadius: 6, padding: '5px 12px',
-              }}>
-                {walletAddress.slice(0,6)}...{walletAddress.slice(-4)}
-              </div>
-            ) : (
-              <button onClick={connectWallet} style={{
-                background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
-                color: 'white', border: 'none', borderRadius: 6,
-                padding: '8px 18px', fontSize: 14, fontWeight: 700,
-                cursor: 'pointer', fontFamily: 'Sora, sans-serif',
-                boxShadow: '0 0 16px rgba(37,99,235,0.25)',
-              }}>Connect Wallet</button>
-            )}
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <div style={{ width: 6, height: 6, borderRadius: '50%', background: isLive ? '#10b981' : '#2563eb' }}/>
-              <span style={{ fontSize: 11, color: isLive ? '#10b981' : '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
-                {isLive ? 'Live' : 'Demo'}
-              </span>
-            </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+            <div style={{ width: 6, height: 6, borderRadius: '50%', background: isLive ? '#10b981' : '#2563eb' }}/>
+            <span style={{ fontSize: 13, color: isLive ? '#10b981' : '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
+              {isLive ? 'Live' : 'Demo'}
+            </span>
           </div>
         </nav>
 
@@ -417,7 +375,7 @@ export default function AuditDashboard() {
                   AI-Powered Security Scanner
                 </div>
                 <div style={{ fontSize: 13, color: '#475569', marginTop: 2 }}>
-                  Pay per second · Verified by World ID
+                  Pay per second · Streaming on Hedera
                 </div>
               </div>
               <div style={{
