@@ -97,7 +97,7 @@ async function runTest(label: string, code: string) {
   const rawFindings: string[] = [];
 
   try {
-    for await (const event of runAudit(code)) {
+    for await (const event of runAudit(code, ["static", "semantic", "injection", "auth", "crypto", "data-leak"])) {
       if (event.type === "agent_start") {
         process.stdout.write(`\n  [${event.agent}] scanning...`);
       } else if (event.type === "agent_complete") {
@@ -121,7 +121,7 @@ async function runTest(label: string, code: string) {
     if (message.includes("429")) {
       console.log(`\n  ⚠ Gemini quota exceeded (free tier limit reached) — skipping Gemini agent`);
     } else {
-      console.log(`\n  ✗ Error: ${message.slice(0, 120)}`);
+      console.log(`\n  ✗ Error: ${message.slice(0, 300)}`);
     }
   }
 
