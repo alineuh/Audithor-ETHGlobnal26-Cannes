@@ -329,20 +329,6 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
         }}/>
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 820 }}>
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            background: 'rgba(37,99,235,0.1)',
-            border: '1px solid rgba(37,99,235,0.25)',
-            borderRadius: 4, padding: '5px 14px',
-            fontSize: 11, color: '#60a5fa',
-            fontFamily: 'JetBrains Mono, monospace',
-            fontWeight: 600, letterSpacing: '0.08em',
-            marginBottom: 28,
-          }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981', display: 'inline-block' }}/>
-            ETHGlobal Cannes 2026 · Hedera + Chainlink + Uniswap
-          </div>
-
           <h1 style={{
             fontSize: 'clamp(36px, 6vw, 68px)',
             fontWeight: 900, letterSpacing: '-0.04em',
@@ -399,18 +385,6 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             </a>
           </div>
 
-          {/* Trust badges */}
-          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 48, flexWrap: 'wrap' }}>
-            {['Hedera HCS', 'Chainlink TEE', 'Uniswap API', 'World ID', 'EIP-3009'].map(b => (
-              <div key={b} style={{
-                background: 'rgba(37,99,235,0.06)',
-                border: '1px solid rgba(37,99,235,0.15)',
-                borderRadius: 4, padding: '5px 12px',
-                fontSize: 11, color: '#475569',
-                fontFamily: 'JetBrains Mono, monospace', fontWeight: 600,
-              }}>{b}</div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -843,7 +817,6 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
         <span style={{ fontSize: 13, fontWeight: 700 }}>
           <span style={{ color: '#2563eb' }}>Audit</span>hor
         </span>
-        <span style={{ fontSize: 11, color: '#1e293b' }}>ETHGlobal Cannes 2026</span>
         <div style={{ flex: 1 }}/>
         <span style={{ fontSize: 11, color: '#1e293b', fontFamily: 'JetBrains Mono, monospace' }}>
           Hedera · Chainlink · Uniswap
