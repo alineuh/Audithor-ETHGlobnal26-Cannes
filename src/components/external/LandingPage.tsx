@@ -1,9 +1,13 @@
 "use client";
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import AudithorLogo from '@/components/external/AudithorLogo';
 import ClickSpark from '@/components/external/ClickSpark';
 import PillNav from '@/components/external/PillNav';
+import { BsShieldLock, BsLightningCharge, BsArrowRepeat, BsLink45Deg, BsCurrencyExchange } from 'react-icons/bs';
+import { SiChainlink } from 'react-icons/si';
+import { TbHexagonLetterH, TbRobot } from 'react-icons/tb';
+import { IoCheckmark, IoClose } from 'react-icons/io5';
 
 const RippleGrid = dynamic(() => import('@/components/external/RippleGrid'), { ssr: false });
 
@@ -69,7 +73,7 @@ function KpiCard({ value, suffix, label, sub }: {
 
 /* ── Feature Card ── */
 function FeatureCard({ icon, title, desc, tag }: {
-  icon: string; title: string; desc: string; tag?: string;
+  icon: React.ReactNode; title: string; desc: string; tag?: string;
 }) {
   return (
     <div
@@ -483,19 +487,19 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginTop: 16 }}>
             {[
               {
-                logo: '·', name: 'Hedera',
+                logo: <TbHexagonLetterH size={20} color="#2563eb"/>, name: 'Hedera',
                 prize: '$2,500', track: 'Tokenization + No Solidity',
                 desc: 'Immutable audit proof via HCS. Nanopayments at 10,000 TPS. Governed by IBM, Google, Deutsche Bank.',
                 color: '#2563eb',
               },
               {
-                logo: '', name: 'Chainlink CRE',
+                logo: <SiChainlink size={20} color="#2563eb"/>, name: 'Chainlink CRE',
                 prize: '$2,000', track: 'Confidential HTTP',
                 desc: 'Audit report delivered encrypted inside a TEE enclave. Tamper-proof. Unreadable by anyone in transit.',
                 color: '#60a5fa',
               },
               {
-                logo: '', name: 'Uniswap',
+                logo: <BsCurrencyExchange size={20} color="#2563eb"/>, name: 'Uniswap',
                 prize: '$5,000', track: 'Best API Integration',
                 desc: 'Pay in any ERC-20 token. Uniswap routes automatically. No pre-buying required. Zero friction.',
                 color: '#9333ea',
@@ -512,7 +516,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: 20 }}>{s.logo}</span>
+                    <span style={{ display: 'flex' }}>{s.logo}</span>
                     <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>{s.name}</span>
                   </div>
                   <div style={{
@@ -546,9 +550,9 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
             {[
-              { label: 'Traditional Audit', price: '$15,000+', time: '4-8 weeks', proof: '❌ PDF email', continuous: '❌ One-time', color: '#ef4444', dim: true },
-              { label: 'Audithor Pro', price: '$0.01–$15', time: '30–120 seconds', proof: '✅ Chainlink TEE', continuous: '✅ Every deploy', color: '#2563eb', dim: false },
-              { label: 'Open Source Tools', price: 'Free', time: 'Instant', proof: '❌ Local only', continuous: '✅ CI/CD', color: '#f59e0b', dim: true },
+              { label: 'Traditional Audit', price: '$15,000+', time: '4-8 weeks', proof: <><IoClose color="#ef4444" size={16}/> PDF email</>, continuous: <><IoClose color="#ef4444" size={16}/> One-time</>, color: '#ef4444', dim: true },
+              { label: 'Audithor Pro', price: '$0.01–$15', time: '30–120 seconds', proof: <><IoCheckmark color="#10b981" size={16}/> Chainlink TEE</>, continuous: <><IoCheckmark color="#10b981" size={16}/> Every deploy</>, color: '#2563eb', dim: false },
+              { label: 'Open Source Tools', price: 'Free', time: 'Instant', proof: <><IoClose color="#ef4444" size={16}/> Local only</>, continuous: <><IoCheckmark color="#10b981" size={16}/> CI/CD</>, color: '#f59e0b', dim: true },
             ].map(row => (
               <div key={row.label} style={{
                 padding: '24px 20px',
@@ -595,17 +599,17 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             </h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
-            <FeatureCard icon="⚡" title="Per-second streaming" tag="UNIQUE"
+            <FeatureCard icon={<BsLightningCharge size={28} color="#2563eb"/>} title="Per-second streaming" tag="UNIQUE"
               desc="Pay exactly for the compute time used. 34 seconds of scan = 34 seconds billed. Automatic refund of the unused deposit onchain." />
-            <FeatureCard icon="" title="Confidential delivery"
+            <FeatureCard icon={<BsShieldLock size={28} color="#2563eb"/>} title="Confidential delivery"
               desc="Your audit report travels encrypted inside a Chainlink TEE enclave. Nobody can intercept or read it in transit — not even Chainlink." />
-            <FeatureCard icon="·" title="Immutable proof"
+            <FeatureCard icon={<TbHexagonLetterH size={28} color="#2563eb"/>} title="Immutable proof"
               desc="Every audit hash is inscribed permanently on Hedera Consensus Service. Verifiable by investors, regulators, and users — forever." />
-            <FeatureCard icon="" title="Pay with any token"
+            <FeatureCard icon={<BsCurrencyExchange size={28} color="#2563eb"/>} title="Pay with any token"
               desc="Uniswap routes your ETH, USDC, DAI or any ERC-20 automatically to the settlement token. No pre-buying, zero friction." />
-            <FeatureCard icon="" title="7 specialized agents" tag="AI"
+            <FeatureCard icon={<TbRobot size={28} color="#2563eb"/>} title="7 specialized agents" tag="AI"
               desc="Two auto-detected pipelines: Smart Contract (Static + Semantic + Validator in parallel) and Classic Code (Injection → Auth → Crypto → DataLeak → Validator sequentially). No configuration needed." />
-            <FeatureCard icon="" title="CI/CD integration"
+            <FeatureCard icon={<BsArrowRepeat size={28} color="#2563eb"/>} title="CI/CD integration"
               desc="Scan at every deploy. If a CRITICAL vulnerability is detected, the pipeline is blocked. Build a verifiable audit history over time." />
           </div>
         </div>
