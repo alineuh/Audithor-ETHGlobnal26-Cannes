@@ -67,33 +67,33 @@ function FindingCard({ finding }: { finding: AuditFinding }) {
       background: 'rgba(6,11,24,0.75)',
       border: '1px solid rgba(37,99,235,0.1)',
       borderLeft: `3px solid ${s.border}`,
-      padding: '10px 13px',
-      display: 'flex', flexDirection: 'column', gap: 5,
+      padding: '12px 16px',
+      display: 'flex', flexDirection: 'column', gap: 6,
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span style={{
-          fontSize: 9, fontWeight: 700, padding: '2px 6px',
+          fontSize: 11, fontWeight: 700, padding: '3px 8px',
           borderRadius: 3, letterSpacing: '0.06em',
           fontFamily: 'JetBrains Mono, monospace',
           background: s.badge, color: s.text, flexShrink: 0,
         }}>{finding.severity}</span>
         {finding.agent && (
           <span style={{
-            fontSize: 8, fontWeight: 600, padding: '2px 6px',
+            fontSize: 10, fontWeight: 600, padding: '3px 8px',
             borderRadius: 3, letterSpacing: '0.04em',
             fontFamily: 'JetBrains Mono, monospace',
             background: 'rgba(37,99,235,0.1)', color: '#60a5fa',
             border: '1px solid rgba(37,99,235,0.2)', flexShrink: 0,
           }}>{finding.agent}</span>
         )}
-        <span style={{ fontSize: 12.5, fontWeight: 600, color: '#e2f0f7', letterSpacing: '-0.01em' }}>
+        <span style={{ fontSize: 15, fontWeight: 600, color: '#e2f0f7', letterSpacing: '-0.01em' }}>
           {finding.title}
         </span>
       </div>
-      <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#334155' }}>
+      <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, color: '#334155' }}>
         line {finding.line}
       </div>
-      <div style={{ fontSize: 11.5, color: '#475569', lineHeight: 1.5 }}>
+      <div style={{ fontSize: 14, color: '#475569', lineHeight: 1.6 }}>
         {finding.description}
       </div>
     </div>
@@ -106,7 +106,7 @@ function EmptyState({ scanning }: { scanning: boolean }) {
     return (
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, padding: 32 }}>
         <div style={{ width: '50%', height: 1, background: 'linear-gradient(90deg, transparent, #2563eb, transparent)', opacity: 0.4 }}/>
-        <span style={{ color: '#475569', fontSize: 12, fontFamily: 'JetBrains Mono, monospace' }}>scanning for vulnerabilities...</span>
+        <span style={{ color: '#475569', fontSize: 14, fontFamily: 'JetBrains Mono, monospace' }}>scanning for vulnerabilities...</span>
       </div>
     )
   }
@@ -220,13 +220,13 @@ export default function AuditDashboard() {
             background: 'none', border: 'none', cursor: 'pointer',
             display: 'flex', alignItems: 'center', gap: 10, padding: 0,
           }}>
-            <AudithorLogo size={32}/>
+            <AudithorLogo size={44}/>
             <div>
-              <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: '-0.03em', fontFamily: 'Inter, sans-serif' }}>
+              <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: '-0.03em', fontFamily: 'Sora, sans-serif' }}>
                 <span style={{ color: '#2563eb' }}>Audit</span>
                 <span style={{ color: '#e2f0f7' }}>hor</span>
               </div>
-              <div style={{ fontSize: 8, letterSpacing: '0.18em', color: '#475569', fontWeight: 600, fontFamily: 'JetBrains Mono, monospace' }}>
+              <div style={{ fontSize: 10, letterSpacing: '0.18em', color: '#475569', fontWeight: 600, fontFamily: 'JetBrains Mono, monospace' }}>
                 SECURITY · STREAM
               </div>
             </div>
@@ -236,7 +236,7 @@ export default function AuditDashboard() {
           <div style={{
             background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.25)',
             color: '#3b82f6', borderRadius: 6, padding: '3px 10px',
-            fontSize: 10, fontWeight: 600, letterSpacing: '0.08em',
+            fontSize: 12, fontWeight: 600, letterSpacing: '0.08em',
             fontFamily: 'JetBrains Mono, monospace',
           }}>HEDERA TESTNET</div>
 
@@ -249,8 +249,8 @@ export default function AuditDashboard() {
                 border: i === 0 ? '1px solid rgba(37,99,235,0.25)' : '1px solid transparent',
                 color: i === 0 ? '#3b82f6' : '#475569',
                 borderRadius: 6, padding: '6px 14px',
-                fontSize: 12, fontWeight: 600, cursor: 'pointer',
-                fontFamily: 'Inter, sans-serif', transition: 'all 0.2s',
+                fontSize: 14, fontWeight: 600, cursor: 'pointer',
+                fontFamily: 'Sora, sans-serif', transition: 'all 0.2s',
               }}>{item}</button>
             ))}
           </div>
@@ -259,7 +259,7 @@ export default function AuditDashboard() {
             <div style={{
               background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)',
               color: '#10b981', borderRadius: 6, padding: '5px 12px',
-              fontSize: 11, fontWeight: 600,
+              fontSize: 13, fontWeight: 600,
             }}>World ID ✓</div>
 
             {walletAddress ? (
@@ -275,8 +275,8 @@ export default function AuditDashboard() {
               <button onClick={connectWallet} style={{
                 background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
                 color: 'white', border: 'none', borderRadius: 6,
-                padding: '7px 16px', fontSize: 12, fontWeight: 700,
-                cursor: 'pointer', fontFamily: 'Inter, sans-serif',
+                padding: '8px 18px', fontSize: 14, fontWeight: 700,
+                cursor: 'pointer', fontFamily: 'Sora, sans-serif',
                 boxShadow: '0 0 16px rgba(37,99,235,0.25)',
               }}>Connect Wallet</button>
             )}
@@ -353,7 +353,7 @@ export default function AuditDashboard() {
                   background: 'rgba(37,99,235,0.08)',
                   border: '1px solid rgba(37,99,235,0.2)',
                   borderRadius: 6, padding: '6px 14px',
-                  fontSize: 11, fontWeight: 600, color: '#60a5fa',
+                  fontSize: 13, fontWeight: 600, color: '#60a5fa',
                   fontFamily: 'JetBrains Mono, monospace',
                   textDecoration: 'none',
                   transition: 'all 0.2s',
@@ -410,13 +410,13 @@ export default function AuditDashboard() {
               flexShrink: 0,
             }}>
               <div>
-                <div style={{ fontSize: 9, color: '#475569', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.1em', fontWeight: 600, marginBottom: 3 }}>
+                <div style={{ fontSize: 11, color: '#475569', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.1em', fontWeight: 600, marginBottom: 3 }}>
                   SMART CONTRACT AUDIT
                 </div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#e2f0f7', letterSpacing: '-0.01em' }}>
+                <div style={{ fontSize: 17, fontWeight: 700, color: '#e2f0f7', letterSpacing: '-0.01em' }}>
                   AI-Powered Security Scanner
                 </div>
-                <div style={{ fontSize: 10, color: '#475569', marginTop: 2 }}>
+                <div style={{ fontSize: 13, color: '#475569', marginTop: 2 }}>
                   Pay per second · Verified by World ID
                 </div>
               </div>
@@ -432,11 +432,11 @@ export default function AuditDashboard() {
             <div style={{ flexShrink: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
                 <div style={{
-                  fontSize: 9, fontWeight: 700, color: '#475569',
+                  fontSize: 12, fontWeight: 700, color: '#475569',
                   letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace',
                 }}>SELECT AGENTS</div>
                 <div style={{
-                  fontSize: 9, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700,
+                  fontSize: 12, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700,
                 }}>
                   {selectedAgents.length} selected · {totalRate.toFixed(2)} HBAR/s
                 </div>
@@ -460,7 +460,7 @@ export default function AuditDashboard() {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: isActive ? '#10b981' : selected ? '#e2f0f7' : '#64748b' }}>
+                        <span style={{ fontSize: 14, fontWeight: 700, color: isActive ? '#10b981' : selected ? '#e2f0f7' : '#64748b' }}>
                           {isActive && <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite', marginRight: 4 }}>◌</span>}
                           {agent.label}
                         </span>
@@ -475,20 +475,20 @@ export default function AuditDashboard() {
                         </div>
                       </div>
                       <div style={{
-                        fontSize: 9, color: '#334155', marginTop: 3,
+                        fontSize: 11, color: '#334155', marginTop: 3,
                         fontFamily: 'JetBrains Mono, monospace',
                       }}>
                         {agent.ratePerSecond} HBAR/s · {agent.pipeline === 'smart-contract' ? 'Solidity' : 'Classic'}
                       </div>
-                      <div style={{ fontSize: 9, color: '#475569', marginTop: 2, lineHeight: 1.4 }}>
-                        {agent.description.slice(0, 60)}{agent.description.length > 60 ? '…' : ''}
+                      <div style={{ fontSize: 11, color: '#475569', marginTop: 2, lineHeight: 1.4 }}>
+                        {agent.description.slice(0, 70)}{agent.description.length > 70 ? '…' : ''}
                       </div>
                     </div>
                   )
                 })}
               </div>
               <div style={{
-                marginTop: 6, fontSize: 9, color: '#334155',
+                marginTop: 6, fontSize: 11, color: '#334155',
                 fontFamily: 'JetBrains Mono, monospace', textAlign: 'center',
               }}>
                 + ValidatorAgent (Llama 3.3 70B) always runs · free
@@ -513,7 +513,7 @@ export default function AuditDashboard() {
                     key={tab}
                     onClick={() => setActiveTab(i)}
                     style={{
-                      padding: '10px 14px', fontSize: 12, fontWeight: 500,
+                      padding: '10px 14px', fontSize: 14, fontWeight: 500,
                       cursor: 'pointer', border: 'none', outline: 'none',
                       color: activeTab === i ? '#3b82f6' : '#334155',
                       borderBottom: activeTab === i ? '2px solid #2563eb' : '2px solid transparent',
@@ -549,7 +549,7 @@ export default function AuditDashboard() {
                 ) : (
                   <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 14, overflowY: 'auto', height: '100%' }}>
                     <div>
-                      <label style={{ fontSize: 10, fontWeight: 600, color: '#334155', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
+                      <label style={{ fontSize: 12, fontWeight: 600, color: '#334155', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
                         CONTRACT ADDRESS
                       </label>
                       <div style={{ position: 'relative' }}>
@@ -580,7 +580,7 @@ export default function AuditDashboard() {
                     </div>
 
                     <div>
-                      <label style={{ fontSize: 10, fontWeight: 600, color: '#334155', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
+                      <label style={{ fontSize: 12, fontWeight: 600, color: '#334155', letterSpacing: '0.08em', display: 'block', marginBottom: 7, fontFamily: 'JetBrains Mono, monospace' }}>
                         NETWORK
                       </label>
                       <select style={{
@@ -641,8 +641,8 @@ export default function AuditDashboard() {
                   : 'linear-gradient(135deg, #1d4ed8, #2563eb)',
                 color: status === 'ACTIVE' ? '#3b82f6' : status === 'CLOSED' ? '#10b981' : 'white',
                 border: status === 'ACTIVE' ? '1px solid rgba(37,99,235,0.3)' : 'none',
-                borderRadius: 6, padding: '14px 24px',
-                fontSize: 14, fontWeight: 700,
+                borderRadius: 6, padding: '16px 24px',
+                fontSize: 16, fontWeight: 700,
                 cursor: status === 'ACTIVE' ? 'not-allowed' : 'pointer',
                 width: '100%', fontFamily: 'Inter, sans-serif',
                 boxShadow: status === 'IDLE' ? '0 4px 20px rgba(37,99,235,0.3)' : 'none',
@@ -732,10 +732,10 @@ export default function AuditDashboard() {
                         transition: 'outline 0.15s, opacity 0.15s, transform 0.2s',
                       }}
                     >
-                      <div style={{ fontSize: 22, fontWeight: 900, color: s.color, fontFamily: 'JetBrains Mono, monospace', lineHeight: 1 }}>
+                      <div style={{ fontSize: 26, fontWeight: 900, color: s.color, fontFamily: 'JetBrains Mono, monospace', lineHeight: 1 }}>
                         {sevCounts[s.key]}
                       </div>
-                      <div style={{ fontSize: 10, color: '#475569', fontWeight: 600, marginTop: 5, letterSpacing: '0.05em' }}>
+                      <div style={{ fontSize: 13, color: '#475569', fontWeight: 600, marginTop: 5, letterSpacing: '0.05em' }}>
                         {s.label}
                         {activeFilter === s.key && <span style={{ marginLeft: 5, color: s.color }}>▼</span>}
                       </div>
@@ -758,12 +758,12 @@ export default function AuditDashboard() {
                   }}>
                     {/* Change 5: filtered header */}
                     {activeFilter ? (
-                      <div style={{ fontSize: 12, fontWeight: 600, color: '#94a3b8' }}>
+                      <div style={{ fontSize: 15, fontWeight: 600, color: '#94a3b8' }}>
                         Showing: <span style={{ color: SEV[activeFilter]?.text }}>{activeFilter}</span>
                         <span style={{ color: '#475569', fontWeight: 400 }}> ({displayedFindings.length})</span>
                       </div>
                     ) : (
-                      <div style={{ fontSize: 12, fontWeight: 600, color: '#e2f0f7' }}>
+                      <div style={{ fontSize: 15, fontWeight: 600, color: '#e2f0f7' }}>
                         Security Findings
                         {findings.length > 0 && (
                           <span style={{
