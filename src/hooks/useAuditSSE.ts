@@ -23,6 +23,7 @@ interface AuditSSEState {
   closedData: ClosedData | null
   connected: boolean
   activeAgent: string | null
+  topicId: string | null
 }
 
 interface AuditSSEHook extends AuditSSEState {
@@ -51,6 +52,7 @@ export function useCoordinator(): AuditSSEHook {
     closedData: null,
     connected: true,
     activeAgent: null,
+    topicId: null,
   })
 
   const eventSourceRef = useRef<EventSource | null>(null)
@@ -142,6 +144,10 @@ export function useCoordinator(): AuditSSEHook {
 
         es.addEventListener('started', (e: MessageEvent) => {
           if (!mountedRef.current) return
+          try {
+            const d = JSON.parse(e.data)
+            setState(prev => ({ ...prev, topicId: d.topicId ?? null }))
+          } catch {}
           startTimer()
         })
 

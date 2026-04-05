@@ -290,11 +290,111 @@ export default function AuditDashboard() {
           </div>
         </nav>
 
+        {/* TOP PROGRESS BAR */}
+        <div style={{
+          background: 'rgba(6,11,24,0.95)',
+          borderBottom: '1px solid rgba(37,99,235,0.1)',
+          padding: '12px 24px',
+          flexShrink: 0,
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginBottom: 10 }}>
+            <div style={{ flexShrink: 0, minWidth: 140 }}>
+              <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1, color: '#2563eb' }}>
+                <NanoCounter value={totalConsumed} />
+              </div>
+              <div style={{ fontSize: 10, color: '#334155', marginTop: 4, fontFamily: 'JetBrains Mono, monospace' }}>
+                {status === 'ACTIVE'
+                  ? `streaming · ${selectedAgents.length} agents`
+                  : status === 'CLOSED'
+                  ? `${findings.length} findings · complete`
+                  : 'ready to scan'
+                }
+              </div>
+            </div>
+
+            <div style={{
+              flexShrink: 0, display: 'flex', alignItems: 'center', gap: 16,
+              opacity: status === 'IDLE' ? 0.25 : 1, transition: 'opacity 0.3s',
+            }}>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 15, fontWeight: 700, color: '#2563eb' }}>{authCount}</div>
+                <div style={{ fontSize: 9, color: '#334155', letterSpacing: '0.06em' }}>SIGS</div>
+              </div>
+              <div style={{ width: 1, height: 24, background: 'rgba(37,99,235,0.15)' }}/>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 15, fontWeight: 700, color: timeColor }}>
+                  {status === 'IDLE' ? '--' : `${timeRemaining}s`}
+                </div>
+                <div style={{ fontSize: 9, color: '#334155', letterSpacing: '0.06em' }}>LEFT</div>
+              </div>
+              {status === 'CLOSED' && (
+                <>
+                  <div style={{ width: 1, height: 24, background: 'rgba(37,99,235,0.15)' }}/>
+                  <div style={{ textAlign: 'center' }}>
+                    <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 13, fontWeight: 700, color: '#10b981' }}>
+                      {formatUSDC(BigInt(1000000) - totalConsumed)}
+                    </div>
+                    <div style={{ fontSize: 9, color: '#334155', letterSpacing: '0.06em' }}>REFUND</div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div style={{ flex: 1 }}/>
+
+            {/* Hashscan link */}
+            {coordinator.topicId && (
+              <a
+                href={`https://hashscan.io/testnet/topic/${coordinator.topicId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 6,
+                  background: 'rgba(37,99,235,0.08)',
+                  border: '1px solid rgba(37,99,235,0.2)',
+                  borderRadius: 6, padding: '6px 14px',
+                  fontSize: 11, fontWeight: 600, color: '#60a5fa',
+                  fontFamily: 'JetBrains Mono, monospace',
+                  textDecoration: 'none',
+                  transition: 'all 0.2s',
+                }}
+              >
+                <span style={{ fontSize: 13 }}>⬡</span>
+                Verify on Hashscan
+              </a>
+            )}
+          </div>
+
+          {/* Progress bar — bigger */}
+          <div style={{
+            height: 8, background: 'rgba(37,99,235,0.08)', borderRadius: 4,
+            position: 'relative', overflow: 'visible',
+          }}>
+            {status !== 'IDLE' && (
+              <div style={{
+                height: '100%', borderRadius: 4,
+                background: status === 'CLOSED'
+                  ? 'linear-gradient(90deg, #059669, #10b981)'
+                  : 'linear-gradient(90deg, #1d4ed8, #2563eb, #3b82f6)',
+                width: status === 'CLOSED' ? '100%' : `${Math.min(consumedRatio * 100, 100)}%`,
+                transition: 'width 1s linear', position: 'relative',
+              }}>
+                {status === 'ACTIVE' && (
+                  <div className="cost-dot" style={{
+                    position: 'absolute', right: -5, top: '50%',
+                    width: 12, height: 12, borderRadius: '50%', background: '#3b82f6',
+                  }}/>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
         {/* MAIN CONTENT */}
         <main style={{
           flex: 1, display: 'grid',
           gridTemplateColumns: '1fr 1fr',
-          gap: 20, padding: '20px 24px 96px',
+          gap: 20, padding: '20px 24px 24px',
           minHeight: 0,
         }}>
 
@@ -712,121 +812,7 @@ export default function AuditDashboard() {
           </div>
         </main>
 
-        {/* BOTTOM COST BAR */}
-        <div style={{
-          position: 'fixed', bottom: 0, left: 0, right: 0,
-          height: 80,
-          background: 'rgba(6,11,24,0.95)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          borderTop: '1px solid rgba(37,99,235,0.1)',
-          zIndex: 100, padding: '10px 24px',
-          display: 'flex', flexDirection: 'column', gap: 7,
-        }}>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-            <div style={{ flexShrink: 0, minWidth: 120 }}>
-              <div style={{ fontSize: 17, fontWeight: 700, lineHeight: 1, color: '#2563eb' }}>
-                <NanoCounter value={totalConsumed} />
-              </div>
-              <div style={{ fontSize: 10, color: '#334155', marginTop: 2, fontFamily: 'JetBrains Mono, monospace' }}>
-                {status === 'ACTIVE'
-                  ? `$0.000080/s · World ID -20%`
-                  : status === 'CLOSED'
-                  ? `${findings.length} findings · complete`
-                  : 'ready to scan'
-                }
-              </div>
-            </div>
-
-            <div style={{ flex: 1 }}>
-              {status === 'IDLE' ? (
-                <div style={{ height: 4, background: 'rgba(37,99,235,0.08)', borderRadius: 2, border: '1px dashed rgba(37,99,235,0.15)' }}/>
-              ) : (
-                <div style={{ height: 4, background: 'rgba(37,99,235,0.08)', borderRadius: 2, position: 'relative', overflow: 'visible' }}>
-                  <div style={{
-                    height: '100%', borderRadius: 2,
-                    background: 'linear-gradient(90deg, #1d4ed8, #2563eb, #3b82f6)',
-                    width: `${Math.min(consumedRatio * 100, 100)}%`,
-                    transition: 'width 1s linear', position: 'relative',
-                  }}>
-                    {status === 'ACTIVE' && (
-                      <div className="cost-dot" style={{
-                        position: 'absolute', right: -5, top: '50%',
-                        width: 9, height: 9, borderRadius: '50%', background: '#3b82f6',
-                      }}/>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div style={{
-              flexShrink: 0, display: 'flex', alignItems: 'center', gap: 14,
-              opacity: status === 'IDLE' ? 0.25 : 1, transition: 'opacity 0.3s',
-            }}>
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 13, fontWeight: 700, color: '#2563eb' }}>{authCount}</div>
-                <div style={{ fontSize: 9, color: '#334155', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>sigs</div>
-              </div>
-              <div style={{ width: 1, height: 20, background: 'rgba(37,99,235,0.15)' }}/>
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 13, fontWeight: 700, color: timeColor }}>
-                  {status === 'IDLE' ? '--' : `${timeRemaining}s`}
-                </div>
-                <div style={{ fontSize: 9, color: '#334155', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>left</div>
-              </div>
-              {status === 'CLOSED' && (
-                <>
-                  <div style={{ width: 1, height: 20, background: 'rgba(37,99,235,0.15)' }}/>
-                  <div style={{ textAlign: 'center' }}>
-                    <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, fontWeight: 700, color: '#10b981' }}>
-                      {formatUSDC(BigInt(1000000) - totalConsumed)}
-                    </div>
-                    <div style={{ fontSize: 9, color: '#334155', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>refund</div>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Change 3: Fixed nano-tx feed */}
-          <div style={{
-            display: 'flex', gap: 6, alignItems: 'center',
-            height: 24, overflow: 'hidden', position: 'relative', flex: 1,
-          }}>
-            {status === 'IDLE' ? (
-              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#334155' }}>
-                — nanopayment stream will appear here
-              </span>
-            ) : nanoTxs.length === 0 ? (
-              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#334155' }}>
-                Initializing stream...
-              </span>
-            ) : (
-              <div style={{ display: 'flex', gap: 6, alignItems: 'center', animation: 'slideLeft 0.3s ease', width: '100%', overflow: 'hidden' }}>
-                {nanoTxs.slice(0, 8).map((tx, i) => (
-                  <div key={tx.id} style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 4,
-                    background: i === 0 ? 'rgba(16,185,129,0.15)' : 'rgba(37,99,235,0.08)',
-                    border: `1px solid ${i === 0 ? 'rgba(16,185,129,0.3)' : 'rgba(37,99,235,0.15)'}`,
-                    borderRadius: 4, padding: '2px 8px', flexShrink: 0,
-                    opacity: Math.max(0.25, 1 - i * 0.1),
-                    animation: i === 0 ? 'txIn 0.3s ease forwards' : 'none',
-                  }}>
-                    <div style={{ width: 5, height: 5, borderRadius: '50%', background: i === 0 ? '#10b981' : '#2563eb', flexShrink: 0 }}/>
-                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, fontWeight: 700, color: i === 0 ? '#10b981' : '#3b82f6', whiteSpace: 'nowrap' }}>
-                      {tx.amount}
-                    </span>
-                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 9, color: '#64748b', whiteSpace: 'nowrap' }}>
-                      {tx.time}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
+        {/* (bottom bar removed — progress is now at top) */}
 
       </div>
     </ClickSpark>
