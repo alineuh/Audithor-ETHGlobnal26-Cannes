@@ -2,11 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useAccount } from "wagmi";
-import { ConnectButton } from "@/components/ConnectButton";
 import CodeUpload from "@/components/CodeUpload";
-import TokenSelector from "@/components/TokenSelector";
-import { SupportedToken } from "@/lib/uniswap";
 
 type Language = "solidity" | "java" | "python";
 
@@ -18,15 +14,10 @@ const LANGUAGES: { value: Language; label: string }[] = [
 
 export default function AuditPage() {
   const router = useRouter();
-  const { address, isConnected } = useAccount();
-
-  const [selectedToken, setSelectedToken] = useState<SupportedToken>("ETH");
   const [language, setLanguage] = useState<Language>("solidity");
   const [isStarting, setIsStarting] = useState(false);
 
   const handleSubmit = async (code: string) => {
-    if (!address) return;
-
     setIsStarting(true);
     try {
       const res = await fetch("/api/audit/start", {
@@ -35,8 +26,8 @@ export default function AuditPage() {
         body: JSON.stringify({
           code,
           language,
-          token: selectedToken,
-          walletAddress: address,
+          token: "HBAR",
+          walletAddress: "demo",
         }),
       });
 
@@ -47,15 +38,6 @@ export default function AuditPage() {
       setIsStarting(false);
     }
   };
-
-  if (!isConnected) {
-    return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center gap-6">
-        <h1 className="text-2xl font-bold">Connect your wallet to start an audit</h1>
-        <ConnectButton />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -84,15 +66,12 @@ export default function AuditPage() {
           </div>
         </div>
 
-        {/* Token Selector */}
-        <TokenSelector selected={selectedToken} onChange={setSelectedToken} />
-
         {/* Code Upload */}
         <CodeUpload onCodeSubmit={handleSubmit} disabled={isStarting} />
 
         {isStarting && (
           <div className="text-center text-gray-400 animate-pulse">
-            Starting audit...
+            Starting audit — creating Hedera escrow...
           </div>
         )}
       </div>

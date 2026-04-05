@@ -1,17 +1,9 @@
 "use client";
 
-import { ConnectButton } from "@/components/ConnectButton";
-import { useAccount } from "wagmi";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 
 export default function Home() {
-  const { isConnected } = useAccount();
   const router = useRouter();
-
-  useEffect(() => {
-    if (isConnected) router.push("/audit");
-  }, [isConnected, router]);
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-black text-white">
@@ -22,7 +14,12 @@ export default function Home() {
           Safe code is cheap. Vulnerable code is expensive.
         </p>
         <div className="pt-4">
-          <ConnectButton />
+          <button
+            onClick={() => router.push("/audit")}
+            className="px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-white transition-colors"
+          >
+            Start Audit
+          </button>
         </div>
       </div>
     </main>
