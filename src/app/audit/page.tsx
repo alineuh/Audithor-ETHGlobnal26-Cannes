@@ -574,7 +574,7 @@ export default function AuditDashboard() {
                 flexShrink: 0,
               }}
             >
-              {status === 'IDLE' && <><span>⚡</span> Launch Analysis</>}
+              {status === 'IDLE' && 'Launch Analysis'}
               {status === 'ACTIVE' && <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>◌</span> Scanning...</>}
               {status === 'CLOSED' && <><span>↩</span> New Scan</>}
               {(status === 'OPENING' || status === 'CLOSING') && 'Processing...'}
