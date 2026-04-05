@@ -70,13 +70,22 @@ function FindingCard({ finding }: { finding: AuditFinding }) {
       padding: '10px 13px',
       display: 'flex', flexDirection: 'column', gap: 5,
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
         <span style={{
           fontSize: 9, fontWeight: 700, padding: '2px 6px',
           borderRadius: 3, letterSpacing: '0.06em',
           fontFamily: 'JetBrains Mono, monospace',
           background: s.badge, color: s.text, flexShrink: 0,
         }}>{finding.severity}</span>
+        {finding.agent && (
+          <span style={{
+            fontSize: 8, fontWeight: 600, padding: '2px 6px',
+            borderRadius: 3, letterSpacing: '0.04em',
+            fontFamily: 'JetBrains Mono, monospace',
+            background: 'rgba(37,99,235,0.1)', color: '#60a5fa',
+            border: '1px solid rgba(37,99,235,0.2)', flexShrink: 0,
+          }}>{finding.agent}</span>
+        )}
         <span style={{ fontSize: 12.5, fontWeight: 600, color: '#e2f0f7', letterSpacing: '-0.01em' }}>
           {finding.title}
         </span>
@@ -336,13 +345,14 @@ export default function AuditDashboard() {
                 {AGENT_REGISTRY.map(agent => {
                   const selected = selectedAgents.includes(agent.id)
                   const relevant = agent.pipeline === detectedPipeline
+                  const isActive = coordinator.activeAgent === agent.id
                   return (
                     <div
                       key={agent.id}
                       onClick={() => toggleAgent(agent.id)}
                       style={{
-                        background: selected ? 'rgba(37,99,235,0.12)' : '#0a0f1e',
-                        border: selected ? '1px solid rgba(37,99,235,0.5)' : '1px solid rgba(37,99,235,0.12)',
+                        background: isActive ? 'rgba(16,185,129,0.12)' : selected ? 'rgba(37,99,235,0.12)' : '#0a0f1e',
+                        border: isActive ? '1px solid rgba(16,185,129,0.5)' : selected ? '1px solid rgba(37,99,235,0.5)' : '1px solid rgba(37,99,235,0.12)',
                         borderRadius: 6, padding: '8px 10px',
                         cursor: 'pointer',
                         opacity: relevant ? 1 : 0.5,
@@ -350,7 +360,8 @@ export default function AuditDashboard() {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: selected ? '#e2f0f7' : '#64748b' }}>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: isActive ? '#10b981' : selected ? '#e2f0f7' : '#64748b' }}>
+                          {isActive && <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite', marginRight: 4 }}>◌</span>}
                           {agent.label}
                         </span>
                         <div style={{
