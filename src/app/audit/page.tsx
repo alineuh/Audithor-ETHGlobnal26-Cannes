@@ -44,12 +44,15 @@ const SEV: Record<string, { border: string; badge: string; text: string }> = {
   HIGH:     { border: '#f97316', badge: 'rgba(249,115,22,0.1)', text: '#f97316' },
   MEDIUM:   { border: '#f59e0b', badge: 'rgba(245,158,11,0.1)', text: '#f59e0b' },
   LOW:      { border: '#3b82f6', badge: 'rgba(59,130,246,0.1)', text: '#3b82f6' },
+  INFO:     { border: '#475569', badge: 'rgba(71,85,105,0.1)',  text: '#475569' },
 }
+
+const DEFAULT_SEV = { border: '#475569', badge: 'rgba(71,85,105,0.1)', text: '#475569' }
 
 
 // --- FINDING CARD ---
 function FindingCard({ finding }: { finding: AuditFinding }) {
-  const s = SEV[finding.severity]
+  const s = SEV[finding.severity] ?? DEFAULT_SEV
   return (
     <div className="finding-card" style={{
       borderRadius: 6,
