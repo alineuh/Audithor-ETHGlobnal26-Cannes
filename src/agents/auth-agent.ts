@@ -29,7 +29,10 @@ Return ONLY a valid JSON array. No markdown, no explanation:
 Return [] if no vulnerabilities found.`;
 
 export async function* runAuthAgent(code: string): AsyncGenerator<Finding> {
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI.getGenerativeModel({
+    model: "gemini-1.5-flash",
+    generationConfig: { temperature: 0.1, maxOutputTokens: 2000 },
+  });
 
   const result = await model.generateContent([
     SYSTEM_PROMPT,
