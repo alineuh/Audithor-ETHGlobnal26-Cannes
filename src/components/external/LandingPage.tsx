@@ -154,7 +154,7 @@ function ArchDiagram() {
           borderRadius: 0, padding: '10px 48px',
           fontSize: 13, fontWeight: 700, color: '#2563eb',
         }}>
-          ⚡ AI-Powered — 7 Agents across 2 Auto-Detected Pipelines
+          AI-Powered — 7 Agents across 2 Auto-Detected Pipelines
         </div>
       </div>
 
@@ -204,7 +204,7 @@ function ArchDiagram() {
             </div>
             {col.items.map(item => (
               <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 7 }}>
-                <span style={{ color: '#2563eb', fontSize: 10, flexShrink: 0 }}>↘</span>
+                <span style={{ color: '#2563eb', fontSize: 10, flexShrink: 0 }}>·</span>
                 <span style={{ fontSize: 11, color: '#64748b' }}>{item}</span>
               </div>
             ))}
@@ -278,7 +278,7 @@ function PricingCard({ name, model, price, features, recommended, color }: {
       <div style={{ fontSize: 10, color: '#64748b', marginBottom: 20 }}>per second of compute</div>
       {features.map(f => (
         <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 8, alignItems: 'flex-start' }}>
-          <span style={{ color: '#2563eb', flexShrink: 0, marginTop: 1 }}>✓</span>
+          <span style={{ color: '#2563eb', flexShrink: 0, marginTop: 1 }}>—</span>
           <span style={{ fontSize: 12, color: '#64748b' }}>{f}</span>
         </div>
       ))}
@@ -356,7 +356,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   transition: 'all 0.2s',
                   position: 'relative', zIndex: 1,
                 }}>
-                ⚡ Launch an Analysis
+                Launch an Analysis
               </button>
             </ClickSpark>
 
@@ -480,19 +480,19 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginTop: 16 }}>
             {[
               {
-                logo: '⬡', name: 'Hedera',
+                logo: '·', name: 'Hedera',
                 prize: '$2,500', track: 'Tokenization + No Solidity',
                 desc: 'Immutable audit proof via HCS. Nanopayments at 10,000 TPS. Governed by IBM, Google, Deutsche Bank.',
                 color: '#2563eb',
               },
               {
-                logo: '🔗', name: 'Chainlink CRE',
+                logo: '', name: 'Chainlink CRE',
                 prize: '$2,000', track: 'Confidential HTTP',
                 desc: 'Audit report delivered encrypted inside a TEE enclave. Tamper-proof. Unreadable by anyone in transit.',
                 color: '#60a5fa',
               },
               {
-                logo: '🦄', name: 'Uniswap',
+                logo: '', name: 'Uniswap',
                 prize: '$5,000', track: 'Best API Integration',
                 desc: 'Pay in any ERC-20 token. Uniswap routes automatically. No pre-buying required. Zero friction.',
                 color: '#9333ea',
@@ -594,15 +594,15 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
             <FeatureCard icon="⚡" title="Per-second streaming" tag="UNIQUE"
               desc="Pay exactly for the compute time used. 34 seconds of scan = 34 seconds billed. Automatic refund of the unused deposit onchain." />
-            <FeatureCard icon="🔒" title="Confidential delivery"
+            <FeatureCard icon="" title="Confidential delivery"
               desc="Your audit report travels encrypted inside a Chainlink TEE enclave. Nobody can intercept or read it in transit — not even Chainlink." />
-            <FeatureCard icon="⬡" title="Immutable proof"
+            <FeatureCard icon="·" title="Immutable proof"
               desc="Every audit hash is inscribed permanently on Hedera Consensus Service. Verifiable by investors, regulators, and users — forever." />
-            <FeatureCard icon="🦄" title="Pay with any token"
+            <FeatureCard icon="" title="Pay with any token"
               desc="Uniswap routes your ETH, USDC, DAI or any ERC-20 automatically to the settlement token. No pre-buying, zero friction." />
-            <FeatureCard icon="🤖" title="7 specialized agents" tag="AI"
+            <FeatureCard icon="" title="7 specialized agents" tag="AI"
               desc="Two auto-detected pipelines: Smart Contract (Static + Semantic + Validator in parallel) and Classic Code (Injection → Auth → Crypto → DataLeak → Validator sequentially). No configuration needed." />
-            <FeatureCard icon="🔄" title="CI/CD integration"
+            <FeatureCard icon="" title="CI/CD integration"
               desc="Scan at every deploy. If a CRITICAL vulnerability is detected, the pipeline is blocked. Build a verifiable audit history over time." />
           </div>
         </div>
@@ -656,7 +656,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Web APIs · Backend services · Database layers</div>
               {['SQL Injection — string concatenation in queries', 'Command Injection — exec(), spawn(), eval()', 'XSS — unescaped output, innerHTML', 'SSRF — HTTP requests from user input', 'Template Injection — Jinja2, Handlebars', 'Path Traversal — ../ in file access'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 11 }}>✓</span>
+                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 11 }}>—</span>
                   <span style={{ fontSize: 11, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
@@ -670,7 +670,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Any codebase handling secrets or encryption</div>
               {['Hardcoded secrets — API keys, tokens in source', 'Weak hashing — MD5/SHA1, missing salt', 'Insecure PRNG — Math.random() for tokens', 'Weak encryption — ECB mode, reused IV', 'Key management — unprotected env vars', 'TLS/certificate — verify=False, rejectUnauthorized'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 11 }}>✓</span>
+                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 11 }}>—</span>
                   <span style={{ fontSize: 11, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
@@ -685,7 +685,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Auth systems · APIs with user roles · OAuth flows</div>
               {['JWT misconfiguration — alg:none, weak secret', 'IDOR — resource access without ownership check', 'Broken Access Control — missing role checks', 'Session Management — tokens not invalidated', 'OAuth/OIDC flaws — missing state, redirect_uri', 'Privilege Escalation — role modification client-side'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 11 }}>✓</span>
+                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 11 }}>—</span>
                   <span style={{ fontSize: 11, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
@@ -699,7 +699,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>APIs · Services handling PII or financial data</div>
               {['Sensitive data in logs — passwords, PII plaintext', 'Overpermissive CORS — Allow-Origin: * on auth routes', 'Information disclosure — stack traces in prod', 'Insecure data at rest — unencrypted in DB or files', 'HTTP vs HTTPS — hardcoded http://, missing HSTS', 'Cache-Control — missing headers on sensitive responses'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 11 }}>✓</span>
+                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 11 }}>—</span>
                   <span style={{ fontSize: 11, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
@@ -728,7 +728,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             <div>
               {['Deduplication — cross-agent finding correlation', 'False positive filtering — domain-aware judgment', 'PoC sketch generation — per validated finding', 'Severity promotion — based on combined context', 'Pipeline-aware — adapts to smart contract vs classic', 'Final AuditFinding[] output — clean, actionable'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-                  <span style={{ color: '#a78bfa', flexShrink: 0, fontSize: 11, marginTop: 2 }}>✓</span>
+                  <span style={{ color: '#a78bfa', flexShrink: 0, fontSize: 11, marginTop: 2 }}>—</span>
                   <span style={{ fontSize: 12, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
@@ -783,7 +783,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
               boxShadow: '0 4px 12px rgba(37,99,235,0.3)',
               position: 'relative', zIndex: 1,
               letterSpacing: '-0.01em',
-            }}>⚡ Launch an Analysis</button>
+            }}>Launch an Analysis</button>
           </ClickSpark>
           <div style={{ display: 'flex', gap: 32, justifyContent: 'center', marginTop: 40 }}>
             {[

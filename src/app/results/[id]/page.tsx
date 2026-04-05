@@ -136,7 +136,7 @@ export default function ResultsPage({
               border: '1px solid #bfdbfe',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 36,
-            }}>&#x1F512;</div>
+            }}>—</div>
 
             <h1 style={{ fontSize: 28, fontWeight: 900, letterSpacing: '-0.03em' }}>
               Results are encrypted

@@ -309,7 +309,7 @@ export default function AuditDashboard() {
                   transition: 'all 0.2s',
                 }}
               >
-                <span style={{ fontSize: 13 }}>⬡</span>
+                <span style={{ fontSize: 13 }}>·</span>
                 Verify on Hashscan
               </a>
             )}
@@ -384,7 +384,7 @@ export default function AuditDashboard() {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <span style={{ fontSize: 14, fontWeight: 700, color: isActive ? '#16a34a' : selected ? '#0f172a' : '#94a3b8' }}>
-                          {isActive && <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite', marginRight: 4 }}>◌</span>}
+                          {isActive && <span style={{ display: 'inline-block', animation: 'spin 1s linear infinite', marginRight: 4 }}>•</span>}
                           {agent.label}
                         </span>
                         <div style={{
@@ -394,7 +394,7 @@ export default function AuditDashboard() {
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
                           fontSize: 9, color: 'white', fontWeight: 700,
                         }}>
-                          {selected && '✓'}
+                          {selected && '—'}
                         </div>
                       </div>
                       <div style={{
@@ -497,7 +497,7 @@ export default function AuditDashboard() {
                       </div>
                       {contractAddress.length > 0 && (
                         <div style={{ marginTop: 5, fontSize: 11, color: contractAddress.length === 40 ? '#10b981' : '#475569', fontFamily: 'JetBrains Mono, monospace' }}>
-                          {contractAddress.length === 40 ? '✓ valid address' : `${40 - contractAddress.length} more chars`}
+                          {contractAddress.length === 40 ? '— valid address' : `${40 - contractAddress.length} more chars`}
                         </div>
                       )}
                     </div>
@@ -575,8 +575,8 @@ export default function AuditDashboard() {
               }}
             >
               {status === 'IDLE' && 'Launch Analysis'}
-              {status === 'ACTIVE' && <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>◌</span> Scanning...</>}
-              {status === 'CLOSED' && <><span>↩</span> New Scan</>}
+              {status === 'ACTIVE' && <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>•</span> Scanning...</>}
+              {status === 'CLOSED' && <><span>←</span> New Scan</>}
               {(status === 'OPENING' || status === 'CLOSING') && 'Processing...'}
               {status === 'TERMINATED' && 'Terminated'}
             </button>
@@ -598,7 +598,7 @@ export default function AuditDashboard() {
                   flexShrink: 0,
                 }}
               >
-                <span>🔐</span> View Encrypted Results
+                <span></span> View Encrypted Results
               </button>
             )}
           </div>
@@ -662,7 +662,7 @@ export default function AuditDashboard() {
                       </div>
                       <div style={{ fontSize: 13, color: '#64748b', fontWeight: 600, marginTop: 5, letterSpacing: '0.05em' }}>
                         {s.label}
-                        {activeFilter === s.key && <span style={{ marginLeft: 5, color: s.color }}>▼</span>}
+                        {activeFilter === s.key && <span style={{ marginLeft: 5, color: s.color }}></span>}
                       </div>
                     </div>
                   ))}
@@ -710,7 +710,7 @@ export default function AuditDashboard() {
                             padding: '2px 8px', fontSize: 10,
                             cursor: 'pointer', fontFamily: 'JetBrains Mono, monospace', fontWeight: 600,
                           }}
-                        >✕ clear</button>
+                        >x clear</button>
                       )}
                       {status === 'ACTIVE' && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: '#16a34a', fontFamily: 'JetBrains Mono, monospace' }}>
