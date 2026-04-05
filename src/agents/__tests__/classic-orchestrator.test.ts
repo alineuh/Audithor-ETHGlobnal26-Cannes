@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { Finding } from "../types";
 
 const finding1: Finding = { severity: "high", title: "SQL Injection", location: { line: 1 }, description: "d", recommendation: "r" };
@@ -21,6 +21,9 @@ import { runValidatorAgent } from "../validator-agent";
 import { runClassicAudit } from "../classic-orchestrator";
 
 describe("runClassicAudit", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
   it("emits agent_start and agent_complete for all 5 agents in order", async () => {
     vi.mocked(runInjectionAgent).mockImplementation(() => yieldNone());
     vi.mocked(runAuthAgent).mockImplementation(() => yieldNone());
@@ -29,7 +32,7 @@ describe("runClassicAudit", () => {
     vi.mocked(runValidatorAgent).mockImplementation(() => yieldNone());
 
     const events = [];
-    for await (const e of runClassicAudit("const x = 1;")) {
+    for await (const e of runClassicAudit("const x = 1;", ["injection", "auth", "crypto", "data-leak"])) {
       events.push(e);
     }
 
@@ -48,7 +51,7 @@ describe("runClassicAudit", () => {
     vi.mocked(runValidatorAgent).mockImplementation(() => yieldNone());
 
     const events = [];
-    for await (const e of runClassicAudit("code")) {
+    for await (const e of runClassicAudit("code", ["injection", "auth", "crypto", "data-leak"])) {
       events.push(e);
     }
 
@@ -61,5 +64,26 @@ describe("runClassicAudit", () => {
         expect.objectContaining({ title: "JWT flaw", source: "auth" }),
       ])
     );
+  });
+
+  it("only runs agents in selectedAgents", async () => {
+    vi.mocked(runInjectionAgent).mockImplementation(() => yieldOne(finding1));
+    vi.mocked(runAuthAgent).mockImplementation(() => yieldOne(finding2));
+    vi.mocked(runCryptoAgent).mockImplementation(() => yieldNone());
+    vi.mocked(runDataLeakAgent).mockImplementation(() => yieldNone());
+    vi.mocked(runValidatorAgent).mockImplementation(() => yieldNone());
+
+    const events = [];
+    for await (const e of runClassicAudit("code", ["injection"])) {
+      events.push(e);
+    }
+
+    const agentStarts = events.filter((e) => e.type === "agent_start").map((e) => e.agent);
+    expect(agentStarts).toContain("injection");
+    expect(agentStarts).not.toContain("auth");
+    expect(agentStarts).not.toContain("crypto");
+    expect(agentStarts).not.toContain("data-leak");
+    expect(vi.mocked(runAuthAgent)).not.toHaveBeenCalled();
+    expect(vi.mocked(runCryptoAgent)).not.toHaveBeenCalled();
   });
 });

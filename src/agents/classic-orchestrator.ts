@@ -1,5 +1,5 @@
 // ClassicCodeOrchestrator — sequential pipeline for non-Solidity code
-// Flow: InjectionAgent → AuthAgent → CryptoAgent → DataLeakAgent → ValidatorAgent
+// Flow: selected agents in order → ValidatorAgent
 import { runInjectionAgent } from "./injection-agent";
 import { runAuthAgent } from "./auth-agent";
 import { runCryptoAgent } from "./crypto-agent";
@@ -16,10 +16,14 @@ const AGENTS: Array<{ name: ClassicAgentName; run: (code: string) => AsyncGenera
   { name: "data-leak", run: runDataLeakAgent },
 ];
 
-export async function* runClassicAudit(code: string): AsyncGenerator<AuditEvent> {
+export async function* runClassicAudit(
+  code: string,
+  selectedAgents: AgentName[] = ["injection", "auth", "crypto", "data-leak"]
+): AsyncGenerator<AuditEvent> {
   const allFindings: Array<Finding & { source: AgentName }> = [];
+  const activeAgents = AGENTS.filter((a) => selectedAgents.includes(a.name));
 
-  for (const { name, run } of AGENTS) {
+  for (const { name, run } of activeAgents) {
     yield { type: "agent_start", agent: name, pipeline: "classic" };
     let count = 0;
 
