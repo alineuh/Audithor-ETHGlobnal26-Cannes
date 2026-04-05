@@ -1,6 +1,6 @@
 import { runAudit as runSmartContractAudit } from "./orchestrator";
 import { runClassicAudit } from "./classic-orchestrator";
-import { AuditEvent, PipelineType } from "./types";
+import { AuditEvent, AgentName, PipelineType } from "./types";
 
 const SOLIDITY_PATTERNS = [
   /pragma\s+solidity/i,
@@ -19,11 +19,14 @@ export function detectPipeline(code: string): PipelineType {
   return "classic";
 }
 
-export async function* runAudit(code: string): AsyncGenerator<AuditEvent> {
+export async function* runAudit(
+  code: string,
+  selectedAgents: AgentName[]
+): AsyncGenerator<AuditEvent> {
   const pipeline = detectPipeline(code);
   if (pipeline === "smart-contract") {
-    yield* runSmartContractAudit(code);
+    yield* runSmartContractAudit(code, selectedAgents);
   } else {
-    yield* runClassicAudit(code);
+    yield* runClassicAudit(code, selectedAgents);
   }
 }
