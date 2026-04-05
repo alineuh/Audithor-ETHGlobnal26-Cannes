@@ -66,7 +66,7 @@ function KpiCard({ value, suffix, label, sub }: {
         {count}{suffix}
       </div>
       <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a', marginTop: 10 }}>{label}</div>
-      <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>{sub}</div>
+      <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>{sub}</div>
     </div>
   );
 }
@@ -84,19 +84,21 @@ function FeatureCard({ icon, title, desc, tag }: {
         padding: '24px 20px',
       }}
     >
-      <div style={{ fontSize: 28, marginBottom: 14 }}>{icon}</div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>{title}</div>
-        {tag && (
-          <span style={{
-            fontSize: 9, fontWeight: 700, padding: '2px 7px',
-            background: '#eff6ff', color: '#2563eb',
-            border: '1px solid #bfdbfe', borderRadius: 0,
-            letterSpacing: '0.06em',
-          }}>{tag}</span>
-        )}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+        <span style={{ flexShrink: 0, display: 'flex' }}>{icon}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ fontSize: 16, fontWeight: 700, color: '#0f172a' }}>{title}</div>
+          {tag && (
+            <span style={{
+              fontSize: 9, fontWeight: 700, padding: '2px 7px',
+              background: '#eff6ff', color: '#2563eb',
+              border: '1px solid #bfdbfe', borderRadius: 0,
+              letterSpacing: '0.06em',
+            }}>{tag}</span>
+          )}
+        </div>
       </div>
-      <div style={{ fontSize: 12, color: '#64748b', lineHeight: 1.6 }}>{desc}</div>
+      <div style={{ fontSize: 14, color: '#64748b', lineHeight: 1.6 }}>{desc}</div>
     </div>
   );
 }
@@ -165,7 +167,7 @@ function ArchDiagram() {
       {/* Auto-detect note */}
       <div style={{ textAlign: 'center', margin: '10px 0 0' }}>
         <span style={{
-          fontSize: 11, color: '#64748b',
+          fontSize: 13, color: '#64748b',
           fontFamily: 'JetBrains Mono, monospace',
           fontStyle: 'italic',
         }}>
@@ -208,8 +210,8 @@ function ArchDiagram() {
             </div>
             {col.items.map(item => (
               <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 7 }}>
-                <span style={{ color: '#2563eb', fontSize: 10, flexShrink: 0 }}>·</span>
-                <span style={{ fontSize: 11, color: '#64748b' }}>{item}</span>
+                <span style={{ color: '#2563eb', fontSize: 13, flexShrink: 0 }}>·</span>
+                <span style={{ fontSize: 13, color: '#64748b' }}>{item}</span>
               </div>
             ))}
           </div>
@@ -239,7 +241,7 @@ function ArchDiagram() {
               fontFamily: 'JetBrains Mono, monospace',
               color: '#2563eb',
             }}>{s.num}</div>
-            <div style={{ fontSize: 10, color: '#64748b', marginTop: 4 }}>{s.label}</div>
+            <div style={{ fontSize: 13, color: '#64748b', marginTop: 4 }}>{s.label}</div>
           </div>
         ))}
       </div>
@@ -273,17 +275,17 @@ function PricingCard({ name, model, price, features, recommended, color }: {
         }}>RECOMMENDED</div>
       )}
       <div style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', marginBottom: 4 }}>{name}</div>
-      <div style={{ fontSize: 11, color: '#64748b', fontFamily: 'JetBrains Mono, monospace', marginBottom: 16 }}>{model}</div>
+      <div style={{ fontSize: 13, color: '#64748b', fontFamily: 'JetBrains Mono, monospace', marginBottom: 16 }}>{model}</div>
       <div style={{
         fontSize: 28, fontWeight: 900,
         fontFamily: 'JetBrains Mono, monospace',
         color, lineHeight: 1, marginBottom: 4,
       }}>{price}</div>
-      <div style={{ fontSize: 10, color: '#64748b', marginBottom: 20 }}>per second of compute</div>
+      <div style={{ fontSize: 13, color: '#64748b', marginBottom: 20 }}>per second of compute</div>
       {features.map(f => (
         <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 8, alignItems: 'flex-start' }}>
           <span style={{ color: '#2563eb', flexShrink: 0, marginTop: 1 }}>—</span>
-          <span style={{ fontSize: 12, color: '#64748b' }}>{f}</span>
+          <span style={{ fontSize: 14, color: '#64748b' }}>{f}</span>
         </div>
       ))}
     </div>
@@ -435,7 +437,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   marginBottom: 16,
                 }}>{kpi.num}</div>
                 <div style={{ fontSize: 16, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{kpi.label}</div>
-                <div style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.5 }}>{kpi.sub}</div>
+                <div style={{ fontSize: 15, color: '#94a3b8', lineHeight: 1.5 }}>{kpi.sub}</div>
               </div>
             ))}
           </div>
@@ -478,7 +480,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   marginBottom: 14, fontFamily: "'Times New Roman', Times, serif",
                 }}>{stat.num}</div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{stat.label}</div>
-                <div style={{ fontSize: 11, color: '#94a3b8' }}>{stat.sub}</div>
+                <div style={{ fontSize: 13, color: '#94a3b8' }}>{stat.sub}</div>
               </div>
             ))}
           </div>
@@ -527,10 +529,10 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                     fontFamily: 'JetBrains Mono, monospace',
                   }}>{s.prize}</div>
                 </div>
-                <div style={{ fontSize: 10, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.08em', marginBottom: 10 }}>
+                <div style={{ fontSize: 13, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, letterSpacing: '0.08em', marginBottom: 10 }}>
                   {s.track}
                 </div>
-                <div style={{ fontSize: 12, color: '#64748b', lineHeight: 1.6 }}>{s.desc}</div>
+                <div style={{ fontSize: 14, color: '#64748b', lineHeight: 1.6 }}>{s.desc}</div>
               </div>
             ))}
           </div>
@@ -568,13 +570,12 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                   { k: 'Continuous scanning', v: row.continuous },
                 ].map(item => (
                   <div key={item.k} style={{
-                    display: 'flex', justifyContent: 'space-between',
-                    padding: '8px 0',
+                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                    padding: '10px 0',
                     borderBottom: '1px solid #f1f5f9',
-                    fontSize: 12,
                   }}>
-                    <span style={{ color: '#64748b' }}>{item.k}</span>
-                    <span style={{ color: '#0f172a', fontWeight: 600 }}>{item.v}</span>
+                    <span style={{ color: '#64748b', fontSize: 13 }}>{item.k}</span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#0f172a', fontWeight: 600, fontSize: 14 }}>{item.v}</span>
                   </div>
                 ))}
               </div>
@@ -599,17 +600,17 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             </h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
-            <FeatureCard icon={<BsLightningCharge size={28} color="#2563eb"/>} title="Per-second streaming" tag="UNIQUE"
+            <FeatureCard icon={<BsLightningCharge size={20} color="#2563eb"/>} title="Per-second streaming" tag="UNIQUE"
               desc="Pay exactly for the compute time used. 34 seconds of scan = 34 seconds billed. Automatic refund of the unused deposit onchain." />
-            <FeatureCard icon={<BsShieldLock size={28} color="#2563eb"/>} title="Confidential delivery"
+            <FeatureCard icon={<BsShieldLock size={20} color="#2563eb"/>} title="Confidential delivery"
               desc="Your audit report travels encrypted inside a Chainlink TEE enclave. Nobody can intercept or read it in transit — not even Chainlink." />
-            <FeatureCard icon={<TbHexagonLetterH size={28} color="#2563eb"/>} title="Immutable proof"
+            <FeatureCard icon={<TbHexagonLetterH size={20} color="#2563eb"/>} title="Immutable proof"
               desc="Every audit hash is inscribed permanently on Hedera Consensus Service. Verifiable by investors, regulators, and users — forever." />
-            <FeatureCard icon={<BsCurrencyExchange size={28} color="#2563eb"/>} title="Pay with any token"
+            <FeatureCard icon={<BsCurrencyExchange size={20} color="#2563eb"/>} title="Pay with any token"
               desc="Uniswap routes your ETH, USDC, DAI or any ERC-20 automatically to the settlement token. No pre-buying, zero friction." />
-            <FeatureCard icon={<TbRobot size={28} color="#2563eb"/>} title="7 specialized agents" tag="AI"
+            <FeatureCard icon={<TbRobot size={20} color="#2563eb"/>} title="7 specialized agents" tag="AI"
               desc="Two auto-detected pipelines: Smart Contract (Static + Semantic + Validator in parallel) and Classic Code (Injection → Auth → Crypto → DataLeak → Validator sequentially). No configuration needed." />
-            <FeatureCard icon={<BsArrowRepeat size={28} color="#2563eb"/>} title="CI/CD integration"
+            <FeatureCard icon={<BsArrowRepeat size={20} color="#2563eb"/>} title="CI/CD integration"
               desc="Scan at every deploy. If a CRITICAL vulnerability is detected, the pipeline is blocked. Build a verifiable audit history over time." />
           </div>
         </div>
@@ -660,11 +661,11 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>InjectionAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#60a5fa', background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 0, padding: '2px 8px' }}>DeepSeek-V3</span>
               </div>
-              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Web APIs · Backend services · Database layers</div>
+              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Web APIs · Backend services · Database layers</div>
               {['SQL Injection — string concatenation in queries', 'Command Injection — exec(), spawn(), eval()', 'XSS — unescaped output, innerHTML', 'SSRF — HTTP requests from user input', 'Template Injection — Jinja2, Handlebars', 'Path Traversal — ../ in file access'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 11 }}>—</span>
-                  <span style={{ fontSize: 11, color: '#64748b' }}>{f}</span>
+                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 13 }}>—</span>
+                  <span style={{ fontSize: 13, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
             </div>
@@ -674,11 +675,11 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>CryptoAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#60a5fa', background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.2)', borderRadius: 0, padding: '2px 8px' }}>DeepSeek-V3</span>
               </div>
-              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Any codebase handling secrets or encryption</div>
+              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Any codebase handling secrets or encryption</div>
               {['Hardcoded secrets — API keys, tokens in source', 'Weak hashing — MD5/SHA1, missing salt', 'Insecure PRNG — Math.random() for tokens', 'Weak encryption — ECB mode, reused IV', 'Key management — unprotected env vars', 'TLS/certificate — verify=False, rejectUnauthorized'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 11 }}>—</span>
-                  <span style={{ fontSize: 11, color: '#64748b' }}>{f}</span>
+                  <span style={{ color: '#2563eb', flexShrink: 0, fontSize: 13 }}>—</span>
+                  <span style={{ fontSize: 13, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
             </div>
@@ -689,11 +690,11 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>AuthAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#34d399', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: 0, padding: '2px 8px' }}>Gemini 1.5 Flash</span>
               </div>
-              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Auth systems · APIs with user roles · OAuth flows</div>
+              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Auth systems · APIs with user roles · OAuth flows</div>
               {['JWT misconfiguration — alg:none, weak secret', 'IDOR — resource access without ownership check', 'Broken Access Control — missing role checks', 'Session Management — tokens not invalidated', 'OAuth/OIDC flaws — missing state, redirect_uri', 'Privilege Escalation — role modification client-side'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 11 }}>—</span>
-                  <span style={{ fontSize: 11, color: '#64748b' }}>{f}</span>
+                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 13 }}>—</span>
+                  <span style={{ fontSize: 13, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
             </div>
@@ -703,11 +704,11 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 <span style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>DataLeakAgent</span>
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#34d399', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: 0, padding: '2px 8px' }}>Gemini 1.5 Flash</span>
               </div>
-              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>APIs · Services handling PII or financial data</div>
+              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>APIs · Services handling PII or financial data</div>
               {['Sensitive data in logs — passwords, PII plaintext', 'Overpermissive CORS — Allow-Origin: * on auth routes', 'Information disclosure — stack traces in prod', 'Insecure data at rest — unencrypted in DB or files', 'HTTP vs HTTPS — hardcoded http://, missing HSTS', 'Cache-Control — missing headers on sensitive responses'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 11 }}>—</span>
-                  <span style={{ fontSize: 11, color: '#64748b' }}>{f}</span>
+                  <span style={{ color: '#10b981', flexShrink: 0, fontSize: 13 }}>—</span>
+                  <span style={{ fontSize: 13, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
             </div>
@@ -727,16 +728,16 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#a78bfa', background: 'rgba(167,139,250,0.08)', border: '1px solid rgba(167,139,250,0.2)', borderRadius: 0, padding: '2px 8px' }}>Groq / Llama 3.3 70B</span>
                 <span style={{ fontSize: 9, fontWeight: 700, background: '#2563eb', color: 'white', borderRadius: 0, padding: '2px 8px', letterSpacing: '0.06em' }}>SHARED · RUNS LAST</span>
               </div>
-              <div style={{ fontSize: 10, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Both pipelines · Smart contract + Classic code</div>
-              <div style={{ fontSize: 12, color: '#64748b', lineHeight: 1.7 }}>
+              <div style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14 }}>Both pipelines · Smart contract + Classic code</div>
+              <div style={{ fontSize: 14, color: '#64748b', lineHeight: 1.7 }}>
                 The ValidatorAgent runs after all other agents complete. It cross-references findings from all pipelines, eliminates duplicates and false positives, generates PoC sketches, and promotes severity based on combined context.
               </div>
             </div>
             <div>
               {['Deduplication — cross-agent finding correlation', 'False positive filtering — domain-aware judgment', 'PoC sketch generation — per validated finding', 'Severity promotion — based on combined context', 'Pipeline-aware — adapts to smart contract vs classic', 'Final AuditFinding[] output — clean, actionable'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-                  <span style={{ color: '#a78bfa', flexShrink: 0, fontSize: 11, marginTop: 2 }}>—</span>
-                  <span style={{ fontSize: 12, color: '#64748b' }}>{f}</span>
+                  <span style={{ color: '#a78bfa', flexShrink: 0, fontSize: 13, marginTop: 2 }}>—</span>
+                  <span style={{ fontSize: 14, color: '#64748b' }}>{f}</span>
                 </div>
               ))}
             </div>
@@ -760,7 +761,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
                 <div key={s.sev} style={{ textAlign: 'center', padding: '12px', background: '#ffffff', borderRadius: 0, border: '1px solid #e2e8f0' }}>
                   <div style={{ fontSize: 9, fontWeight: 700, color: s.color, letterSpacing: '0.08em', marginBottom: 6 }}>{s.sev}</div>
                   <div style={{ fontSize: 18, fontWeight: 900, color: s.color, fontFamily: 'JetBrains Mono, monospace' }}>{s.bonus}</div>
-                  <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 4 }}>CVSS {s.cvss}</div>
+                  <div style={{ fontSize: 13, color: '#94a3b8', marginTop: 4 }}>CVSS {s.cvss}</div>
                 </div>
               ))}
             </div>
@@ -800,7 +801,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
             ].map(s => (
               <div key={s.label} style={{ textAlign: 'center' }}>
                 <div style={{ fontSize: 20, fontWeight: 900, color: '#2563eb', fontFamily: 'JetBrains Mono, monospace' }}>{s.num}</div>
-                <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>{s.label}</div>
+                <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -818,7 +819,7 @@ export default function LandingPage({ onLaunch }: { onLaunch: () => void }) {
           <span style={{ color: '#2563eb' }}>Audi</span><span style={{ color: '#1e3a5f' }}>thor</span>
         </span>
         <div style={{ flex: 1 }}/>
-        <span style={{ fontSize: 11, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>
+        <span style={{ fontSize: 13, color: '#94a3b8', fontFamily: 'JetBrains Mono, monospace' }}>
           Hedera · Chainlink · Uniswap
         </span>
       </footer>
